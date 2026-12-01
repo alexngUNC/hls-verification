@@ -66,6 +66,8 @@ def main():
         text.append('| '+n+' | '+' | '.join(values)+' |')
     text+=['','Area is active standard-cell area in mm², excluding fillers; core/die outlines are separate fields in CSV/JSON.',
         '', '![Area](figures/01_active_area.png)','![Power](figures/02_modeled_power.png)','![Qualification](figures/03_qualification.png)']
+    if all('delay_area_mm2' in r for r in rows if r['status']==GOOD):
+        text+=['','![Area composition](figures/04_area_composition.png)']
     for n in names:
         text+=['','## '+n,'',SOURCE_NOTES[n],'',
                '| Flow | Active cells | Load cells | Area mm² | Modeled µW | Status |',
@@ -81,6 +83,8 @@ def main():
             text+=['','Dedicated-load area shares: '+', '.join(LABELS[BACKENDS.index(r['backend'])]+f" {100*r['load_area_mm2']/r['area_mm2']:.1f}%" for r in qualified)+'. These are area shares, not power attribution.',
                    'Reconstructed dedicated-load leakage (µW): '+', '.join(LABELS[BACKENDS.index(r['backend'])]+f" {r['dedicated_load_leakage_uw']:.3f}" for r in qualified)+'. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.',
                    'Measured workload features: `'+json.dumps(qualified[0]['activity_coverage']['measured_features'],sort_keys=True)+'`.']
+            if all('delay_area_mm2' in r for r in qualified):
+                text+=['Protected delay cells / area share: '+', '.join(LABELS[BACKENDS.index(r['backend'])]+f" {r['delay_cells']} / {100*r['delay_area_mm2']/r['area_mm2']:.1f}%" for r in qualified)+'. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.']
         if len(qualified)==3:
             b=by[n,'balsa-dual-rail'];f=by[n,'flaxc']
             text+=['',f"FlaxC/Balsa DR ratios: active area {f['area_mm2']/b['area_mm2']:.3f}×; modeled power {f['power_uw']/b['power_uw']:.3f}×. Remaining non-load areas: Balsa DR {b['area_mm2']-b['load_area_mm2']:.5f} mm²; FlaxC {f['area_mm2']-f['load_area_mm2']:.5f} mm².",

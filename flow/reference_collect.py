@@ -130,6 +130,7 @@ def collect(plan_path,study):
                    dedicated_load_histogram=dict(Counter(r['cell'] for r in loads)))
         row.update(status='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION',area_mm2=measured['area_mm2'],active_cells=measured['active_cells'],
                    load_cells=measured['dedicated_load_cells'],load_area_mm2=measured['load_area_mm2'],delay_cells=measured['preserved_delay_cells'],
+                   delay_area_mm2=measured['delay_area_mm2'],tie_cells=measured['tie_cells'],tie_area_mm2=measured['tie_area_mm2'],
                    core_area_mm2=measured['core_area_mm2'],die_area_mm2=measured['die_area_mm2'],
                    power_uw=values['total_w']*1e6,leakage_power_uw=values['leakage_w']*1e6,dynamic_power_uw=values['dynamic_w']*1e6,
                    dedicated_load_leakage_uw=attribution['load_leakage_uw'],remaining_leakage_uw=attribution['remaining_leakage_uw'],

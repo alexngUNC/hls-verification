@@ -1018,20 +1018,65 @@
     {
       "design": "gcd8",
       "backend": "balsa-bundled-data",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-gcd8-20261201/gcd8/balsa-bundled-data",
+      "area_mm2": 0.43208,
+      "active_cells": 1258,
+      "load_cells": 503,
+      "full_transactions_per_corner": 369,
+      "baseline_activity_power_uw": 189.40687,
+      "physical_netlist_sha256": "669bd2c275a90d98854d195cf92ee4b3e4c1ad311c83464fea5501c0f479fe76",
+      "power_uw": 189.32218,
+      "dynamic_power_uw": 0.8510900000000001,
+      "leakage_power_uw": 188.47108,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "c66414a56869d83f2c9821847af37b8b061475fd67c5fbd468a9c172907f9e20",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero-input",
+          "equal",
+          "a-gt",
+          "a-lt",
+          "coprime"
+        ],
+        "measured_features": {
+          "zero-input": 2,
+          "equal": 47,
+          "coprime": 7,
+          "a-lt": 6,
+          "a-gt": 10
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/gcd8/balsa-bundled-data/invocation-bc7b7d092d/results.json",
+      "workload_evidence_sha256": "610de05e3d1b4a22a94dde6f1b1f75516c0939e85d59e0fca03e7116069a4f7a",
+      "workload_hashes": {
+        "activity_evidence": "0b979912abdc58419034e1242398d966dbba2a6435b717dc60c4c176f4463fad",
+        "power_evidence": "e79c88ffc2ff787c3a78be0739ac8abf2d8117251e9fb94b2620b6074f6670b7",
+        "attribution": "07c211f591d589400d9bc9da09d1bf0c74cefccbccc09563ca6fa9801adc1d2e",
+        "physical_netlist": "669bd2c275a90d98854d195cf92ee4b3e4c1ad311c83464fea5501c0f479fe76"
+      }
     },
     {
       "design": "gcd8",
       "backend": "balsa-dual-rail",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PHYSICAL_FAILED",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-gcd8-20261201/gcd8/balsa-dual-rail",
+      "issue": "Unresolved tool errors in runs/demos/reference-v2-gcd8-20261201/gcd8/balsa-dual-rail/innovus-console.log: []",
+      "demo_exit_code": 1
     },
     {
       "design": "gcd8",
       "backend": "flaxc",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PHYSICAL_FAILED",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-gcd8-20261201/gcd8/flaxc",
+      "issue": "Unresolved tool errors in runs/demos/reference-v2-gcd8-20261201/gcd8/flaxc/innovus-console.log: []",
+      "demo_exit_code": 1
     },
     {
       "design": "quadratic",
@@ -1088,6 +1133,6 @@
       "utilization": 0.5
     }
   ],
-  "updated_at": "2026-12-01T19:29:10.982810+00:00",
-  "current_action": "gcd8 physical/full replay"
+  "updated_at": "2026-12-01T19:41:45.337933+00:00",
+  "current_action": "quadratic physical/full replay"
 }

@@ -49,6 +49,28 @@ def main():
     ax.set_title('Corrected reference qualification',pad=20)
     fig.text(.5,.02,'PASS = full functional/native/three-corner checks + checked explicit nominal activity/power + known dummy-load inputs.\nFinite tests, clamping accepted; not analog, bending, full timing-model or physical signoff.',ha='center',fontsize=9)
     fig.tight_layout(rect=(.15,.1,1,.98));save(fig,'03_qualification')
+    if all('delay_area_mm2' in r for r in rows if r['status']==GOOD):
+        fig,axes=plt.subplots(3,1,figsize=(13,8),sharex=True,sharey=True)
+        x=np.arange(len(names))
+        for ax,backend,label in zip(axes,BACKENDS,LABELS):
+            values=[]
+            for n in names:
+                r=by[n,backend]
+                if r['status']!=GOOD:values.append((np.nan,np.nan,np.nan));continue
+                load=r['load_area_mm2']/r['area_mm2']*100
+                delay=r['delay_area_mm2']/r['area_mm2']*100
+                values.append((100-load-delay,load,delay))
+            bottom=np.zeros(len(names))
+            for j,(part,color) in enumerate(zip(['Other active cells','Dedicated loads','Protected delay cells'],['#8298ab','#41b6a6','#e3b44a'])):
+                heights=np.array([v[j] for v in values]);ax.bar(x,heights,bottom=bottom,color=color,label=part);bottom+=heights
+            ax.set_ylabel(label+'\nArea share (%)');ax.set_ylim(0,100);ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+        axes[0].set_title('Corrected reference: physical area composition')
+        axes[0].legend(frameon=False,ncol=3,loc='lower center',bbox_to_anchor=(.5,1.15))
+        axes[-1].set_xticks(x,names,rotation=28)
+        axes[-1].set_xlim(-.8,len(names)-.2)
+        for tick in axes[-1].get_xticklabels():tick.set_ha('right')
+        fig.text(.5,.025,'Missing bars are not zero: only qualified rows are shown. Loads satisfy library limits; delays are the bundled target margin.\nOther cells include computational/completion logic, storage, ordinary buffers and ties. Shares are not removable-area estimates.',ha='center',fontsize=9)
+        fig.tight_layout(rect=(0,.10,1,.98));save(fig,'04_area_composition')
 
 
 if __name__=='__main__':main()

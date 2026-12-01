@@ -146,3 +146,12 @@ preventing a concurrently advancing queue from changing the selection hash.
 The regression changes the live status during collection and verifies that the
 saved snapshot/hash remain consistent. Native measurements are not rerun by this
 accounting correction. Older checkpoint collections remain locally preserved.
+
+
+December 1 corrected-reference collection/report update: **53 public-flow tests
+and 18 common checker tests pass (71 total)**. The suite includes failed-row
+metric exclusion, immutable selection snapshots, prepared-input edits, native
+geometry rejection reporting and all-drive AND ownership. Plot generation was
+smoke-tested from independently collected data, including the partial failure
+matrix and area composition. These software checks do not replace EDA/replay
+certificates; the live 33-row cohort remains separately reported.

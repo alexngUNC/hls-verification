@@ -298,3 +298,13 @@ wire/C-element feedback pin. These are retained physical failures, not proven
 compiler functional bugs or one established shared cause. The larger approved
 queue continues to quadratic, dot product and cubic. No extra native diagnostic
 job or target repair was launched.
+
+
+Published snapshot now independently accepts **21/33**, rejects three native
+routing rows and leaves nine pending. It includes native-derived area shares
+for dedicated loads/protected delays/other cells. All previously qualified
+measurements and recorded hashes are unchanged. GCD bundled named workload
+passes; quadratic bundled full three-corner replay passes while its dual-rail
+APR is running. The custom read-only GDS/LEF pin-coordinate diagnostic remains
+inconclusive and stays ignored; native database querying is the next step after
+the serial cohort. Do not claim its guessed placement matching as a root cause.

@@ -1,8 +1,8 @@
 # Corrected-flow physical reference
 
-**20/33 rows qualified.** Historical reference tables remain unchanged.
+**21/33 rows qualified.** Historical reference tables remain unchanged.
 
-Progress snapshot: 12 rows are still pending/unqualified; the live queue may be further ahead.
+Progress snapshot: 9 rows are still pending/unqualified; the live queue may be further ahead.
 
 [CSV](results.csv) · [Evidence/provenance JSON](results.json) · [Rollout protocol](../../docs/REFERENCE-V2-ROLLOUT.md)
 
@@ -25,7 +25,7 @@ The historical reference mixed densities, hierarchy guides and older activity se
 | pingpong | 0.15832 / 107.72 / 441 | 0.28784 / 118.10 / 1,035 | 0.27944 / 103.82 / 980 |
 | decision_tree8 | 0.38872 / 155.49 / 1,280 | 1.35584 / 582.96 / 4,692 | 0.42304 / 163.74 / 1,495 |
 | alu8 | 0.42176 / 171.58 / 1,426 | PHYSICAL_FAILED | 1.27736 / 508.15 / 4,205 |
-| gcd8 | PENDING | PENDING | PENDING |
+| gcd8 | 0.43208 / 189.32 / 1,258 | PHYSICAL_FAILED | PHYSICAL_FAILED |
 | quadratic | PENDING | PENDING | PENDING |
 | dot4_stream | PENDING | PENDING | PENDING |
 | cubic | PENDING | PENDING | PENDING |
@@ -35,6 +35,8 @@ Area is active standard-cell area in mm², excluding fillers; core/die outlines 
 ![Area](figures/01_active_area.png)
 ![Power](figures/02_modeled_power.png)
 ![Qualification](figures/03_qualification.png)
+
+![Area composition](figures/04_area_composition.png)
 
 ## threshold8
 
@@ -49,6 +51,7 @@ Both compute the same runtime threshold/flag contract. Encoding, comparator temp
 Dedicated-load area shares: Balsa bundled 28.2%, Balsa DR 34.8%, FlaxC DR 30.7%. These are area shares, not power attribution.
 Reconstructed dedicated-load leakage (µW): Balsa bundled 13.232, Balsa DR 21.057, FlaxC DR 11.337. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
 Measured workload features: `{"above": 41, "below": 22, "equal": 1}`.
+Protected delay cells / area share: Balsa bundled 64 / 16.0%, Balsa DR 0 / 0.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 FlaxC/Balsa DR ratios: active area 0.788×; modeled power 0.713×. Remaining non-load areas: Balsa DR 0.25896 mm²; FlaxC 0.21664 mm².
 The native mapped-before-constraints metrics and routed cell histograms in the evidence JSON locate costs before/after physical optimization. Higher-level ownership, decomposition and sizing still need tracing before attributing the whole difference to a compiler method.
@@ -66,6 +69,7 @@ Both implement clear/load/half-sum-update/hold, but FlaxC explicitly copies samp
 Dedicated-load area shares: Balsa bundled 27.0%, Balsa DR 32.6%, FlaxC DR 28.8%. These are area shares, not power attribution.
 Reconstructed dedicated-load leakage (µW): Balsa bundled 8.622, Balsa DR 23.161, FlaxC DR 18.481. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
 Measured workload features: `{"clear": 16, "hold": 16, "load": 16, "update": 16}`.
+Protected delay cells / area share: Balsa bundled 48 / 12.1%, Balsa DR 0 / 0.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 FlaxC/Balsa DR ratios: active area 1.166×; modeled power 1.026×. Remaining non-load areas: Balsa DR 0.27256 mm²; FlaxC 0.33552 mm².
 The native mapped-before-constraints metrics and routed cell histograms in the evidence JSON locate costs before/after physical optimization. Higher-level ownership, decomposition and sizing still need tracing before attributing the whole difference to a compiler method.
@@ -83,6 +87,7 @@ Both implement modulo-256 clear/load/add/hold. FlaxC copies a/b/op although b is
 Dedicated-load area shares: Balsa bundled 24.6%, Balsa DR 31.4%, FlaxC DR 28.8%. These are area shares, not power attribution.
 Reconstructed dedicated-load leakage (µW): Balsa bundled 9.818, Balsa DR 32.557, FlaxC DR 33.804. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
 Measured workload features: `{"add": 16, "add-wrap": 8, "clear": 16, "hold": 16, "load": 16}`.
+Protected delay cells / area share: Balsa bundled 64 / 12.6%, Balsa DR 0 / 0.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 FlaxC/Balsa DR ratios: active area 1.363×; modeled power 1.230×. Remaining non-load areas: Balsa DR 0.33224 mm²; FlaxC 0.46992 mm².
 The native mapped-before-constraints metrics and routed cell histograms in the evidence JSON locate costs before/after physical optimization. Higher-level ownership, decomposition and sizing still need tracing before attributing the whole difference to a compiler method.
@@ -100,6 +105,7 @@ Original preset profiles are preserved: Balsa uses command scratch storage and p
 Dedicated-load area shares: Balsa bundled 29.1%, Balsa DR 33.2%, FlaxC DR 29.2%. These are area shares, not power attribution.
 Reconstructed dedicated-load leakage (µW): Balsa bundled 11.263, Balsa DR 13.914, FlaxC DR 12.603. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
 Measured workload features: `{"down": 24, "down-wrap": 8, "load": 16, "up": 24, "up-wrap": 8}`.
+Protected delay cells / area share: Balsa bundled 48 / 14.1%, Balsa DR 0 / 0.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 FlaxC/Balsa DR ratios: active area 1.291×; modeled power 1.234×. Remaining non-load areas: Balsa DR 0.15856 mm²; FlaxC 0.21704 mm².
 The native mapped-before-constraints metrics and routed cell histograms in the evidence JSON locate costs before/after physical optimization. Higher-level ownership, decomposition and sizing still need tracing before attributing the whole difference to a compiler method.
@@ -117,6 +123,7 @@ Two communicating processes implement a byte increment. Earlier controlled studi
 Dedicated-load area shares: Balsa bundled 24.8%, Balsa DR 32.8%, FlaxC DR 30.3%. These are area shares, not power attribution.
 Reconstructed dedicated-load leakage (µW): Balsa bundled 6.766, Balsa DR 16.879, FlaxC DR 12.844. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
 Measured workload features: `{"ordinary": 58, "wrap": 6}`.
+Protected delay cells / area share: Balsa bundled 48 / 12.1%, Balsa DR 0 / 0.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 FlaxC/Balsa DR ratios: active area 0.971×; modeled power 0.879×. Remaining non-load areas: Balsa DR 0.19344 mm²; FlaxC 0.19464 mm².
 The native mapped-before-constraints metrics and routed cell histograms in the evidence JSON locate costs before/after physical optimization. Higher-level ownership, decomposition and sizing still need tracing before attributing the whole difference to a compiler method.
@@ -134,6 +141,7 @@ Both implement the same eight-leaf decision tree with unequal logic-path depths.
 Dedicated-load area shares: Balsa bundled 22.4%, Balsa DR 36.3%, FlaxC DR 32.1%. These are area shares, not power attribution.
 Reconstructed dedicated-load leakage (µW): Balsa bundled 34.142, Balsa DR 61.696, FlaxC DR 22.811. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
 Measured workload features: `{"leaf-1": 13, "leaf-2": 6, "leaf-3": 13, "leaf-4": 8, "leaf-5": 5, "leaf-6": 5, "leaf-7": 8, "leaf-8": 6}`.
+Protected delay cells / area share: Balsa bundled 64 / 6.6%, Balsa DR 0 / 0.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 FlaxC/Balsa DR ratios: active area 0.312×; modeled power 0.281×. Remaining non-load areas: Balsa DR 0.86352 mm²; FlaxC 0.28736 mm².
 The native mapped-before-constraints metrics and routed cell histograms in the evidence JSON locate costs before/after physical optimization. Higher-level ownership, decomposition and sizing still need tracing before attributing the whole difference to a compiler method.
@@ -153,6 +161,7 @@ Both implement addition, absolute difference, XOR and minimum. The workload exer
 Dedicated-load area shares: Balsa bundled 23.7%, FlaxC DR 29.7%. These are area shares, not power attribution.
 Reconstructed dedicated-load leakage (µW): Balsa bundled 31.610, FlaxC DR 36.302. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
 Measured workload features: `{"abs": 19, "abs-ge": 11, "abs-lt": 8, "add": 10, "min": 15, "min-ge": 7, "min-lt": 8, "xor": 20}`.
+Protected delay cells / area share: Balsa bundled 32 / 3.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 ## gcd8
 
@@ -160,13 +169,17 @@ Both use iterative Euclidean subtraction with zero/equal cases. Loop control, gu
 
 | Flow | Active cells | Load cells | Area mm² | Modeled µW | Status |
 |---|---:|---:|---:|---:|---|
-| Balsa bundled | — | — | — | — | PENDING |
-| Balsa DR | — | — | — | — | PENDING |
-| FlaxC DR | — | — | — | — | PENDING |
+| Balsa bundled | 1,258 | 503 | 0.43208 | 189.32218 | PASS |
+| Balsa DR | — | — | — | — | PHYSICAL_FAILED |
+| FlaxC DR | — | — | — | — | PHYSICAL_FAILED |
 
-- Balsa bundled: Not complete; no qualified primary metrics
-- Balsa DR: Not complete; no qualified primary metrics
-- FlaxC DR: Not complete; no qualified primary metrics
+- Balsa DR: Native rejected checks: drc_passed. Original stage diagnostic: Unresolved tool errors in runs/demos/reference-v2-gcd8-20261201/gcd8/balsa-dual-rail/innovus-console.log: []
+- FlaxC DR: Native rejected checks: drc_passed. Original stage diagnostic: Unresolved tool errors in runs/demos/reference-v2-gcd8-20261201/gcd8/flaxc/innovus-console.log: []
+
+Dedicated-load area shares: Balsa bundled 24.6%. These are area shares, not power attribution.
+Reconstructed dedicated-load leakage (µW): Balsa bundled 29.256. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
+Measured workload features: `{"a-gt": 10, "a-lt": 6, "coprime": 7, "equal": 47, "zero-input": 2}`.
+Protected delay cells / area share: Balsa bundled 112 / 10.4%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 ## quadratic
 

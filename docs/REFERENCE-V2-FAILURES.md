@@ -64,3 +64,22 @@ publication excludes area/power values for failed rows.
   marker, even when no unrecognized Cadence error code exists. The actual native
   rejection is already present in the electrical/geometry certificate. This
   reporting weakness did not turn the failed run into a pass.
+
+
+## Read-only follow-up before launching a repair experiment
+
+Saved connectivity snapshots place the ALU short between the `any` and
+complemented-next-state nets of one C3 feedback gate. FlaxC GCD's reported signal
+is the output of its named C-element feedback gate; Balsa GCD's tie-low net feeds
+the named storage gate's A1 input. The DRC text does not identify the other pin,
+so those connections alone cannot establish a cause.
+
+A small offline GDS/LEF bounding-box diagnostic did not establish reliable
+matching to the reported pin locations. It is explicitly inconclusive, not a
+qualified geometry checker, and remains in ignored investigation outputs.
+After the native queue finishes, query the saved Innovus databases for exact
+instance placement/orientation and transformed pin shapes at each marker. Check
+whether the signal/tie wire reaches the wrong pin, whether the violation predates
+late load placement, and whether routing constraints or LEF access cause it.
+Use one low-priority native query job at a time; preserve original databases.
+Do not infer a PDK mismatch or fix the named nets from this incomplete diagnosis.
