@@ -78,6 +78,22 @@ After configuring local tools/PDK:
   --output runs/reference-v2-20261201 --resume
 ```
 
+For a long queue, use the detached launcher so a terminal-session lease cannot
+terminate the orchestration process (use `--resume` for the existing study):
+
+```bash
+./scripts/launch-reference-study docs/reference-v2-plan.json \
+  --output runs/reference-v2-20261201 --resume
+```
+
+It writes sibling `reference-v2-20261201.driver.log` and `.driver.json` files
+with the PID/start identity. It refuses an already-live driver or native job.
+The driver retains the same finite plan, low priority, core limits, cohort lock,
+native serialization and independent watchdogs. A detached driver is not an
+unbounded retry service. Process liveness checks must run on the actual host;
+a sandbox PID namespace can read shared status files but cannot see host PIDs.
+Do not infer that a host driver is dead from a sandbox-only `/proc` check.
+
 The runner freezes physical-flow inputs, compiler pin file, maps, presets,
 full fixtures and activity contracts. Changed inputs stop subsequent launches.
 Existing completed native stages are checked through the demo's resume path.

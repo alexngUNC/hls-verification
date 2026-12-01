@@ -229,3 +229,23 @@ Resume only if the driver has ended and no native lease remains:
 `scripts/reference-study docs/reference-v2-plan.json --output runs/reference-v2-20261201 --resume`.
 The runner reuses completed physical stages; failed targets remain retained.
 Independent final collection is mandatory before publishing the full comparison.
+
+
+The foreground cohort terminal wrapper later ended with SIGTERM after the
+completed iir8 physical batch. All three full 4,737-vector / three-corner replays
+and default power receipts were already complete; they were not relabeled or
+rerun. The detached launcher resumed the same study using checked cached stages.
+Read `runs/reference-v2-20261201.driver.log` and `.driver.json` alongside live
+status. The host PID/start identity was verified alive; host native leases still
+serialize jobs. **Use host/escalated execution for PID/lease checks and launching
+EDA**: sandbox `/proc` has a different PID namespace and cannot establish host
+liveness. Do not launch a second driver based on a sandbox-only dead-PID result.
+The active driver now continues the explicit workloads and remaining cohort.
+
+
+The detached queue subsequently completed iir8 explicit comparison-v2 workloads
+in all flows: bundled 88.08802 µW, Balsa DR 179.78526 µW, FlaxC 184.52948 µW.
+All 4,737 full vectors already passed at all three routed corners. Six of 33
+rows are qualified; the live status has advanced to accumulator8. These are
+progress values, not a claim that the remaining circuits passed. The source
+runner/publication infrastructure was pushed through 8c76f81 before this update.
