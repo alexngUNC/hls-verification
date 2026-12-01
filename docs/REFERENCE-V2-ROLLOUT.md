@@ -98,17 +98,40 @@ python3 flow/reference_collect.py docs/reference-v2-plan.json \
   runs/reference-v2-20261201 --output runs/reference-v2-collection
 ```
 
-Collection checks physical policy/source/density, three corner libraries, maps,
+Collection checks physical policy/source/density, compiler pins, active common
+constraints, external driver/load settings, three corner libraries, maps,
 full and named replay evidence, native area, identical cross-flow stimuli,
 explicit semantic coverage, power hashes/totals/annotation, restored inventory,
-and strict load leakage reconstruction. It starts no EDA job and preserves old
+and strict load leakage reconstruction. It also records mapped-before-constraint
+counts/area, routed cell histograms and dedicated-load leakage. It starts no EDA job and preserves old
 collections. Only curated tables/plots/docs belong in Git; raw native databases,
 waveforms, PDK files, host paths and local configuration stay ignored.
 
+To package a **fresh independently collected** dataset and create presentation
+figures without EDA:
+
+```bash
+python3 flow/reference_publish.py runs/reference-v2-collection \
+  --output published-results/reference-v2-new
+./scripts/plot-reference published-results/reference-v2-new/results.json \
+  --output published-results/reference-v2-new/figures
+```
+
+The publisher labels every unqualified row, preserves failures and generates a
+per-circuit observations section. Area and power charts omit missing rows rather
+than plotting failure as zero. The qualification grid defines exactly what PASS
+means. Publication does not turn a partial cohort into a completed result.
+
 ## Current checkpoint
 
-The standalone first physical batch is
-`runs/demos/reference-v2-threshold8-20261201/`. Finish/check that invocation before
-starting the cohort runner, to avoid overlapping native jobs. It uses the same
-plan entry and is resumed by the cohort, rather than built again. The current
-investigation checkpoint records the active runner and any failures.
+The first threshold8 physical batch and its explicit named workloads pass all
+three flows. The sequential cohort runner is active in
+`runs/reference-v2-20261201/`; its status/table identify the current action.
+Do not launch a second rollout or another native job while this runner is active.
+Its own cohort lock and the native pipeline/lease guards reject overlap.
+
+The rollout reuses the completed threshold8 physical batch and corrected
+pingpong layout. Check live status rather than restarting completed jobs.
+After interruption, confirm that no native watchdog/lease is still active before
+using `--resume`. The original user approval covers the larger plan entries at
+up to four cores, sequentially and at low priority.

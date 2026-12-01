@@ -16,6 +16,7 @@ from load_power_audit import audit
 from power import prerequisites,parse_power,effective_activity
 from reference_study import freeze
 from report import area
+from methodology_report import command_hash
 
 ROOT=Path(__file__).resolve().parent.parent
 
@@ -24,7 +25,7 @@ def collect(plan_path,study):
     plan=json.loads(plan_path.read_text());state=json.loads((study/'status.json').read_text())
     if state['plan_sha256']!=sha(plan_path) or state['frozen_inputs']!=freeze(plan):raise ValueError('Study inputs changed')
     lib=Path(os.environ['FLX_PDK'])/'std_cells/G3SC_T5_v1.0.1/liberty/G3SC_T5_typ_nom_1p50v_25c_nldm.lib'
-    _,areas=libraries([lib])[0];rows=[];views=None;workloads={};mappings={}
+    _,areas=libraries([lib])[0];rows=[];views=None;workloads={};mappings={};constraints=None;environment=None;espresso=None
     for original in state['cases']:
         row={k:original[k] for k in ['design','backend','status','utilization']}
         if original['status']!='PASS':
@@ -37,6 +38,18 @@ def collect(plan_path,study):
         design=json.loads((ROOT/'designs'/row['design']/'design.json').read_text())
         if config['source_sha256']!=sha(ROOT/design['flaxc_source' if row['backend']=='flaxc' else 'balsa_source']):raise ValueError('Preset source mismatch')
         if config.get('flaxc_eval_style') not in (None,'dr'):raise ValueError('Unexpected indication style')
+        manifest=json.loads((ROOT/'runs/demos'/entry['run_id']/'manifest.json').read_text())
+        if manifest['compiler_pins']!=json.loads((ROOT/'toolchains.lock.json').read_text()):raise ValueError('Compiler pins differ')
+        current_constraints=command_hash(run/'flow/constraints.sdc','#')
+        if constraints is not None and current_constraints!=constraints:raise ValueError('Active constraint policy differs')
+        constraints=current_constraints
+        runtime=dict(re.findall(r'^set (FLX_DRIVER|FLX_OUTPUT_LOAD_PF|FLX_MINLOAD) ([^\n]+)$',(run/'flow/runtime.tcl').read_text(),re.M))
+        if len(runtime)!=3 or environment is not None and runtime!=environment:raise ValueError('External driver/load policy differs')
+        environment=runtime
+        if row['backend']!='flaxc':
+            available=config['optional_espresso_available']
+            if espresso is not None and espresso!=available:raise ValueError('Balsa expression optimization environment differs')
+            espresso=available
         log=(run/'innovus-console.log').read_text()
         if 'HLS_PLACEMENT_POLICY ungrouped' not in log or '-> guide column' in log:raise ValueError('Hierarchy guides executed')
         current=sorted((Path(k).name,v) for k,v in json.loads((run/'out/load-policy/import/load-plan.json').read_text())['hashes'].items() if k.endswith('.lib'))
@@ -71,10 +84,24 @@ def collect(plan_path,study):
         attribution=audit(run,lib,work.name)
         saved_attr=json.loads((work/'load-leakage.json').read_text())
         if attribution!=saved_attr:raise ValueError('Known load-state attribution changed')
+        with (run/'power/physical-inventory.tsv').open() as stream:
+            inventory=list(csv.DictReader(stream,delimiter='\t'))
+        active=[r for r in inventory if not r['cell'].startswith('FILL')]
+        loads=[r for r in active if r['instance'].startswith('FLX_MINLOAD_')]
+        pre=run/'out/elaboration-instances.tsv'
+        pre_metrics={}
+        if pre.exists():
+            with pre.open() as stream:initial=list(csv.DictReader(stream,delimiter='\t'))
+            if len({r['instance'] for r in initial})!=len(initial):raise ValueError('Duplicate mapped native instance')
+            pre_metrics={'mapped_before_constraints_cells':len(initial),
+                         'mapped_before_constraints_area_mm2':sum(areas[r['cell']] for r in initial)/1e6}
+        row.update(pre_metrics,cell_histogram=dict(Counter(r['cell'] for r in active)),
+                   dedicated_load_histogram=dict(Counter(r['cell'] for r in loads)))
         row.update(status='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION',area_mm2=measured['area_mm2'],active_cells=measured['active_cells'],
                    load_cells=measured['dedicated_load_cells'],load_area_mm2=measured['load_area_mm2'],delay_cells=measured['preserved_delay_cells'],
                    core_area_mm2=measured['core_area_mm2'],die_area_mm2=measured['die_area_mm2'],
                    power_uw=values['total_w']*1e6,leakage_power_uw=values['leakage_w']*1e6,dynamic_power_uw=values['dynamic_w']*1e6,
+                   dedicated_load_leakage_uw=attribution['load_leakage_uw'],remaining_leakage_uw=attribution['remaining_leakage_uw'],
                    modeled_energy_nj_per_operation=values['modeled_energy_j_per_operation']*1e9,
                    full_transactions_per_corner=len(json.loads((run/'vectors.json').read_text())),measured_activity_transactions=64,
                    source_sha256=config['source_sha256'],run_relative=original['run_relative'],activity_coverage=coverage,
@@ -84,7 +111,8 @@ def collect(plan_path,study):
         rows.append(row)
     return {'scope':'Original presets with corrected policies; finite verification and explicit synthetic covered workloads; clamping accepted; modeled power; not an isolated language ranking or physical signoff',
             'producer_sha256':sha(Path(__file__)),'plan_sha256':sha(plan_path),'status_sha256':sha(study/'status.json'),
-            'area_library_sha256':sha(lib),'policies':plan['policies'],'library_views':views,'rows':rows}
+            'area_library_sha256':sha(lib),'policies':plan['policies'],'library_views':views,
+            'active_constraints_sha256':constraints,'external_environment':environment,'optional_espresso_available':espresso,'rows':rows}
 
 
 if __name__=='__main__':
@@ -93,6 +121,6 @@ if __name__=='__main__':
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))});os.nice(15)
     result=collect(a.plan,a.study);a.output.mkdir(parents=True)
     (a.output/'results.json').write_text(json.dumps(result,indent=2)+'\n')
-    fields=sorted({k for r in result['rows'] for k in r if k not in ('hashes','activity_coverage','run_relative')})
+    fields=sorted({k for r in result['rows'] for k in r if k not in ('hashes','activity_coverage','run_relative','cell_histogram','dedicated_load_histogram')})
     with (a.output/'results.csv').open('w') as f:w=csv.DictWriter(f,fields,extrasaction='ignore');w.writeheader();w.writerows(result['rows'])
     print('Independently revalidated',sum(r['status']=='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION' for r in result['rows']),'of',len(result['rows']))

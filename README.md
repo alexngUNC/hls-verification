@@ -165,3 +165,10 @@ The [counter loading control](published-results/counter-loading-control-2026-12-
 also passes all three flows. A separate [balanced counter workload](published-results/counter-balanced-workload-2026-12-01/README.md)
 fixes the discovered load-only activity prefix and reuses the same layouts via
 `scripts/power-workload`, without rerunning APR or overwriting earlier estimates.
+
+
+The [full corrected-reference rollout](docs/REFERENCE-V2-ROLLOUT.md) runs all
+11 presets across three flows sequentially, with explicit covered activity,
+corrected feedback/loading and independent final collection. The approved plan
+is `docs/reference-v2-plan.json`; live results remain in ignored runs until
+qualified tables and plots are curated.

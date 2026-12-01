@@ -105,7 +105,8 @@ completion receipts if resuming. All three named activity/power estimates pass:
 68 transactions and measures 64 after four warmups. Strict reconstruction finds
 no unknown dummy-load input interval. A cached invocation revalidates all three
 without EDA. [Balanced workload report](../published-results/counter-balanced-workload-2026-12-01/README.md).
-No compiler changed. All jobs from this checkpoint are complete.
+No compiler changed. Those controlled jobs are complete; the later full-reference
+rollout described at the end of this checkpoint is now active.
 
 `docs/methodology-cases.json` selects the ten accepted cases. Its relative batch
 paths resolve under ignored `runs/demos/`; the curated results JSON binds receipts
@@ -194,7 +195,8 @@ replacement: real cell area/power/loading/reset views and full reruns are needed
 - Negative-delay clamping is accepted for current comparisons; full timing-model,
   analog and bending qualification remain deferred. Calibre signoff is not claimed.
 - The nineteen controlled physical cases and three named balanced nominal
-  activity/power cases are complete. No native job remains from this checkpoint.
+  activity/power cases are complete. See the active full-reference rollout below
+  before launching jobs; that later cohort is still running.
   Do not restart completed
   physical jobs merely to regenerate tables/plots; collection and plotting are
   separate commands. Extend the candidate to other presets only with new evidence.
@@ -210,10 +212,20 @@ is 50%, with all counter flows at 45%; source presets remain unchanged. Historic
 mixed-density values remain separate. Each primary power uses an explicit
 warmup + 64-operation semantic-coverage contract and known-load-state checks.
 
-First batch: `runs/demos/reference-v2-threshold8-20261201/`, launched separately
-on two cores. The batch is still active until its demo invocation finishes; do
-not overlap the cohort runner with it. Then launch
-`scripts/reference-study docs/reference-v2-plan.json --output runs/reference-v2-20261201`.
-It reuses the first batch and prior corrected pingpong layout, records every
-failure without target repairs, and maintains status/table as it progresses.
-Independent final collection is required before publishing the new comparison.
+First batch: `runs/demos/reference-v2-threshold8-20261201/` passes all three
+flows, each with 1,664 full transactions at each routed corner. Named comparison-v2
+activity and power also pass (strict known dummy-load input checks included).
+Primary area / power: bundled 0.15992 mm² / 72.65380 µW; Balsa DR 0.39688 /
+165.55987; FlaxC 0.31264 / 118.01890. These are not isolated loading-policy deltas.
+
+**The cohort runner is active:** `runs/reference-v2-20261201/` holds status.json,
+RESULTS.md and CSV. It has advanced to iir8; read current_action for live progress.
+Do not launch another native job or a second cohort. The cohort/native locks
+and watchdog lease protect against overlap. Source plan/infrastructure/activity
+contracts were committed and pushed as d5ceccb. All larger cases are already
+user-approved on up to four cores, serially at low priority.
+
+Resume only if the driver has ended and no native lease remains:
+`scripts/reference-study docs/reference-v2-plan.json --output runs/reference-v2-20261201 --resume`.
+The runner reuses completed physical stages; failed targets remain retained.
+Independent final collection is mandatory before publishing the full comparison.

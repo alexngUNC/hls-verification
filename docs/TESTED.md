@@ -117,3 +117,18 @@ Checked native power and strict known-load-input leakage reconstruction pass
 for all three unchanged routed designs. Cached named-workload validation passes
 without EDA reruns. Unit tests enforce operation coverage, warmup-window placement,
 invalid empty measurement rejection, and matching nominal characterization.
+
+
+## Full corrected-reference rollout (active)
+
+The dependency-free suite now passes **66 checks** (48 public-flow, 18 common).
+New regressions check semantic coverage inside the measured window for every
+preset, reject a load-only counter prefix and a GCD workload missing one strict
+operand order, reject changed cohort inputs, and prevent failed rows from
+publishing stale area/power values.
+
+Threshold8 passes all 1,664 commands at all three routed corners in all three
+flows, native checks, explicit coverage workloads, known dummy-load states and
+checked power. The independent reference collector revalidates those rows.
+The rest of the 33-row cohort is active, not claimed complete. Read the live
+rollout status and the investigation checkpoint before launching native jobs.
