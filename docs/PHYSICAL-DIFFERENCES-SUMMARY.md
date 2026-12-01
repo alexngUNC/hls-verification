@@ -4,7 +4,9 @@ We have traced differences to source architecture, generated circuit templates,
 and synthesis/APR behavior. The [per-circuit analysis](REFERENCE-ANALYSIS.md)
 contains the measured breakdowns for the eleven-circuit reference study.
 The [December 1 controlled study](../published-results/methodology-2026-12-01/README.md)
-now adds ten accepted cases with tables and plots.
+adds ten accepted cases with tables and plots. The additional
+[placement control](../published-results/placement-control-2026-12-01/README.md)
+passes all three flows and rules out a large guide effect on pingpong.
 
 | Cause | What we found |
 |---|---|
@@ -13,12 +15,18 @@ now adds ten accepted cases with tables and plots.
 | Bundled versus dual rail | Balsa bundled data uses single-rail data with separate control and delay elements. Dual rail adds data encoding and completion detection. Actual templates determine the overhead; it is more than simply doubling wires. |
 | Storage and compiler temporaries | Both compilers add eight temporary bits for the counter's self-updates. Source matching matters. A traced compiler difference remains: Balsa selectively buffers conflicting guards, while FlaxC captures every `if` guard (two versus four guard bits in the matched sequential example). |
 | Downstream synthesis overhead | Timing reporting recreated automatic loop buffers after cleanup. A qualified correction removes those buffers and associated loads: `pingpong` area falls 31.6% for FlaxC and 16.9% for Balsa DR, reversing their historical ordering. This was a shared-script artifact. |
-| Technology mapping and loading | Cell palettes, drive strengths, and required load cells contribute measurable area. Because the inputs are already structural circuits, Genus preserves much of the HLS-generated architecture. |
+| Placement guides | Removing inherited hierarchy guides leaves both dual-rail pingpong areas unchanged and changes bundled area by less than 1%. They do not explain the larger gaps in this circuit. |
+| Technology mapping and loading | Rebuilding only staged dummy loads passes all three pingpong flows. Area changes by 0–4.5%; modeled power falls 3.6–26.0%. Waveform/Liberty reconstruction explains essentially all the leakage reduction. The residual Balsa DR/FlaxC area gap is mainly load-cell area. This is a shared policy/mapping effect. |
 
 **Current source-controlled result:** with explicit initialization, matching
 source profiles, 45% utilization and the corrected flow, FlaxC counter area is
 about 2.5% above Balsa DR for sequential self-update and 7% above for scratch/
 parallel. Those remaining gaps still include mapping and loading effects.
+
+The [loading control](../published-results/loading-control-2026-12-01/README.md)
+includes a concrete two-inverter → one-inverter example: equal area, much lower
+state-dependent leakage. The corrected pingpong DR area gap shrinks from
+0.02184 to 0.00840 mm². Counter loading generalization is in progress.
 
 **What remains incomplete:** isolating every contribution across the full study.
 Register counts alone do not predict area: per-bit technology costs differ.

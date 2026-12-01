@@ -447,8 +447,11 @@ setNanoRouteMode -drouteUseMultiCutViaEffort high
 routeDesign
 optDesign -postRoute -setup -hold
 if {$FLX_MINLOAD} {
-    # Sizing/buffering can invalidate an import-time load plan. Rebuild the
-    # graph after the last sizing pass, then place/route only the new loads.
+    # Sizing/buffering can invalidate an import-time load plan. The optional
+    # reconstruction removes only validated flow-owned dummy loads first.
+    puts "HLS_LOAD_POLICY $HLS_LOAD_POLICY"
+    if {$HLS_LOAD_POLICY eq "rebuild-final"} {source $FLX_FLOW_DIR/rebuild_loads.tcl}
+    # Snapshot after the last sizing pass, then place/route only the new loads.
     # No optimizer runs after this stage; final audits still gate acceptance.
     set FLX_LOAD_STAGE postroute
     source $FLX_FLOW_DIR/minimum_load.tcl

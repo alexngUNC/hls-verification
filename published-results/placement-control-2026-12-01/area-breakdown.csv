@@ -1,0 +1,31 @@
+id,category,cells,area_mm2
+pingpong-balsa-bundled-data,C-element mapped gates,30,0.008480000000000003
+pingpong-balsa-bundled-data,Ordinary drive buffers,39,0.012480000000000012
+pingpong-balsa-bundled-data,Dedicated loads,196,0.04352000000000009
+pingpong-balsa-bundled-data,Protected delays,48,0.0192
+pingpong-balsa-bundled-data,Remaining active,154,0.07895999999999995
+pingpong-balsa-dual-rail,C-element mapped gates,350,0.09823999999999934
+pingpong-balsa-dual-rail,Ordinary drive buffers,22,0.00704
+pingpong-balsa-dual-rail,Dedicated loads,488,0.10783999999999913
+pingpong-balsa-dual-rail,Protected delays,0,0.0
+pingpong-balsa-dual-rail,Remaining active,262,0.08815999999999968
+pingpong-flaxc,C-element mapped gates,300,0.08999999999999969
+pingpong-flaxc,Ordinary drive buffers,36,0.01152000000000001
+pingpong-flaxc,Dedicated loads,441,0.08479999999999946
+pingpong-flaxc,Protected delays,0,0.0
+pingpong-flaxc,Remaining active,278,0.09311999999999969
+pingpong-balsa-bundled-data-ungrouped,C-element mapped gates,30,0.008480000000000003
+pingpong-balsa-bundled-data-ungrouped,Ordinary drive buffers,41,0.013120000000000014
+pingpong-balsa-bundled-data-ungrouped,Dedicated loads,194,0.0425600000000001
+pingpong-balsa-bundled-data-ungrouped,Protected delays,48,0.0192
+pingpong-balsa-bundled-data-ungrouped,Remaining active,150,0.07831999999999995
+pingpong-balsa-dual-rail-ungrouped,C-element mapped gates,350,0.09823999999999934
+pingpong-balsa-dual-rail-ungrouped,Ordinary drive buffers,22,0.00704
+pingpong-balsa-dual-rail-ungrouped,Dedicated loads,488,0.10783999999999913
+pingpong-balsa-dual-rail-ungrouped,Protected delays,0,0.0
+pingpong-balsa-dual-rail-ungrouped,Remaining active,262,0.08815999999999968
+pingpong-flaxc-ungrouped,C-element mapped gates,300,0.08999999999999969
+pingpong-flaxc-ungrouped,Ordinary drive buffers,36,0.01152000000000001
+pingpong-flaxc-ungrouped,Dedicated loads,441,0.08479999999999946
+pingpong-flaxc-ungrouped,Protected delays,0,0.0
+pingpong-flaxc-ungrouped,Remaining active,278,0.09311999999999969

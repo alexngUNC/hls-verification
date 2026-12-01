@@ -1,0 +1,399 @@
+{
+  "scope": "Controlled finite verification with clamping; modeled power; not formal/timing/analog signoff",
+  "producer_sha256": "9d2ff597d6308416618d7ae88c71010142526a8d904570bc03fe3058795a95b7",
+  "cases_manifest_sha256": "596e1b36fd689b3ea9de896b649ba24a6bd3766832b51bf9b3895c7fcab7a40a",
+  "area_library_sha256": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+  "preserved_failures": [],
+  "cases": [
+    {
+      "id": "pingpong-balsa-bundled-data-ungrouped",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "profile": "incremental",
+      "eval_style": null,
+      "placement_policy": "ungrouped",
+      "load_policy": "incremental",
+      "feedback_policy": "explicit-cuts",
+      "control_factor": "loading",
+      "control_parent_id": null,
+      "guide_columns": 0,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 199,
+      "active_cells": 463,
+      "area_mm2": 0.16168,
+      "total_power_uw": 111.29669000000001,
+      "core_area_mm2": 0.2808,
+      "die_area_mm2": 0.315744,
+      "final_active_utilization": 0.5757834757834758,
+      "modeled_energy_nj_per_operation": 13.327664505310162,
+      "load_cells": 194,
+      "delay_cells": 48,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 30,
+          "area_mm2": 0.008480000000000003
+        },
+        "Ordinary drive buffers": {
+          "cells": 41,
+          "area_mm2": 0.013120000000000014
+        },
+        "Dedicated loads": {
+          "cells": 194,
+          "area_mm2": 0.0425600000000001
+        },
+        "Protected delays": {
+          "cells": 48,
+          "area_mm2": 0.0192
+        },
+        "Remaining active": {
+          "cells": 150,
+          "area_mm2": 0.07831999999999995
+        }
+      },
+      "run_relative": "runs/demos/pingpong-ungrouped-20261201/pingpong/balsa-bundled-data",
+      "hashes": {
+        "configuration": "f261fc3591065cd548d56f9cbade6c6d1ac8478346feba559e08d975332162b6",
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+        "active_constraint_commands": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "normalized_mapped_verilog": "f1c2ec8ad2e098a13842baa722fcaaca6a0b316c69127eeabe127e271a5e5dae",
+        "normalized_exported_sdc": "e0109bf737f4de05f32252e55a2f34c5a230aff015ac3547240e75fa855fa4e8",
+        "power_evidence": "f120ef6e655e4f4c00079604d234a046c7d4a83f61280be03611e4ecc6dd7d0a",
+        "routed_netlist": "238442ad2b893ac1c1a9641149571ccd6762b9b4a1cb450c68804ff52a6f16f9",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11",
+        "pre_final_load_graph": "aa13fecef89fbbd01e259a76737cbb1b6fa181970c7c9d4f001ab3586cb6bdc8",
+        "pre_final_load_ports": "178411d86e4f5a22d6bee94cda87508a81d6df32b626ee3ae1ce6df364bb1870"
+      }
+    },
+    {
+      "id": "pingpong-balsa-dual-rail-ungrouped",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "profile": "incremental",
+      "eval_style": null,
+      "placement_policy": "ungrouped",
+      "load_policy": "incremental",
+      "feedback_policy": "explicit-cuts",
+      "control_factor": "loading",
+      "control_parent_id": null,
+      "guide_columns": 0,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 607,
+      "active_cells": 1122,
+      "area_mm2": 0.30128,
+      "total_power_uw": 143.16279000000003,
+      "core_area_mm2": 0.58064,
+      "die_area_mm2": 0.630432,
+      "final_active_utilization": 0.518875723339763,
+      "modeled_energy_nj_per_operation": 17.12112902292529,
+      "load_cells": 488,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 350,
+          "area_mm2": 0.09823999999999934
+        },
+        "Ordinary drive buffers": {
+          "cells": 22,
+          "area_mm2": 0.00704
+        },
+        "Dedicated loads": {
+          "cells": 488,
+          "area_mm2": 0.10783999999999913
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 262,
+          "area_mm2": 0.08815999999999968
+        }
+      },
+      "run_relative": "runs/demos/pingpong-ungrouped-20261201/pingpong/balsa-dual-rail",
+      "hashes": {
+        "configuration": "8ea525e5a3f8860fa23f70499aea849cd77e3fbbfcedc4651ddb0c1c8cb63a44",
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+        "active_constraint_commands": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "normalized_mapped_verilog": "9be77fc476969a82223d0d16cc6964707a2daeb1540e8eee3d34937cc733265d",
+        "normalized_exported_sdc": "09b71f23534e6ce05fb81d3c1c76492ded81a1356c4a932a2a83c1b685758f66",
+        "power_evidence": "ba314212694873641680967c338abe2f2e426a814474802774ebeaaa8424fa7f",
+        "routed_netlist": "010f437770576696baf8d9652aa548a79539ec20006f962020438ccec7792c1e",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11",
+        "pre_final_load_graph": "15163786b35b7ed068b66c44f84a4d46b1638d4d51f6c4cfa49f19bb3fac441c",
+        "pre_final_load_ports": "10f31765d892e8b4975f459775e1c127ec167597884b68007ca82bfbce316486"
+      }
+    },
+    {
+      "id": "pingpong-flaxc-ungrouped",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "profile": "incremental",
+      "eval_style": "dr",
+      "placement_policy": "ungrouped",
+      "load_policy": "incremental",
+      "feedback_policy": "explicit-cuts",
+      "control_factor": "loading",
+      "control_parent_id": null,
+      "guide_columns": 0,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 578,
+      "active_cells": 1055,
+      "area_mm2": 0.27944,
+      "total_power_uw": 139.93935,
+      "core_area_mm2": 0.55944,
+      "die_area_mm2": 0.608336,
+      "final_active_utilization": 0.4994994994994995,
+      "modeled_energy_nj_per_operation": 19.50069910558074,
+      "load_cells": 441,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 300,
+          "area_mm2": 0.08999999999999969
+        },
+        "Ordinary drive buffers": {
+          "cells": 36,
+          "area_mm2": 0.01152000000000001
+        },
+        "Dedicated loads": {
+          "cells": 441,
+          "area_mm2": 0.08479999999999946
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 278,
+          "area_mm2": 0.09311999999999969
+        }
+      },
+      "run_relative": "runs/demos/pingpong-ungrouped-20261201/pingpong/flaxc",
+      "hashes": {
+        "configuration": "29f830b3ad3fc8181126f6825446540566421f5bbe3b400f467d91e20ef8fc7f",
+        "source": "c36f6c11c595627726a278980d206f0fe9157aa417e1277cb2c90ac2c19e6ef8",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "common_constraints": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+        "active_constraint_commands": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "normalized_mapped_verilog": "3d896c3e31f16af0ae10ea64e6e7749e586920fed8438d68cac2e512ed1a4af1",
+        "normalized_exported_sdc": "73bd5eb7baa3955e0e5f7704a35d248391ce230411c78bb341f0bdccee3f8cef",
+        "power_evidence": "a9246419797e1e85f658e2a43684012a7f13c29be6e779f90a3f6a4c5ec45f4e",
+        "routed_netlist": "cab68be59b9f65ce68786de460fde6603855488d1cb898f4e923bf65c914bfbb",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11",
+        "pre_final_load_graph": "af8da4006237bda74521d318abbc7d4ba4b0440568ba347f39b856e06b00b9bf",
+        "pre_final_load_ports": "ac06835d55f856164a7f2c0192c10ee9f75bec0cf2d2eaaccddcd0dcff4e984c"
+      }
+    },
+    {
+      "id": "pingpong-balsa-bundled-data-ungrouped-rebuild",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "profile": "rebuild-final",
+      "eval_style": null,
+      "placement_policy": "ungrouped",
+      "load_policy": "rebuild-final",
+      "feedback_policy": "explicit-cuts",
+      "control_factor": "loading",
+      "control_parent_id": "pingpong-balsa-bundled-data-ungrouped",
+      "guide_columns": 0,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 199,
+      "active_cells": 441,
+      "area_mm2": 0.15832,
+      "total_power_uw": 107.24686,
+      "core_area_mm2": 0.2808,
+      "die_area_mm2": 0.315744,
+      "final_active_utilization": 0.5638176638176637,
+      "modeled_energy_nj_per_operation": 12.956539975043755,
+      "load_cells": 172,
+      "delay_cells": 48,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 30,
+          "area_mm2": 0.008480000000000003
+        },
+        "Ordinary drive buffers": {
+          "cells": 41,
+          "area_mm2": 0.013120000000000014
+        },
+        "Dedicated loads": {
+          "cells": 172,
+          "area_mm2": 0.03920000000000009
+        },
+        "Protected delays": {
+          "cells": 48,
+          "area_mm2": 0.0192
+        },
+        "Remaining active": {
+          "cells": 150,
+          "area_mm2": 0.07831999999999995
+        }
+      },
+      "run_relative": "runs/demos/pingpong-load-rebuild-20261201/pingpong/balsa-bundled-data",
+      "hashes": {
+        "configuration": "a0054afc9559c1c0ec81b285643ee741d976d4ea72b6d61ddfaca0fbd6486aaf",
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+        "active_constraint_commands": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "normalized_mapped_verilog": "f1c2ec8ad2e098a13842baa722fcaaca6a0b316c69127eeabe127e271a5e5dae",
+        "normalized_exported_sdc": "e0109bf737f4de05f32252e55a2f34c5a230aff015ac3547240e75fa855fa4e8",
+        "power_evidence": "661015d198ee07107b8a0691cc97cdd09a4545a0b79ace81d427a695b097f24b",
+        "routed_netlist": "0e5c14300451e6198cdb45fcf591847b84f7e01214d55d1698cf81db147bd698",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11",
+        "pre_final_load_graph": "aa13fecef89fbbd01e259a76737cbb1b6fa181970c7c9d4f001ab3586cb6bdc8",
+        "pre_final_load_ports": "178411d86e4f5a22d6bee94cda87508a81d6df32b626ee3ae1ce6df364bb1870"
+      }
+    },
+    {
+      "id": "pingpong-balsa-dual-rail-ungrouped-rebuild",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "profile": "rebuild-final",
+      "eval_style": null,
+      "placement_policy": "ungrouped",
+      "load_policy": "rebuild-final",
+      "feedback_policy": "explicit-cuts",
+      "control_factor": "loading",
+      "control_parent_id": "pingpong-balsa-dual-rail-ungrouped",
+      "guide_columns": 0,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 607,
+      "active_cells": 1035,
+      "area_mm2": 0.28784,
+      "total_power_uw": 118.09411999999999,
+      "core_area_mm2": 0.58064,
+      "die_area_mm2": 0.630432,
+      "final_active_utilization": 0.49572885092311925,
+      "modeled_energy_nj_per_operation": 14.07117466220253,
+      "load_cells": 401,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 350,
+          "area_mm2": 0.09823999999999934
+        },
+        "Ordinary drive buffers": {
+          "cells": 22,
+          "area_mm2": 0.00704
+        },
+        "Dedicated loads": {
+          "cells": 401,
+          "area_mm2": 0.09439999999999975
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 262,
+          "area_mm2": 0.08815999999999968
+        }
+      },
+      "run_relative": "runs/demos/pingpong-load-rebuild-20261201/pingpong/balsa-dual-rail",
+      "hashes": {
+        "configuration": "dc59bb23eceeb2a27e7825686337f015b374d4da5d2eed3d2af5d465b4d4cd29",
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+        "active_constraint_commands": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "normalized_mapped_verilog": "9be77fc476969a82223d0d16cc6964707a2daeb1540e8eee3d34937cc733265d",
+        "normalized_exported_sdc": "09b71f23534e6ce05fb81d3c1c76492ded81a1356c4a932a2a83c1b685758f66",
+        "power_evidence": "334059ba6573e9cfdb0ac49789130b196ebea2acda1f3d474e0ac1f9c6927ffa",
+        "routed_netlist": "161943e871f744e95c91d53bf0196996fcf0be9bd27e00b4f59accc2ffacdc34",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11",
+        "pre_final_load_graph": "15163786b35b7ed068b66c44f84a4d46b1638d4d51f6c4cfa49f19bb3fac441c",
+        "pre_final_load_ports": "10f31765d892e8b4975f459775e1c127ec167597884b68007ca82bfbce316486"
+      }
+    },
+    {
+      "id": "pingpong-flaxc-ungrouped-rebuild",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "profile": "rebuild-final",
+      "eval_style": "dr",
+      "placement_policy": "ungrouped",
+      "load_policy": "rebuild-final",
+      "feedback_policy": "explicit-cuts",
+      "control_factor": "loading",
+      "control_parent_id": "pingpong-flaxc-ungrouped",
+      "guide_columns": 0,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 578,
+      "active_cells": 980,
+      "area_mm2": 0.27944,
+      "total_power_uw": 103.51332000000001,
+      "core_area_mm2": 0.55944,
+      "die_area_mm2": 0.608336,
+      "final_active_utilization": 0.4994994994994995,
+      "modeled_energy_nj_per_operation": 14.371062184422698,
+      "load_cells": 366,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 300,
+          "area_mm2": 0.08999999999999969
+        },
+        "Ordinary drive buffers": {
+          "cells": 36,
+          "area_mm2": 0.01152000000000001
+        },
+        "Dedicated loads": {
+          "cells": 366,
+          "area_mm2": 0.08479999999999967
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 278,
+          "area_mm2": 0.09311999999999969
+        }
+      },
+      "run_relative": "runs/demos/pingpong-load-rebuild-20261201/pingpong/flaxc",
+      "hashes": {
+        "configuration": "187a1746102a5302ba9dc92d4b5069c80fb25937269a192f1c88c74902d1561d",
+        "source": "c36f6c11c595627726a278980d206f0fe9157aa417e1277cb2c90ac2c19e6ef8",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "common_constraints": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+        "active_constraint_commands": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "normalized_mapped_verilog": "3d896c3e31f16af0ae10ea64e6e7749e586920fed8438d68cac2e512ed1a4af1",
+        "normalized_exported_sdc": "73bd5eb7baa3955e0e5f7704a35d248391ce230411c78bb341f0bdccee3f8cef",
+        "power_evidence": "331cebc8c130a3a949aef39307d8226b6e2b451de21d0f92a530d7c5c9e36149",
+        "routed_netlist": "574109f03038490a91d3cd6cc0180ef4af77e43dc6161fc9a9fe94169404f686",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11",
+        "pre_final_load_graph": "af8da4006237bda74521d318abbc7d4ba4b0440568ba347f39b856e06b00b9bf",
+        "pre_final_load_ports": "ac06835d55f856164a7f2c0192c10ee9f75bec0cf2d2eaaccddcd0dcff4e984c"
+      }
+    }
+  ]
+}

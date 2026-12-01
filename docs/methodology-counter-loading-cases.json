@@ -1,0 +1,82 @@
+{
+  "scope": "Stateful counter generalization of final-load reconstruction; matched self-update sources, explicit initialization, 45% density, historical hierarchy guides",
+  "cases": [
+    {
+      "id": "counter-sequential-balsa-bundled-data",
+      "group": "loading-control",
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/count10b-balsa-self-update-u45-20261201",
+      "source": "designs/count10b/variants/self-update.balsa",
+      "profile": "incremental",
+      "utilization": 0.45,
+      "load_policy": "incremental",
+      "control_factor": "loading"
+    },
+    {
+      "id": "counter-sequential-balsa-dual-rail",
+      "group": "loading-control",
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/count10b-balsa-self-update-u45-20261201",
+      "source": "designs/count10b/variants/self-update.balsa",
+      "profile": "incremental",
+      "utilization": 0.45,
+      "load_policy": "incremental",
+      "control_factor": "loading"
+    },
+    {
+      "id": "counter-sequential-flaxc",
+      "group": "loading-control",
+      "design": "count10b",
+      "backend": "flaxc",
+      "batch": "runs/demos/count10b-explicit-cuts-u45-20261201",
+      "source": "designs/count10b/count10b.flx",
+      "profile": "incremental",
+      "utilization": 0.45,
+      "eval_style": "dr",
+      "load_policy": "incremental",
+      "control_factor": "loading"
+    },
+    {
+      "id": "counter-sequential-balsa-bundled-data-rebuild",
+      "group": "loading-control",
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/count10b-self-load-rebuild-20261201",
+      "source": "designs/count10b/variants/self-update.balsa",
+      "profile": "rebuild-final",
+      "utilization": 0.45,
+      "load_policy": "rebuild-final",
+      "control_factor": "loading",
+      "control_parent_id": "counter-sequential-balsa-bundled-data"
+    },
+    {
+      "id": "counter-sequential-balsa-dual-rail-rebuild",
+      "group": "loading-control",
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/count10b-self-load-rebuild-20261201",
+      "source": "designs/count10b/variants/self-update.balsa",
+      "profile": "rebuild-final",
+      "utilization": 0.45,
+      "load_policy": "rebuild-final",
+      "control_factor": "loading",
+      "control_parent_id": "counter-sequential-balsa-dual-rail"
+    },
+    {
+      "id": "counter-sequential-flaxc-rebuild",
+      "group": "loading-control",
+      "design": "count10b",
+      "backend": "flaxc",
+      "batch": "runs/demos/count10b-self-load-rebuild-20261201",
+      "source": "designs/count10b/count10b.flx",
+      "profile": "rebuild-final",
+      "utilization": 0.45,
+      "eval_style": "dr",
+      "load_policy": "rebuild-final",
+      "control_factor": "loading",
+      "control_parent_id": "counter-sequential-flaxc"
+    }
+  ]
+}

@@ -151,3 +151,12 @@ python3 -m unittest discover -s flow/common/tests -v
 
 These unit tests need no Cadence license or PDK. They are separate from actual
 functional/physical verification. See [dependency provenance](THIRD_PARTY.md).
+
+The [placement-guide control](published-results/placement-control-2026-12-01/README.md)
+is a paired follow-up: all three pingpong flows pass without hierarchy guides,
+with unchanged dual-rail area and less than 1% bundled area change.
+
+The [final-loading control](published-results/loading-control-2026-12-01/README.md)
+passes all three pingpong flows and traces a large modeled-power artifact to
+staged dummy loads. It includes waveform-based leakage attribution and a
+concrete equal-area, lower-leakage replacement example.

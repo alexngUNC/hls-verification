@@ -142,7 +142,7 @@ def write_summary(batch,summary):
     lines=['# Demo result','',summary['status'],'',
            'Design: '+summary['design']+'; requested stage: '+summary['through']+'.',
            'Timing policy: '+summary['timing_model']+'. Power is modeled; this is not analog/timing/bending signoff.',
-           'Feedback handoff policy: '+summary.get('feedback_policy','legacy')+'. Placement: '+summary.get('placement_policy','hierarchy-guides')+'.','',
+           'Feedback handoff policy: '+summary.get('feedback_policy','legacy')+'. Placement: '+summary.get('placement_policy','hierarchy-guides')+'. Loading: '+summary.get('load_policy','incremental')+'.','',
            '| Flow | Structural | Native physical | Typical /slow /fast routed | Power |',
            '| --- | --- | --- | --- | --- |']
     for r in summary['results']:
@@ -187,6 +187,7 @@ def demo(a):
     terminal.line(f"  Design  {a.design}    Stage  {a.through}    Flows  {len(backends)}    Core limit  {a.cpus}")
     terminal.line('  Feedback handoff policy  '+a.feedback_policy)
     terminal.line('  Placement policy         '+a.placement_policy)
+    terminal.line('  Load policy              '+a.load_policy)
     if 'flaxc' in backends:terminal.line('  FlaxC evaluation style   '+a.flaxc_eval_style)
     if not show_checks(requirements(backends,a.through,a.design),terminal,verbose=False):return 2
     run_id=a.run_id or datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6]
@@ -202,6 +203,7 @@ def demo(a):
     if a.feedback_policy != 'legacy':contract['feedback_policy']=a.feedback_policy
     if a.flaxc_eval_style!='dr':contract['flaxc_eval_style']=a.flaxc_eval_style
     if a.placement_policy!='hierarchy-guides':contract['placement_policy']=a.placement_policy
+    if a.load_policy!='incremental':contract['load_policy']=a.load_policy
     if a.flaxc_source:
         override=a.flaxc_source.resolve()
         contract['flaxc_source_override']={'path':str(override),'sha256':sha(override)}
@@ -219,7 +221,7 @@ def demo(a):
     setup_seconds=time.perf_counter()-start
     report_seconds=None
     def timed_summary(status):
-        return {'design':a.design,'through':a.through,'timing_model':a.timing_model,'feedback_policy':a.feedback_policy,'placement_policy':a.placement_policy,'status':status,'results':results,
+        return {'design':a.design,'through':a.through,'timing_model':a.timing_model,'feedback_policy':a.feedback_policy,'placement_policy':a.placement_policy,'load_policy':a.load_policy,'status':status,'results':results,
                 'timing':{'invocation_id':timing_id,'started_at':started_at,
                           'finished_at':utc_now() if status!='IN PROGRESS' else None,
                           'elapsed_wall_seconds':time.perf_counter()-start,'setup_wall_seconds':setup_seconds,
@@ -240,7 +242,7 @@ def demo(a):
                 if backend=='flaxc' and a.flaxc_source:args+=['--flaxc-source',str(a.flaxc_source.resolve())]
                 if backend=='flaxc':args+=['--flaxc-eval-style',a.flaxc_eval_style]
                 if backend!='flaxc' and a.balsa_source:args+=['--balsa-source',str(a.balsa_source.resolve())]
-                cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization),'--feedback-policy',a.feedback_policy,'--placement-policy',a.placement_policy]+args
+                cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization),'--feedback-policy',a.feedback_policy,'--placement-policy',a.placement_policy,'--load-policy',a.load_policy]+args
                 run.parent.mkdir(parents=True,exist_ok=True)
                 # The preparer owns creation of its run directory; place its console
                 # log alongside it so partial compile failures remain reviewable.
@@ -304,6 +306,7 @@ def main():
             p.add_argument('--balsa-source',type=Path,help='Explicit Balsa source variant; retains the preset contract and oracle')
             p.add_argument('--flaxc-eval-style',choices=['dr','dims'],default='dr',help='FlaxC datapath indication style; independent of physical feedback policy')
             p.add_argument('--placement-policy',choices=['hierarchy-guides','ungrouped'],default='hierarchy-guides',help='Keep historical visual hierarchy columns or remove placement-guide constraints')
+            p.add_argument('--load-policy',choices=['incremental','rebuild-final'],default='incremental',help='Keep early dummy loads or reconstruct only flow-owned unused-output loads after final sizing')
             p.add_argument('--waves',action='store_true');p.add_argument('--run-id');p.add_argument('--resume',action='store_true')
     a=parser.parse_args()
     try:

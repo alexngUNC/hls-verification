@@ -1,0 +1,88 @@
+{
+  "scope": "Identical final-sized pin/port graphs and mapped inputs; reconstruct only owned dummy loads after sizing",
+  "cases": [
+    {
+      "id": "pingpong-balsa-bundled-data-ungrouped",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/pingpong-ungrouped-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "incremental",
+      "utilization": 0.5,
+      "placement_policy": "ungrouped",
+      "load_policy": "incremental",
+      "control_factor": "loading"
+    },
+    {
+      "id": "pingpong-balsa-dual-rail-ungrouped",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/pingpong-ungrouped-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "incremental",
+      "utilization": 0.5,
+      "placement_policy": "ungrouped",
+      "load_policy": "incremental",
+      "control_factor": "loading"
+    },
+    {
+      "id": "pingpong-flaxc-ungrouped",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "batch": "runs/demos/pingpong-ungrouped-20261201",
+      "source": "designs/pingpong/pingpong.flx",
+      "profile": "incremental",
+      "utilization": 0.5,
+      "eval_style": "dr",
+      "placement_policy": "ungrouped",
+      "load_policy": "incremental",
+      "control_factor": "loading"
+    },
+    {
+      "id": "pingpong-balsa-bundled-data-ungrouped-rebuild",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/pingpong-load-rebuild-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "rebuild-final",
+      "utilization": 0.5,
+      "placement_policy": "ungrouped",
+      "load_policy": "rebuild-final",
+      "control_factor": "loading",
+      "control_parent_id": "pingpong-balsa-bundled-data-ungrouped"
+    },
+    {
+      "id": "pingpong-balsa-dual-rail-ungrouped-rebuild",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/pingpong-load-rebuild-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "rebuild-final",
+      "utilization": 0.5,
+      "placement_policy": "ungrouped",
+      "load_policy": "rebuild-final",
+      "control_factor": "loading",
+      "control_parent_id": "pingpong-balsa-dual-rail-ungrouped"
+    },
+    {
+      "id": "pingpong-flaxc-ungrouped-rebuild",
+      "group": "loading-control",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "batch": "runs/demos/pingpong-load-rebuild-20261201",
+      "source": "designs/pingpong/pingpong.flx",
+      "profile": "rebuild-final",
+      "utilization": 0.5,
+      "eval_style": "dr",
+      "placement_policy": "ungrouped",
+      "load_policy": "rebuild-final",
+      "control_factor": "loading",
+      "control_parent_id": "pingpong-flaxc-ungrouped"
+    }
+  ]
+}

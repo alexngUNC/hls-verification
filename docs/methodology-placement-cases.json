@@ -1,0 +1,76 @@
+{
+  "scope": "Same mapped netlist, exported SDC, source and workload; only placement-guide policy changes",
+  "cases": [
+    {
+      "id": "pingpong-balsa-bundled-data",
+      "group": "placement-control",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/pingpong-explicit-cuts-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "hierarchy-guides",
+      "utilization": 0.5,
+      "placement_policy": "hierarchy-guides"
+    },
+    {
+      "id": "pingpong-balsa-dual-rail",
+      "group": "placement-control",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/pingpong-explicit-cuts-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "hierarchy-guides",
+      "utilization": 0.5,
+      "placement_policy": "hierarchy-guides"
+    },
+    {
+      "id": "pingpong-flaxc",
+      "group": "placement-control",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "batch": "runs/demos/pingpong-explicit-cuts-20261201",
+      "source": "designs/pingpong/pingpong.flx",
+      "profile": "hierarchy-guides",
+      "utilization": 0.5,
+      "eval_style": "dr",
+      "placement_policy": "hierarchy-guides"
+    },
+    {
+      "id": "pingpong-balsa-bundled-data-ungrouped",
+      "group": "placement-control",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/pingpong-ungrouped-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "ungrouped",
+      "utilization": 0.5,
+      "placement_policy": "ungrouped",
+      "control_parent_id": "pingpong-balsa-bundled-data"
+    },
+    {
+      "id": "pingpong-balsa-dual-rail-ungrouped",
+      "group": "placement-control",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/pingpong-ungrouped-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "ungrouped",
+      "utilization": 0.5,
+      "placement_policy": "ungrouped",
+      "control_parent_id": "pingpong-balsa-dual-rail"
+    },
+    {
+      "id": "pingpong-flaxc-ungrouped",
+      "group": "placement-control",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "batch": "runs/demos/pingpong-ungrouped-20261201",
+      "source": "designs/pingpong/pingpong.flx",
+      "profile": "ungrouped",
+      "utilization": 0.5,
+      "eval_style": "dr",
+      "placement_policy": "ungrouped",
+      "control_parent_id": "pingpong-flaxc"
+    }
+  ]
+}

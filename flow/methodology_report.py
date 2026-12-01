@@ -2,6 +2,7 @@
 """Collect declared controlled cases, revalidating native/replay/power evidence."""
 import argparse
 import csv
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -11,6 +12,40 @@ from common.scripts.minimum_load import libraries
 from execution import sha
 from power import effective_activity, parse_power, prerequisites
 from report import area
+
+
+def command_hash(path, comment):
+    """Ignore only standalone comments/blank lines, never active statements."""
+    text='\n'.join(line.strip() for line in path.read_text().splitlines()
+                   if line.strip() and not line.lstrip().startswith(comment))
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def validate_parent_controls(rows):
+    by_id={r['id']:r for r in rows}
+    if len(by_id)!=len(rows):raise ValueError('Duplicate controlled case ID')
+    for row in rows:
+        if not row.get('control_parent_id'):continue
+        parent=by_id[row['control_parent_id']]
+        factor=row.get('control_factor','placement')
+        if factor not in ('placement','loading'):raise ValueError('Unknown controlled factor')
+        if parent.get('feedback_policy','explicit-cuts')!=row.get('feedback_policy','explicit-cuts'):
+            raise ValueError('Parent differs in feedback policy')
+        fixed='load_policy' if factor=='placement' else 'placement_policy'
+        if row.get(fixed)!=parent.get(fixed):raise ValueError('Parent differs in '+fixed)
+        if factor=='loading':
+            for key in ['pre_final_load_graph','pre_final_load_ports']:
+                if row['hashes'][key]!=parent['hashes'][key]:
+                    raise ValueError('Loading parent differs in pre-rebuild native topology')
+        for key in ['source','mapping','active_constraint_commands','normalized_mapped_verilog',
+                    'normalized_exported_sdc','full_vectors','activity_vectors']:
+            if row['hashes'][key]!=parent['hashes'][key]:
+                raise ValueError('Controlled parent differs in '+key+': '+row['id'])
+        if row['utilization']!=parent['utilization'] or row['eval_style']!=parent['eval_style']:
+            raise ValueError('Controlled parent differs in density/indication style')
+        for key in ['core_area_mm2','die_area_mm2']:
+            if not math.isclose(row[key],parent[key],abs_tol=1e-12):
+                raise ValueError('Controlled parent differs in floorplan geometry')
 
 
 def collect(root, manifest, lib):
@@ -34,9 +69,18 @@ def collect(root, manifest, lib):
             raise ValueError('Source experiment changed: '+case['id'])
         if config['initial_utilization'] != case['utilization'] or config.get('feedback_policy')!='explicit-cuts':
             raise ValueError('Wrong physical control: '+case['id'])
+        placement=config.get('placement_policy','hierarchy-guides')
+        if placement != case.get('placement_policy','hierarchy-guides'):
+            raise ValueError('Wrong placement policy: '+case['id'])
+        loading=config.get('load_policy','incremental')
+        if loading!=case.get('load_policy','incremental'):raise ValueError('Wrong load policy')
+        physical_log=(run/'innovus-console.log').read_text()
+        guide_columns=physical_log.count('-> guide column')
+        if placement=='ungrouped' and ('HLS_PLACEMENT_POLICY ungrouped' not in physical_log or guide_columns):
+            raise ValueError('Ungrouped policy was not actually applied')
         if config.get('drc_cleanup_passes',0):
             raise ValueError('Diagnostic routing cleanup is not a controlled accepted case')
-        if 'HLS_GLOBAL_DRC_CLEANUP' in (run/'innovus-console.log').read_text():
+        if 'HLS_GLOBAL_DRC_CLEANUP' in physical_log:
             raise ValueError('Diagnostic routing cleanup executed in accepted case')
         plan_record=json.loads((run/'out/load-policy/import/load-plan.json').read_text())
         views=sorted((Path(name).name,digest) for name,digest in plan_record['hashes'].items() if name.endswith('.lib'))
@@ -48,9 +92,10 @@ def collect(root, manifest, lib):
             raise ValueError('Technology mapping changed across controlled cases')
         mappings[case['backend']]=mapping
         constraint=sha(run/'flow/constraints.sdc')
-        if constraints is not None and constraint!=constraints:
+        active_constraints=command_hash(run/'flow/constraints.sdc','#')
+        if constraints is not None and active_constraints!=constraints:
             raise ValueError('Common constraint policy changed across cases')
-        constraints=constraint
+        constraints=active_constraints
         if case['backend']=='flaxc' and config.get('flaxc_eval_style','dr') != case['eval_style']:
             raise ValueError('Wrong indication style: '+case['id'])
         power = json.loads((run/'power/evidence.json').read_text())
@@ -99,9 +144,14 @@ def collect(root, manifest, lib):
         result.append({
             'id':case['id'],'group':case['group'],'design':case['design'],
             'backend':case['backend'],'profile':case['profile'],'eval_style':case.get('eval_style'),
+            'placement_policy':placement,'load_policy':loading,'feedback_policy':config['feedback_policy'],
+            'control_factor':case.get('control_factor','placement'),'control_parent_id':case.get('control_parent_id'),
+            'guide_columns':guide_columns,
             'utilization':case['utilization'],'source_variable_bits':variable_bits,
             'initial_mapped_cells':int(initial[1]),'active_cells':measured['active_cells'],
             'area_mm2':measured['area_mm2'],'total_power_uw':values['total_w']*1e6,
+            'core_area_mm2':measured['core_area_mm2'],'die_area_mm2':measured['die_area_mm2'],
+            'final_active_utilization':measured['area_mm2']/measured['core_area_mm2'],
             'modeled_energy_nj_per_operation':values['modeled_energy_j_per_operation']*1e9,
             'load_cells':measured['dedicated_load_cells'],'delay_cells':measured['preserved_delay_cells'],
             'status':'VERIFIED_WITH_CLAMPING_POWER_ESTIMATED',
@@ -109,9 +159,15 @@ def collect(root, manifest, lib):
             'run_relative':str(run.relative_to(root)),
             'hashes':{'configuration':sha(run/'configuration.json'),'source':sha(root/case['source']),
                       'mapping':mapping,'common_constraints':constraint,
+                      'active_constraint_commands':active_constraints,
+                      'normalized_mapped_verilog':command_hash(run/'out'/(config['top']+'_syn_apr.v'),'//'),
+                      'normalized_exported_sdc':command_hash(run/'out'/(config['top']+'_syn.sdc'),'#'),
                       'power_evidence':sha(run/'power/evidence.json'),'routed_netlist':measured['netlist_sha256'],
-                      'full_vectors':hashes[0],'activity_vectors':hashes[1]},
+                      'full_vectors':hashes[0],'activity_vectors':hashes[1],
+                      'pre_final_load_graph':sha(run/'out/load-policy'/('rebuild' if loading=='rebuild-final' else 'postroute')/'physical-pins.tsv'),
+                      'pre_final_load_ports':sha(run/'out/load-policy'/('rebuild' if loading=='rebuild-final' else 'postroute')/'primary-ports.tsv')},
         })
+    validate_parent_controls(result)
     return result
 
 

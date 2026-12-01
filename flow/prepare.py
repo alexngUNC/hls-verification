@@ -38,6 +38,7 @@ def main():
     p.add_argument('--balsa-source', type=Path, help='Named Balsa source experiment with the same top/contract/oracle')
     p.add_argument('--flaxc-eval-style', choices=['dr','dims'], default='dr')
     p.add_argument('--placement-policy', choices=['hierarchy-guides','ungrouped'], default='hierarchy-guides')
+    p.add_argument('--load-policy', choices=['incremental','rebuild-final'], default='incremental')
     a = p.parse_args()
     if not .10 <= a.utilization <= .85:p.error('Utilization must be 0.10 through 0.85')
     if a.backend!='flaxc' and not a.balsa_repo:p.error('--balsa-repo is required for Balsa')
@@ -120,6 +121,7 @@ def main():
                  'set ::env(HLS_REQUIRE_DELAYS) ' + str(need_delay),
                  'set ::env(HLS_FEEDBACK_POLICY) {' + a.feedback_policy + '}',
                  'set ::env(HLS_PLACEMENT_POLICY) {' + a.placement_policy + '}',
+                 'set ::env(HLS_LOAD_POLICY) {' + a.load_policy + '}',
                  'set ::env(HLS_UNUSED_INPUTS) {' + ' '.join(unused) + '}',
                  'if {[catch {source [file join [pwd] flow ' + script + ']} detail]} {',
                  ' puts stderr "HLS_STAGE_FAILED: $detail"', ' exit 1', '}',
@@ -133,6 +135,7 @@ def main():
               'source_override': str(source) if a.flaxc_source or a.balsa_source else None,
               'flaxc_eval_style': a.flaxc_eval_style if a.backend=='flaxc' else None,
               'placement_policy': a.placement_policy,
+              'load_policy': a.load_policy,
               'target_changes': changes, 'source_proven_unused_wrapper_inputs': unused,
               'instance_specific_repair_lists': [],
               'hashes': {str(x.relative_to(run)): sha(x) for x in files}}

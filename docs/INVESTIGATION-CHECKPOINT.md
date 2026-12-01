@@ -8,8 +8,8 @@ differences, but the historical branded area rankings mixed these factors.
 
 Start with the [concise summary](PHYSICAL-DIFFERENCES-SUMMARY.md),
 [controlled tables/figures](../published-results/methodology-2026-12-01/README.md),
-and [root-cause audit](METHODOLOGY-AUDIT.md). Ten controlled cases are fully
-accepted under the stated negative-delay clamping/modeling assumptions. Do not
+and [root-cause audit](METHODOLOGY-AUDIT.md). The original ten controlled cases plus three placement and three loading
+follow-ups are fully accepted under the stated negative-delay clamping/modeling assumptions. Do not
 replace the eleven-circuit historical table or claim universal compiler rankings.
 
 No compiler repository was edited. Source experiments live in the parent
@@ -47,21 +47,40 @@ repository under `designs/count10b/variants/`. Default physical policy remains
 - Text elaboration inventories are now emitted before physical optimization.
 - Failed optional global routing cleanup did not fix the counter short. Its
   knob/code were removed from the maintained flow. A separate placement-guide
-  policy experiment is pending, as described below.
+  policy control passes all three pingpong flows, as described below.
 - Aggregate collection revalidates sources, all three library hashes, mapping,
   constraints, native area, replay/activity/power evidence and absence of physical
   automatic loop buffers. Figures are reproducible from curated data without EDA.
 
 ## Evidence locations and failures
 
-**Additional work active after the ten-case collection:** the source audit found
-that `DO_GROUPS=1` creates one visual hierarchy guide for Balsa pingpong but two
-for FlaxC. A general `--placement-policy ungrouped` option is now being qualified
-in `runs/demos/pingpong-ungrouped-20261201/`, all three flows at 50%, two cores,
-same preset sources/DR styles and explicit feedback cuts. Do not claim these
-three additional cases passed until native/replay/power checks finish. Compare
-native synthesis inventories with the guided parent cases to isolate placement.
-The ten-case curated publication remains unchanged while this run is pending.
+**Completed placement control:** `runs/demos/pingpong-ungrouped-20261201/`
+passes all three flows at 50%, two cores, same preset sources/DR styles and
+explicit feedback cuts. Removing one Balsa / two FlaxC guides leaves both DR
+areas unchanged and reduces bundled area by 0.59%, with bundled power up 2.60%.
+The collector verifies identical normalized synthesis topology and exported SDC,
+source, mapping, constraints, vectors, utilization, and floorplan areas.
+[Curated paired results and figure](../published-results/placement-control-2026-12-01/README.md).
+
+**Completed final-loading control:** `runs/demos/pingpong-load-rebuild-20261201/`
+passes all three flows at 50%, two cores, explicit cuts and ungrouped placement.
+Complete sized pin/port graphs match parents. All non-load active categories
+retain counts/areas. Rebuilding only owned dummy loads reduces area 2.08% /
+4.46% / 0%, and modeled power 3.64% / 17.51% / 26.03%, respectively. Independent
+Liberty-state/VCD integration explains essentially all the leakage decrease.
+[Curated paired table, plot and concrete FlaxC example](../published-results/loading-control-2026-12-01/README.md).
+The generic opt-in `--load-policy rebuild-final` validates ownership, exact
+inverter types and unused outputs before removal; native completion and immutable
+input hashes are checked on reuse. All-corner zero-wire min/max planning and
+all existing native/replay/power gates remain mandatory. Default is `incremental`.
+
+**Active generalization:** `runs/demos/count10b-self-load-rebuild-20261201/`, all
+three flows at 45%, two cores, explicit cuts, historical hierarchy guides and
+matched sequential self-update sources (explicit initial zero). It compares to
+the corresponding existing self-update cases, changing only final loading.
+`docs/methodology-counter-loading-cases.json` declares the pairs. Do not claim
+this counter batch passes until each native/replay/power gate finishes. Check its
+status/logs before launching another native job. No compiler repository changed.
 
 `docs/methodology-cases.json` selects the ten accepted cases. Its relative batch
 paths resolve under ignored `runs/demos/`; the curated results JSON binds receipts
@@ -88,13 +107,14 @@ when provenance and area-category checks were strengthened.
 
 ## Prioritized next experiments
 
-1. **Final loading reconstruction, holding other controls fixed.** First qualify
+1. **Extend final-loading reconstruction beyond pingpong.** The controlled
+   pingpong experiment passes; finish the counter generalization above. It tests
    rebuilding only the flow-owned dummy loads after the last sizing pass, rather
    than retaining early loads and appending more. Validate ownership/cell types
    and unused outputs before removal; do not delete useful logic. Keep initial
-   sizing/placement policy fixed to isolate this change. The current pin-bound
-   replan predicts small area changes, and no area reduction for FlaxC pingpong
-   despite fewer cells. All three corners, native limits, routed replay and
+   sizing/placement policy fixed to isolate this change. The pingpong area predictions were confirmed, including
+   unchanged FlaxC area despite fewer cells. Model leakage attribution now
+   explains the large power reduction. All three corners, native limits, routed replay and
    checked power must pass before calling a saving real.
 2. **Extracted-aware loading is a separate experiment.** Nominal wire screening
    is not all-corner proof. Wire routed solely to dummy cells can disappear when
@@ -141,7 +161,7 @@ replacement: real cell area/power/loading/reset views and full reruns are needed
   repair lists, timing-violation waivers or compilation-only functional passes.
 - Negative-delay clamping is accepted for current comparisons; full timing-model,
   analog and bending qualification remain deferred. Calibre signoff is not claimed.
-- The original ten controlled cases are complete; check the placement-control
+- The original ten controlled cases are complete; check the loading-control
   batch above for current activity before launching another job. Do not restart completed
   physical jobs merely to regenerate tables/plots; collection and plotting are
   separate commands. Extend the candidate to other presets only with new evidence.

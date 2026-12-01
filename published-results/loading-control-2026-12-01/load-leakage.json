@@ -1,0 +1,245 @@
+{
+  "scope": "Nominal library/VCD reconstruction of load leakage, not an independent analog result",
+  "cases": [
+    {
+      "id": "pingpong-balsa-bundled-data-ungrouped",
+      "backend": "balsa-bundled-data",
+      "profile": "incremental",
+      "scope": "Nominal Liberty/VCD leakage reconstruction; checked native total remains authoritative",
+      "load_cells": 194,
+      "load_leakage_uw": 10.896320590890376,
+      "native_total_leakage_uw": 110.99409999999999,
+      "remaining_leakage_uw": 100.09777940910962,
+      "cells": {
+        "INV_X2PC_T5": {
+          "count": 43,
+          "sum_high_fraction": 22.963330287529093,
+          "modeled_leakage_uw": 1.7497238061520306,
+          "input_low_leakage_uw": 5.53636e-06,
+          "input_high_leakage_uw": 0.0761916
+        },
+        "INV_X4RL_T5": {
+          "count": 122,
+          "sum_high_fraction": 26.36451071835198,
+          "modeled_leakage_uw": 7.851100519970887,
+          "input_low_leakage_uw": 2.6157e-06,
+          "input_high_leakage_uw": 0.297781
+        },
+        "INV_X1PC_T5": {
+          "count": 29,
+          "sum_high_fraction": 17.00243779877172,
+          "modeled_leakage_uw": 1.2954962647674582,
+          "input_low_leakage_uw": 5.15323e-06,
+          "input_high_leakage_uw": 0.07619110000000001
+        }
+      },
+      "hashes": {
+        "library": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "activity": "4da01994eafacc7297165020f071e4562c1ffbfa6e9f07a2c514b120fe7cb6a5",
+        "power_evidence": "f120ef6e655e4f4c00079604d234a046c7d4a83f61280be03611e4ecc6dd7d0a",
+        "inventory": "b9f953df01b6812327620befd54e643f257278e6406c25d9826bfdabaac2d988",
+        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+      }
+    },
+    {
+      "id": "pingpong-balsa-dual-rail-ungrouped",
+      "backend": "balsa-dual-rail",
+      "profile": "incremental",
+      "scope": "Nominal Liberty/VCD leakage reconstruction; checked native total remains authoritative",
+      "load_cells": 488,
+      "load_leakage_uw": 41.95066773758341,
+      "native_total_leakage_uw": 142.83423,
+      "remaining_leakage_uw": 100.88356226241658,
+      "cells": {
+        "INV_X1PC_T5": {
+          "count": 99,
+          "sum_high_fraction": 82.73956113062397,
+          "modeled_leakage_uw": 6.304101969840878,
+          "input_low_leakage_uw": 5.15323e-06,
+          "input_high_leakage_uw": 0.07619110000000001
+        },
+        "INV_X4RL_T5": {
+          "count": 302,
+          "sum_high_fraction": 114.51389514363225,
+          "modeled_leakage_uw": 34.10055261717047,
+          "input_low_leakage_uw": 2.6157e-06,
+          "input_high_leakage_uw": 0.297781
+        },
+        "INV_X2PC_T5": {
+          "count": 87,
+          "sum_high_fraction": 20.286275644258488,
+          "modeled_leakage_uw": 1.5460131505720591,
+          "input_low_leakage_uw": 5.53636e-06,
+          "input_high_leakage_uw": 0.0761916
+        }
+      },
+      "hashes": {
+        "library": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "activity": "0667714e2c6a91b6fc80230ef0817edbe20b7b776b5b830ce66eb74cd415d8e0",
+        "power_evidence": "ba314212694873641680967c338abe2f2e426a814474802774ebeaaa8424fa7f",
+        "inventory": "6c4658bcaa066f08261280ebbc10a2daa91eaffa510f4aa2dee4a30663fbb3ef",
+        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+      }
+    },
+    {
+      "id": "pingpong-flaxc-ungrouped",
+      "backend": "flaxc",
+      "profile": "incremental",
+      "scope": "Nominal Liberty/VCD leakage reconstruction; checked native total remains authoritative",
+      "load_cells": 441,
+      "load_leakage_uw": 49.02883490582956,
+      "native_total_leakage_uw": 139.65313,
+      "remaining_leakage_uw": 90.62429509417044,
+      "cells": {
+        "INV_X4RL_T5": {
+          "count": 352,
+          "sum_high_fraction": 159.0648083837856,
+          "modeled_leakage_uw": 47.36698236591272,
+          "input_low_leakage_uw": 2.6157e-06,
+          "input_high_leakage_uw": 0.297781
+        },
+        "INV_X2PC_T5": {
+          "count": 82,
+          "sum_high_fraction": 21.613928355630758,
+          "modeled_leakage_uw": 1.6471341027324846,
+          "input_low_leakage_uw": 5.53636e-06,
+          "input_high_leakage_uw": 0.0761916
+        },
+        "INV_X1PC_T5": {
+          "count": 7,
+          "sum_high_fraction": 0.19271749183192194,
+          "modeled_leakage_uw": 0.014718437184354716,
+          "input_low_leakage_uw": 5.15323e-06,
+          "input_high_leakage_uw": 0.07619110000000001
+        }
+      },
+      "hashes": {
+        "library": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "activity": "840c54a9ca615bc032eabb393c92ac923600da8ee37f5f844e8e22421f82285f",
+        "power_evidence": "a9246419797e1e85f658e2a43684012a7f13c29be6e779f90a3f6a4c5ec45f4e",
+        "inventory": "d60cd82ec0fa517abdcb23a844ba020427c06da01069d4e907c35e5d57dd8df0",
+        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+      }
+    },
+    {
+      "id": "pingpong-balsa-bundled-data-ungrouped-rebuild",
+      "backend": "balsa-bundled-data",
+      "profile": "rebuild-final",
+      "scope": "Nominal Liberty/VCD leakage reconstruction; checked native total remains authoritative",
+      "load_cells": 172,
+      "load_leakage_uw": 6.852574088320456,
+      "native_total_leakage_uw": 106.94848,
+      "remaining_leakage_uw": 100.09590591167955,
+      "cells": {
+        "INV_X4RL_T5": {
+          "count": 99,
+          "sum_high_fraction": 12.770108861052616,
+          "modeled_leakage_uw": 3.802921338279363,
+          "input_low_leakage_uw": 2.6157e-06,
+          "input_high_leakage_uw": 0.297781
+        },
+        "INV_X2PC_T5": {
+          "count": 61,
+          "sum_high_fraction": 34.36765448986324,
+          "modeled_leakage_uw": 2.6186740300822535,
+          "input_low_leakage_uw": 5.53636e-06,
+          "input_high_leakage_uw": 0.0761916
+        },
+        "INV_X1PC_T5": {
+          "count": 12,
+          "sum_high_fraction": 5.656120314416341,
+          "modeled_leakage_uw": 0.4309787199588392,
+          "input_low_leakage_uw": 5.15323e-06,
+          "input_high_leakage_uw": 0.07619110000000001
+        }
+      },
+      "hashes": {
+        "library": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "activity": "9f20fbf691b2b384faf3722cda755a029d7c867e82410c2d3421c3e83c3c89a3",
+        "power_evidence": "661015d198ee07107b8a0691cc97cdd09a4545a0b79ace81d427a695b097f24b",
+        "inventory": "bf654d2e6996c129cc6fcdbf78f7f62d254f8a77a861ad92a74c410ad47c52e3",
+        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+      }
+    },
+    {
+      "id": "pingpong-balsa-dual-rail-ungrouped-rebuild",
+      "backend": "balsa-dual-rail",
+      "profile": "rebuild-final",
+      "scope": "Nominal Liberty/VCD leakage reconstruction; checked native total remains authoritative",
+      "load_cells": 401,
+      "load_leakage_uw": 16.888337883767885,
+      "native_total_leakage_uw": 117.75992000000001,
+      "remaining_leakage_uw": 100.87158211623212,
+      "cells": {
+        "INV_X4RL_T5": {
+          "count": 212,
+          "sum_high_fraction": 30.066529499195834,
+          "modeled_leakage_uw": 8.953717104178818,
+          "input_low_leakage_uw": 2.6157e-06,
+          "input_high_leakage_uw": 0.297781
+        },
+        "INV_X2PC_T5": {
+          "count": 171,
+          "sum_high_fraction": 102.48642969342609,
+          "modeled_leakage_uw": 7.808984372419748,
+          "input_low_leakage_uw": 5.53636e-06,
+          "input_high_leakage_uw": 0.0761916
+        },
+        "INV_X1PC_T5": {
+          "count": 18,
+          "sum_high_fraction": 1.6478583564542078,
+          "modeled_leakage_uw": 0.12563640716931995,
+          "input_low_leakage_uw": 5.15323e-06,
+          "input_high_leakage_uw": 0.07619110000000001
+        }
+      },
+      "hashes": {
+        "library": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "activity": "ddeb30bde02090ce78bf2a971765fae29dedc138f0fb0eda098e519a5f46fe9c",
+        "power_evidence": "334059ba6573e9cfdb0ac49789130b196ebea2acda1f3d474e0ac1f9c6927ffa",
+        "inventory": "3a8f31f8ec28fdfa0acee5a6814bd2a27e56845d49ac9a68c2ef2dc626cd7f1d",
+        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+      }
+    },
+    {
+      "id": "pingpong-flaxc-ungrouped-rebuild",
+      "backend": "flaxc",
+      "profile": "rebuild-final",
+      "scope": "Nominal Liberty/VCD leakage reconstruction; checked native total remains authoritative",
+      "load_cells": 366,
+      "load_leakage_uw": 12.592576415518048,
+      "native_total_leakage_uw": 103.22258,
+      "remaining_leakage_uw": 90.63000358448194,
+      "cells": {
+        "INV_X1PC_T5": {
+          "count": 82,
+          "sum_high_fraction": 70.33735559983852,
+          "modeled_leakage_uw": 5.359140594531861,
+          "input_low_leakage_uw": 5.15323e-06,
+          "input_high_leakage_uw": 0.07619110000000001
+        },
+        "INV_X4RL_T5": {
+          "count": 202,
+          "sum_high_fraction": 18.75831363973414,
+          "modeled_leakage_uw": 5.586348699232685,
+          "input_low_leakage_uw": 2.6157e-06,
+          "input_high_leakage_uw": 0.297781
+        },
+        "INV_X2PC_T5": {
+          "count": 82,
+          "sum_high_fraction": 21.613311694567834,
+          "modeled_leakage_uw": 1.6470871217535017,
+          "input_low_leakage_uw": 5.53636e-06,
+          "input_high_leakage_uw": 0.0761916
+        }
+      },
+      "hashes": {
+        "library": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "activity": "5932643d72d6bc06893e0a3f48533c7853d4041406cade1392b9674ccca4b1b2",
+        "power_evidence": "331cebc8c130a3a949aef39307d8226b6e2b451de21d0f92a530d7c5c9e36149",
+        "inventory": "e99b8880296a8f630cdf993db3135a86a93e854dea2e53d165bf2a4d5fc97d2c",
+        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+      }
+    }
+  ]
+}

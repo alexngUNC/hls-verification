@@ -79,6 +79,7 @@ def main():
                 row['source_sha256']=config['source_sha256']
                 row['flaxc_eval_style']=config.get('flaxc_eval_style','dr') if backend=='flaxc' else None
                 row['placement_policy']=config.get('placement_policy','hierarchy-guides')
+                row['load_policy']=config.get('load_policy','incremental')
                 if row['feedback_policy']=='explicit-cuts':
                     row['feedback_handoff_certificate_sha256']=sha(run/'out/feedback-handoff.json')
                 power_file=run/'power/evidence.json'
@@ -134,7 +135,7 @@ def main():
             'selection_manifest_sha256':sha(selected_path) if selected_path.exists() else None,
             'failed_attempts':failed_attempts,'rows':rows}
     (out/'comparison.json').write_text(json.dumps(result,indent=2)+'\n')
-    fields=['design','backend','feedback_policy','placement_policy','source_variant','source_sha256','flaxc_eval_style','status','area_mm2','active_cells','dedicated_load_cells','preserved_delay_cells',
+    fields=['design','backend','feedback_policy','placement_policy','load_policy','source_variant','source_sha256','flaxc_eval_style','status','area_mm2','active_cells','dedicated_load_cells','preserved_delay_cells',
             'total_power_uw','leakage_power_uw','dynamic_power_uw','modeled_energy_nj_per_operation','core_area_mm2','die_area_mm2','initial_utilization']
     with (out/'comparison.csv').open('w') as f:
         writer=csv.DictWriter(f,fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)

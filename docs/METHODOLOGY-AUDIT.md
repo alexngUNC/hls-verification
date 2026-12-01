@@ -17,7 +17,7 @@ common script nor matching output vectors alone isolates compiler efficiency.
 | Port-path objective, fanout, external driver/load | Shared but chosen constraints | 75,000 ns path objective, fanout 8, and the fixed environment can affect sizing/buffering differently. They need controlled sensitivity experiments; they are not compiler characteristics or qualified performance requirements. |
 | Power workload and dwell times | Verification/measurement environment | The synthetic serial workload waits 1,750 ns to supply requested data and holds valid output for 100,000 ns before acknowledgement. Identical logical vectors do not mean identical switching rate or state dwell. Current power is conditional on this environment; representative/fixed-arrival-rate sensitivities remain. |
 | Placement density and routing convergence | Physical implementation policy | The FlaxC explicit-cut counter has one short at 50% utilization, even after a generic global cleanup. A 45% retry passes all gates and is recorded separately. Do not assign a density-change effect to the HLS method. |
-| Hierarchy-based placement columns | Inherited layout/readability policy | `DO_GROUPS=1` creates visual columns from top-level hierarchy: one `raw` guide for Balsa pingpong versus two FlaxC process guides. This is not symmetric across compilers. An ungrouped same-source/50% experiment is in progress; no additional results are claimed yet. |
+| Hierarchy-based placement columns | Inherited layout/readability policy | `DO_GROUPS=1` creates visual columns from top-level hierarchy: one `raw` guide for Balsa pingpong versus two FlaxC process guides. This is not symmetric across compilers. The paired ungrouped experiment passes all three flows: both DR areas are unchanged; bundled area falls 0.59% while modeled power rises 2.60%. Guides do not explain the large pingpong gaps. See the [placement control](../published-results/placement-control-2026-12-01/README.md). |
 | Preserving structural gates | Asynchronous implementation constraint plus optimization policy | Arbitrary feedback/Boolean optimization can break behavior. Preserving everything also retains source/template inefficiencies. Investigate safe changes before rail expansion or in qualified templates. |
 | Balsa DR state-holding minterms versus FlaxC AL networks | Evidence of different circuit-generation methods | Visible in generated primitives before APR. Physical cost also depends on our technology decomposition; primitive counts alone are not a normalized gate-area comparison. |
 | FlaxC `dr` versus `dims` evaluation | Different indication methods/assumptions | The pinned builder maps an AIG AND to AND/OR rails in `dr`, versus four C2 combination terms and an OR tree in `dims`. The same-source pingpong experiment passes both; mapped cells before optimization rise from 578 to 1,010. Its documentation gives `dr` an internal-settling assumption. Selected Balsa arithmetic templates use state-holding minterms; whole-circuit indication equivalence is not established. |
@@ -46,7 +46,7 @@ is finite routed functional verification under accepted negative-delay clamping,
 with real cut-input gate-delay arcs retained in the routed SDF. It is not formal
 or analog/timing/bending qualification.
 
-## Loading policy: read-only screening, not new physical measurements
+## Loading policy: screening followed by a verified physical control
 
 The new `flow/loading_audit.py` removes generated load inputs **from an in-memory
 graph only**, then recomputes a plan using all three supplied pin-bound corners.
@@ -76,6 +76,24 @@ solely to dummy loads can disappear with those loads; their ground capacitance
 cannot be assumed to remain as a minimum-load floor. A future physical candidate
 must regenerate loading after final sizing/extraction and rerun physical checks,
 three-corner replay and activity/power. No minimum-capacitance waiver is proposed.
+
+The follow-up [physical loading control](../published-results/loading-control-2026-12-01/README.md)
+now passes all three ungrouped pingpong flows. Rebuilding only owned dummy loads
+after the same sizing reduces bundled area 2.08%, DR Balsa area 4.46%, and leaves
+FlaxC area unchanged. Modeled power falls 3.64%, 17.51% and 26.03%, respectively.
+Complete pre-removal sized pin/port graphs match their parents. All non-load
+active-cell categories retain their counts and areas. This qualifies the
+consolidation step on this circuit; it does **not** qualify extracted-wire-based
+load removal or every preset.
+
+The new `flow/load_power_audit.py` integrates verified VCD input duty and weights
+actual nominal Liberty high/low leakage states. Reconstructed dummy-load leakage
+falls 41.95067 → 16.88834 µW for Balsa DR and 49.02883 → 12.59258 µW for FlaxC;
+remaining native leakage is nearly unchanged. In FlaxC, 75 pairs of 160 µm²
+`INV_X4RL_T5` become single 320 µm² `INV_X1PC_T5` loads: equal area, very different
+state leakage. The linked report gives a concrete capacitance and leakage example.
+Thus counts, area and power need separate explanations. These are model-based
+attributions, not measured device power.
 
 ## What would support a compiler-method claim
 
@@ -280,8 +298,8 @@ in the run manifest, and checked with the existing preset contract and oracle.
 
 The unsuccessful optional global-routing-cleanup experiment is retained only
 in its failed sandbox. Its knob and code were removed from the maintained flow.
-The separate new placement-policy option is now being qualified; it disables
-visual hierarchy guides rather than repairing individual nets. No new repair is
+The separate placement-policy option passes all three pingpong flows; it disables
+visual hierarchy guides. The paired control finds no large area effect here. No new repair is
 retained merely because it was tried. Reset, loading and latch-delay protections
 remain until a qualified replacement satisfies their actual constraints.
 

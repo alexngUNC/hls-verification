@@ -3,25 +3,7 @@
 if {![info exists FLX_LOAD_STAGE]} {error "Missing load-policy stage"}
 set graph_dir $OUT/load-policy/$FLX_LOAD_STAGE
 file mkdir $graph_dir
-set f [open $graph_dir/physical-pins.tsv w]
-puts $f "instance\tcell\tpin\tnet"
-foreach inst [dbGet top.insts] {
-    set name [lindex [dbGet $inst.name] 0]
-    set cell [lindex [dbGet $inst.cell.name] 0]
-    foreach term [dbGet -e $inst.instTerms] {
-        set fullname [lindex [dbGet $term.name] 0]
-        set pin [lindex [split $fullname /] end]
-        set net [lindex [dbGet -e $term.net.name] 0]
-        puts $f "$name\t$cell\t$pin\t$net"
-    }
-}
-close $f
-set f [open $graph_dir/primary-ports.tsv w]
-puts $f "port\tis_input\tis_output\tnet"
-foreach term [dbGet top.terms] {
-    puts $f "[lindex [dbGet $term.name] 0]\t[dbGet $term.isInput]\t[dbGet $term.isOutput]\t[lindex [dbGet $term.net.name] 0]"
-}
-close $f
+source $FLX_FLOW_DIR/dump_physical_pins.tcl
 set command [list python3 $FLX_FLOW_DIR/scripts/minimum_load.py \
     --pins $graph_dir/physical-pins.tsv --ports $graph_dir/primary-ports.tsv \
     --driver $FLX_DRIVER --output-load-pf $FLX_OUTPUT_LOAD_PF \

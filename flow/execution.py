@@ -115,6 +115,7 @@ def checked_tool_log(path):
 
 def verified_utilization(run):
     run=Path(run);config=json.loads((run/'configuration.json').read_text())
+    verified_load_rebuild(run, config)
     requested=config.get('initial_utilization',.70)
     log=(run/'innovus.log').read_text()
     matches=re.findall(r'^<CMD>\s+floorPlan[^\n]*?\s-r\s+[^\s]+\s+([0-9.]+)',log,re.M)
@@ -122,3 +123,43 @@ def verified_utilization(run):
     actual=float(matches[-1])
     if abs(actual-requested)>1e-9:raise ValueError('Requested utilization '+str(requested)+' but Innovus used '+str(actual))
     return actual
+
+
+def verified_load_rebuild(run, config=None):
+    """Require native completion and immutable ownership proof for reconstruction."""
+    run=Path(run)
+    if config is None:config=json.loads((run/'configuration.json').read_text())
+    policy=config.get('load_policy','incremental')
+    if policy=='incremental':return None
+    if policy!='rebuild-final':raise ValueError('Unknown loading policy')
+    root=run/'out/load-policy/rebuild'
+    receipt=json.loads((root/'removal.json').read_text())
+    post=json.loads((run/'out/load-policy/postroute/load-plan.json').read_text())
+    if receipt['status']!='VALIDATED_REMOVAL_PLAN_NOT_PHYSICAL_PASS':
+        raise ValueError('Missing validated load ownership proof')
+    library_hashes={name:digest for name,digest in post['hashes'].items() if name.endswith('.lib')}
+    required={str(p.resolve()) for p in [run/'out/load-policy/import/load-plan.tsv',
+        root/'physical-pins.tsv',root/'primary-ports.tsv',root/'removal.tsv',
+        run/'flow/scripts/rebuild_loads.py']} | set(library_hashes)
+    if len(library_hashes)!=3 or set(receipt['hashes'])!=required:
+        raise ValueError('Incomplete load ownership input hashes')
+    for records in (receipt['hashes'],post['hashes']):
+        for name,digest in records.items():
+            if sha(Path(name))!=digest:raise ValueError('Load reconstruction input changed: '+name)
+    expected='HLS_LOAD_REBUILD_REMOVED '+str(receipt['count'])
+    if (root/'completed.txt').read_text().strip()!=expected:
+        raise ValueError('Native load deletion did not finish')
+    text=(run/'innovus-console.log').read_text()
+    if 'HLS_LOAD_POLICY rebuild-final' not in text or expected not in text:
+        raise ValueError('Native reconstruction policy/completion missing')
+    import csv
+    with (run/'out/load-policy/postroute/physical-pins.tsv').open() as stream:
+        if any(r['instance'].startswith('FLX_MINLOAD_') for r in csv.DictReader(stream,delimiter='\t')):
+            raise ValueError('Owned import loads survived into reconstruction')
+    if not (run/'power/physical-inventory.tsv').exists():return receipt
+    with (run/'power/physical-inventory.tsv').open() as stream:
+        actual={r['instance']:r['cell'] for r in csv.DictReader(stream,delimiter='\t')
+                if r['instance'].rsplit('/',1)[-1].startswith('FLX_MINLOAD_')}
+    wanted={r['instance']:r['cell'] for r in post['loads']}
+    if actual!=wanted:raise ValueError('Final physical loads differ from reconstructed plan')
+    return receipt

@@ -34,6 +34,9 @@ if {$HLS_FEEDBACK_POLICY ni {legacy explicit-cuts}} {error "Unsupported HLS_FEED
 set HLS_PLACEMENT_POLICY hierarchy-guides
 if {[info exists ::env(HLS_PLACEMENT_POLICY)]} {set HLS_PLACEMENT_POLICY $::env(HLS_PLACEMENT_POLICY)}
 if {$HLS_PLACEMENT_POLICY ni {hierarchy-guides ungrouped}} {error "Unsupported HLS_PLACEMENT_POLICY"}
+set HLS_LOAD_POLICY incremental
+if {[info exists ::env(HLS_LOAD_POLICY)]} {set HLS_LOAD_POLICY $::env(HLS_LOAD_POLICY)}
+if {$HLS_LOAD_POLICY ni {incremental rebuild-final}} {error "Unsupported HLS_LOAD_POLICY"}
 set HLS_UTILIZATION 0.70
 if {[info exists ::env(HLS_UTILIZATION)]} {set HLS_UTILIZATION $::env(HLS_UTILIZATION)}
 if {![string is double -strict $HLS_UTILIZATION] || $HLS_UTILIZATION < 0.10 || $HLS_UTILIZATION > 0.85} {
@@ -44,4 +47,5 @@ if {[info exists ::env(HLS_UNUSED_INPUTS)]} {set HLS_UNUSED_INPUTS $::env(HLS_UN
 if {[info exists ::env(HLS_REQUIRE_DELAYS)]} {set HLS_REQUIRE_DELAYS $::env(HLS_REQUIRE_DELAYS)}
 if {[info exists ::env(FLX_MINLOAD)]} { set FLX_MINLOAD $::env(FLX_MINLOAD) }
 if {$FLX_MINLOAD ni {0 1}} { error "FLX_MINLOAD must be 0 or 1" }
+if {!$FLX_MINLOAD && $HLS_LOAD_POLICY ne "incremental"} {error "Reconstruction requires minimum loading enabled"}
 puts "FLX_RUNTIME cpus=$FLX_CPUS out=$OUT"

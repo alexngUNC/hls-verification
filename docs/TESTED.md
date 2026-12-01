@@ -85,3 +85,21 @@ The dependency-free checks now total 50 passing tests (32 public-flow tests and
 18 common tests). A completed DIMS case also resumed successfully with every
 stage labeled REUSED and no new EDA execution. Curated plots are generated with
 the installed matplotlib 3.7.1 using one numerical-library thread.
+
+
+## Placement/loading controls follow-up
+
+Three additional ungrouped pingpong cases pass the same full pipeline. Paired
+synthesis topology, exported SDC, stimulus and floorplan areas match the guided
+parents. The [placement-control publication](../published-results/placement-control-2026-12-01/README.md)
+contains the six paired rows and presentation figure. Both DR areas are unchanged;
+bundled area changes by less than 1%.
+
+The loading reconstruction safety tests reject unowned/changed cells and outputs
+with consumers or ports. Controlled-case checks reject changes to synthesis,
+workload, density, floorplan, placement or the sized graph when those must remain
+fixed. There are now 58 passing dependency-free checks (40 public-flow and
+18 common). All three pingpong loading reconstructions pass the full native/replay/power
+pipeline; matched sized pin/port graphs are checked, and VCD/Liberty leakage
+reconstruction explains the power change. Counter generalization is tracked
+in the investigation checkpoint; unit tests alone do not qualify it.

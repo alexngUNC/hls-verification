@@ -34,6 +34,23 @@ def main():
             ax.bar_label(bars,fmt='%.3f' if ylabel.startswith('Area') else '%.1f',padding=3,fontsize=9)
         ax.set_xticks(x,labels);ax.set_ylabel(ylabel);ax.set_ylim(0,max(left+right)*1.2)
         ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+    if data and len({r['group'] for r in data})==1 and data[0]['group'] in ('placement-control','loading-control'):
+        if len({r['design'] for r in data})!=1:raise ValueError('Plot each circuit control separately')
+        circuit=data[0]['design']
+        name='Counter' if circuit=='count10b' else circuit.capitalize()
+        loading=data[0]['group']=='loading-control'
+        field='load_policy' if loading else 'placement_policy'
+        policies=('incremental','rebuild-final') if loading else ('hierarchy-guides','ungrouped')
+        selected={(r['backend'],r[field]):r for r in data}
+        fig,axes=plt.subplots(1,2,figsize=(11,4.8))
+        for ax,field,title in zip(axes,['area_mm2','total_power_uw'],['Area (mm²)','Modeled power (µW)']):
+            pairs(ax,[selected[b,policies[0]][field] for b in backends],
+                  [selected[b,policies[1]][field] for b in backends],title)
+        fig.suptitle(name+': '+('rebuilding dummy loads after sizing' if loading else 'testing the inherited placement guides'),fontsize=15)
+        fig.legend(['Incremental loads','Rebuilt final loads'] if loading else ['Hierarchy guides','Ungrouped'],loc='upper center',bbox_to_anchor=(.5,.91),ncol=2,frameon=False)
+        caption=('Paired final-sized graphs match; only flow-owned dummy loads are rebuilt, then all native/replay/power gates rerun.' if loading else 'Paired synthesis netlists, SDC, floorplans, source and workload match; only placement-guide policy changes.')
+        save(fig,('06_counter_loading_control' if circuit=='count10b' else '05_loading_control') if loading else '04_placement_control',caption+'\nAll declared checks pass. Power is modeled; negative-delay clamping accepted.')
+        return
     counter={(r['backend'],r['profile']):r for r in data if r['group']=='counter-source'}
     fig,axes=plt.subplots(1,2,figsize=(11,4.8))
     for ax,field,title in zip(axes,['area_mm2','total_power_uw'],['Area (mm²)','Modeled power (µW)']):

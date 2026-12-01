@@ -1,0 +1,7 @@
+id,backend,profile,load_cells,load_leakage_uw,native_total_leakage_uw,remaining_leakage_uw
+pingpong-balsa-bundled-data-ungrouped,balsa-bundled-data,incremental,194,10.896320590890376,110.99409999999999,100.09777940910962
+pingpong-balsa-dual-rail-ungrouped,balsa-dual-rail,incremental,488,41.95066773758341,142.83423,100.88356226241658
+pingpong-flaxc-ungrouped,flaxc,incremental,441,49.02883490582956,139.65313,90.62429509417044
+pingpong-balsa-bundled-data-ungrouped-rebuild,balsa-bundled-data,rebuild-final,172,6.852574088320456,106.94848,100.09590591167955
+pingpong-balsa-dual-rail-ungrouped-rebuild,balsa-dual-rail,rebuild-final,401,16.888337883767885,117.75992000000001,100.87158211623212
+pingpong-flaxc-ungrouped-rebuild,flaxc,rebuild-final,366,12.592576415518048,103.22258,90.63000358448194
