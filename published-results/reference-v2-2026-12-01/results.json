@@ -1,8 +1,8 @@
 {
   "scope": "Original presets with corrected policies; finite verification and explicit synthetic covered workloads; clamping accepted; modeled power; not an isolated language ranking or physical signoff",
-  "producer_sha256": "86d6b8862d412fde357f5587b56adbf901670286157809571b84498b76ab7e8f",
+  "producer_sha256": "efd50205939c529cb0736c14ba053e4825ed7df24134e4814c168db4c53a75ad",
   "plan_sha256": "23890aa1aafbbee98df9c53e0724d917afef4c26cd8f715835c1ca7cd113b44c",
-  "status_sha256": "3a32083adfb350164239cc417fcc0c395fcb85a6f16515a86227ea2b0ad753fd",
+  "status_sha256": "5045f8fc29c3695b41fdf82aebbba24fb41f9a659de91d7d80fdbb296fdde1a2",
   "area_library_sha256": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
   "policies": {
     "feedback_policy": "explicit-cuts",
@@ -1463,23 +1463,199 @@
     {
       "design": "alu8",
       "backend": "balsa-bundled-data",
-      "status": "PENDING",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
       "utilization": 0.5,
-      "issue": "Not complete; no qualified primary metrics"
+      "mapped_before_constraints_cells": 738,
+      "mapped_before_constraints_area_mm2": 0.3464,
+      "cell_histogram": {
+        "INV_X4RL_T5": 328,
+        "INV_X2PC_T5": 119,
+        "INV_X1PC_T5": 35,
+        "TIELO_T5": 74,
+        "CLKBUF_F4X2PC_T5": 23,
+        "LAT_X4PC_T5": 34,
+        "INV_X2RL_T5": 123,
+        "INV_X4PC_T5": 1,
+        "DLY4_X1RL_T5": 32,
+        "NAND3_X2RL_T5": 28,
+        "OR2_X4RL_T5": 39,
+        "TIEHI_T5": 87,
+        "NAND3_X1RL_T5": 8,
+        "NAND2_X4RL_T5": 67,
+        "NAND2_X1RL_T5": 31,
+        "AND2_X2RL_T5": 30,
+        "AOI21_X4RL_T5": 15,
+        "NOR3_X4RL_T5": 12,
+        "CLKBUF_X2PC_T5": 22,
+        "NOR2_X1RL_T5": 69,
+        "MXI2_X2RL_T5": 56,
+        "MX2_X4RL_T5": 56,
+        "XOR2_X2RL_T5": 88,
+        "XOR2_X4RL_T5": 16,
+        "XOR2_X1RL_T5": 16,
+        "INV_X1RL_T5": 16,
+        "AND3_X4RL_T5": 1
+      },
+      "dedicated_load_histogram": {
+        "INV_X4RL_T5": 318,
+        "INV_X2PC_T5": 119,
+        "INV_X1PC_T5": 35
+      },
+      "area_mm2": 0.42176,
+      "active_cells": 1426,
+      "load_cells": 472,
+      "load_area_mm2": 0.10016,
+      "delay_cells": 32,
+      "core_area_mm2": 0.80608,
+      "die_area_mm2": 0.864576,
+      "power_uw": 171.58093,
+      "leakage_power_uw": 171.26531000000003,
+      "dynamic_power_uw": 0.31562,
+      "dedicated_load_leakage_uw": 31.610447369445968,
+      "remaining_leakage_uw": 139.65486263055405,
+      "modeled_energy_nj_per_operation": 20.402064641362312,
+      "full_transactions_per_corner": 1348,
+      "measured_activity_transactions": 64,
+      "source_sha256": "4ca0c4efa2b94f5aa3fb03d181247450b28a82107952c436df44c1581883f050",
+      "run_relative": "runs/demos/reference-v2-alu8-20261201/alu8/balsa-bundled-data",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 6,
+        "measured_transactions": 64,
+        "required_features": [
+          "add",
+          "abs",
+          "xor",
+          "min",
+          "abs-lt",
+          "abs-ge",
+          "min-lt",
+          "min-ge"
+        ],
+        "measured_features": {
+          "add": 10,
+          "abs": 19,
+          "abs-ge": 11,
+          "abs-lt": 8,
+          "xor": 20,
+          "min": 15,
+          "min-ge": 7,
+          "min-lt": 8
+        }
+      },
+      "hashes": {
+        "configuration": "b3dcd3a6f099570e072f5d834e4b53f0aada4b10e6e78631f27a48af58ddabfa",
+        "elaboration_inventory": "0b614f9496487879006e1a3df086bf51f2be5b540f8a9d419d4dd786e9ab4f59",
+        "power": "04afbbbd7b4c6e302fba27d37b9969c8b58f6f8d48f1c24ff5ba4da88d2dd15f",
+        "area_inventory": "5f7ffd04a84b5de4176f52fd2fa103137c6cf4a479d1a8122bcd610dc799167b",
+        "named_inventory": "5f7ffd04a84b5de4176f52fd2fa103137c6cf4a479d1a8122bcd610dc799167b",
+        "source_fixture": "ec76fe217056900ff4547267ebae3fa2e76472cd5c267731c9154cba025a4919",
+        "routed_netlist": "7edbc3d4e5d9006408ac23f1c1af2e70c1b9df9f20f93b49583eda4fc93ac7bd",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "full_vectors": "38bb7ac3bd32a3b8342b761c94fca24d640fabcf6ada3b1991fe202c790430ad",
+        "activity_vectors": "0546cae53bc292396b51f9fa0d183eba9228103c9c776a0261b437eedc878e88"
+      }
     },
     {
       "design": "alu8",
       "backend": "balsa-dual-rail",
-      "status": "PENDING",
+      "status": "PHYSICAL_FAILED",
       "utilization": 0.5,
-      "issue": "Not complete; no qualified primary metrics"
+      "issue": "Native rejected checks: drc_passed. Original stage diagnostic: Unresolved tool errors in runs/demos/reference-v2-alu8-20261201/alu8/balsa-dual-rail/innovus-console.log: []",
+      "native_rejection": {
+        "certificate_sha256": "7d2fa007668b0878a3baafd3311f28c5800483c3869bb21a877026aab4b33ace",
+        "status": "PRECHECK_FAIL",
+        "checks": {
+          "drc_passed": false,
+          "connectivity_passed": true,
+          "typical_electrical_limits_passed": true,
+          "slow_electrical_limits_passed": true,
+          "fast_electrical_limits_passed": true
+        }
+      },
+      "native_rejection_summary": "Native rejected checks: drc_passed"
     },
     {
       "design": "alu8",
       "backend": "flaxc",
-      "status": "PENDING",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
       "utilization": 0.5,
-      "issue": "Not complete; no qualified primary metrics"
+      "mapped_before_constraints_cells": 2435,
+      "mapped_before_constraints_area_mm2": 1.04504,
+      "cell_histogram": {
+        "INV_X1PC_T5": 436,
+        "INV_X4RL_T5": 894,
+        "INV_X2PC_T5": 302,
+        "INV_X2RL_T5": 101,
+        "TIELO_T5": 9,
+        "NOR3_X4RL_T5": 67,
+        "NOR2_X1RL_T5": 248,
+        "INV_X1RL_T5": 1,
+        "AND2_X2RL_T5": 1089,
+        "AOI21_X4RL_T5": 179,
+        "OR2_X4RL_T5": 749,
+        "CLKBUF_X2PC_T5": 127,
+        "CLKBUF_F4X2PC_T5": 3
+      },
+      "dedicated_load_histogram": {
+        "INV_X1PC_T5": 436,
+        "INV_X4RL_T5": 894,
+        "INV_X2PC_T5": 302
+      },
+      "area_mm2": 1.27736,
+      "active_cells": 4205,
+      "load_cells": 1632,
+      "load_area_mm2": 0.3792,
+      "delay_cells": 0,
+      "core_area_mm2": 2.5596,
+      "die_area_mm2": 2.663024,
+      "power_uw": 508.1493500000001,
+      "leakage_power_uw": 507.68652000000003,
+      "dynamic_power_uw": 0.46283,
+      "dedicated_load_leakage_uw": 36.3020527218388,
+      "remaining_leakage_uw": 471.38446727816125,
+      "modeled_energy_nj_per_operation": 91.96984414513652,
+      "full_transactions_per_corner": 1348,
+      "measured_activity_transactions": 64,
+      "source_sha256": "b03ca05175e1f3036455ac0d122d7714214d7dd9fb8f12c76d13c3be75606607",
+      "run_relative": "runs/demos/reference-v2-alu8-20261201/alu8/flaxc",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 6,
+        "measured_transactions": 64,
+        "required_features": [
+          "add",
+          "abs",
+          "xor",
+          "min",
+          "abs-lt",
+          "abs-ge",
+          "min-lt",
+          "min-ge"
+        ],
+        "measured_features": {
+          "add": 10,
+          "abs": 19,
+          "abs-ge": 11,
+          "abs-lt": 8,
+          "xor": 20,
+          "min": 15,
+          "min-ge": 7,
+          "min-lt": 8
+        }
+      },
+      "hashes": {
+        "configuration": "a608d33469c987849ee4fa5a2e27ca3a35171879af1da760472149ab53120cce",
+        "elaboration_inventory": "c19464e2b5581805323145b8a99f05651e55b7601bdee61cd97b21edc9e04bc8",
+        "power": "7db59d5114d88ce4ad9398aa7062771a53f4278594fc3a354d98bf905a81d99d",
+        "area_inventory": "b4c817f9a1637e496db22257beb5ce2d385e126419aabdf7aef57a929ae6cfc7",
+        "named_inventory": "b4c817f9a1637e496db22257beb5ce2d385e126419aabdf7aef57a929ae6cfc7",
+        "source_fixture": "ec76fe217056900ff4547267ebae3fa2e76472cd5c267731c9154cba025a4919",
+        "routed_netlist": "54a55d98b40baaf7103b6eb33d2f8b5e6db9da46446c56e687b0c18eae03f046",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "full_vectors": "38bb7ac3bd32a3b8342b761c94fca24d640fabcf6ada3b1991fe202c790430ad",
+        "activity_vectors": "0546cae53bc292396b51f9fa0d183eba9228103c9c776a0261b437eedc878e88"
+      }
     },
     {
       "design": "gcd8",
@@ -1566,5 +1742,5 @@
       "issue": "Not complete; no qualified primary metrics"
     }
   ],
-  "curated_status_snapshot_sha256": "3a32083adfb350164239cc417fcc0c395fcb85a6f16515a86227ea2b0ad753fd"
+  "curated_status_snapshot_sha256": "234719863a57af6028687432928bf5a8f69635a5d52abc1594218c7ab459fa82"
 }

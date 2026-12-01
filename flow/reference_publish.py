@@ -46,7 +46,7 @@ def main():
         data['curated_status_snapshot_sha256']=hashlib.sha256(text.encode()).hexdigest()
     (a.output/'results.json').write_text(json.dumps(data,indent=2)+'\n')
     fields=sorted({k for r in rows for k in r if k not in ('hashes','activity_coverage','run_relative','cell_histogram','dedicated_load_histogram')})
-    with (a.output/'results.csv').open('w') as f:w=csv.DictWriter(f,fields,extrasaction='ignore');w.writeheader();w.writerows(rows)
+    with (a.output/'results.csv').open('w') as f:w=csv.DictWriter(f,fields,extrasaction='ignore',lineterminator='\n');w.writeheader();w.writerows(rows)
     passed=sum(r['status']==GOOD for r in rows);names=list(dict.fromkeys(r['design'] for r in rows));by={(r['design'],r['backend']):r for r in rows}
     pending=sum(r['status'] not in (GOOD,'PHYSICAL_FAILED','POWER_WORKLOAD_FAILED') for r in rows)
     progress=('Progress snapshot: '+str(pending)+' rows are still pending/unqualified; the live queue may be further ahead.' if pending else 'The run has completed; rejected rows, if any, remain excluded from primary metrics.')

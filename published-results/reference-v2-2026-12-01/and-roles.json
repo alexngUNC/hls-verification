@@ -1,0 +1,361 @@
+{
+  "scope": "Read-only AND2 cost locations in qualified corrected-reference rows, not isolated savings",
+  "rows": [
+    {
+      "design": "threshold8",
+      "backend": "balsa-dual-rail",
+      "total_and2": 197,
+      "groups": {
+        "gated data read": {
+          "count": 66,
+          "area_mm2": 0.026400000000000017
+        },
+        "C-element decomposition": {
+          "count": 61,
+          "area_mm2": 0.024400000000000012
+        },
+        "write completion": {
+          "count": 50,
+          "area_mm2": 0.02
+        },
+        "other control/output": {
+          "count": 6,
+          "area_mm2": 0.0024000000000000002
+        },
+        "operator AND node": {
+          "count": 14,
+          "area_mm2": 0.005600000000000002
+        }
+      },
+      "source_sha256": "f291057592464cae99340e8e4726c24bb12cc862f5c3f5dfd8d7b0cd94ea2ebc",
+      "inventory_sha256": "39363da88196561448414c88b0f180a9fc62191a6498346f2067159ff2934669",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "threshold8",
+      "backend": "flaxc",
+      "total_and2": 250,
+      "groups": {
+        "C-element decomposition": {
+          "count": 67,
+          "area_mm2": 0.026800000000000018
+        },
+        "other control/output": {
+          "count": 10,
+          "area_mm2": 0.004000000000000001
+        },
+        "write completion": {
+          "count": 60,
+          "area_mm2": 0.02400000000000001
+        },
+        "gated data read": {
+          "count": 66,
+          "area_mm2": 0.026400000000000017
+        },
+        "expression AND node": {
+          "count": 47,
+          "area_mm2": 0.018799999999999997
+        }
+      },
+      "source_sha256": "014b4cbb066bde422567337bdf1e3c3c666a6499221dfd1aa8869125c814bbec",
+      "inventory_sha256": "8db6aa12384dc47bcf974d35f7d0f24d84c4efe3272ab90f2fce738ae92519e2",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "iir8",
+      "backend": "balsa-dual-rail",
+      "total_and2": 217,
+      "groups": {
+        "gated data read": {
+          "count": 84,
+          "area_mm2": 0.03360000000000002
+        },
+        "C-element decomposition": {
+          "count": 27,
+          "area_mm2": 0.011039999999999998
+        },
+        "write completion": {
+          "count": 54,
+          "area_mm2": 0.021600000000000005
+        },
+        "other control/output": {
+          "count": 4,
+          "area_mm2": 0.0016
+        },
+        "operator AND node": {
+          "count": 48,
+          "area_mm2": 0.01936
+        }
+      },
+      "source_sha256": "3a96bc9d8f5b262dba430c06eebe492a604a155f940085bfee9ab24413a44b6f",
+      "inventory_sha256": "0b4bdfbe6d7a8c22fd53e6159d34feab117a77dd1261dce59f16de295f6c3af9",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "iir8",
+      "backend": "flaxc",
+      "total_and2": 399,
+      "groups": {
+        "other control/output": {
+          "count": 22,
+          "area_mm2": 0.0088
+        },
+        "write completion": {
+          "count": 114,
+          "area_mm2": 0.045599999999999946
+        },
+        "C-element decomposition": {
+          "count": 84,
+          "area_mm2": 0.03360000000000002
+        },
+        "gated data read": {
+          "count": 104,
+          "area_mm2": 0.04159999999999997
+        },
+        "expression AND node": {
+          "count": 75,
+          "area_mm2": 0.030000000000000027
+        }
+      },
+      "source_sha256": "42bc4fdf126e04a9ea64ea38fbedbbb8615de3a5cc8ed04de28f31992080bd4d",
+      "inventory_sha256": "b3a7aa738bd35687e7e8c4f40cabe00019e60d9a8df98c35fac55ff914daf6a1",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "accumulator8",
+      "backend": "balsa-dual-rail",
+      "total_and2": 291,
+      "groups": {
+        "gated data read": {
+          "count": 116,
+          "area_mm2": 0.04639999999999994
+        },
+        "C-element decomposition": {
+          "count": 28,
+          "area_mm2": 0.011199999999999996
+        },
+        "write completion": {
+          "count": 100,
+          "area_mm2": 0.04063999999999999
+        },
+        "other control/output": {
+          "count": 5,
+          "area_mm2": 0.002
+        },
+        "operator AND node": {
+          "count": 42,
+          "area_mm2": 0.016959999999999992
+        }
+      },
+      "source_sha256": "603fd7da34d8d77425fc7fe66f3c45b7c3521d4dcd75902b77b7bc1aa45521f6",
+      "inventory_sha256": "afbb756df675c9675585c4d7db3a913aa093fc5478c8eb5308a1d3de95fb31b0",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "accumulator8",
+      "backend": "flaxc",
+      "total_and2": 549,
+      "groups": {
+        "other control/output": {
+          "count": 26,
+          "area_mm2": 0.010399999999999998
+        },
+        "write completion": {
+          "count": 168,
+          "area_mm2": 0.06719999999999982
+        },
+        "C-element decomposition": {
+          "count": 131,
+          "area_mm2": 0.052399999999999905
+        },
+        "gated data read": {
+          "count": 152,
+          "area_mm2": 0.060799999999999854
+        },
+        "expression AND node": {
+          "count": 72,
+          "area_mm2": 0.028800000000000023
+        }
+      },
+      "source_sha256": "e4d9d80afd6bb71be4a23599c084c6544eec353810e43d665cefb342aba058b6",
+      "inventory_sha256": "4140ce5828553777b7b64fdbd2e7b54d529096cc92249032075d2dce1974d935",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "total_and2": 163,
+      "groups": {
+        "gated data read": {
+          "count": 52,
+          "area_mm2": 0.020800000000000003
+        },
+        "C-element decomposition": {
+          "count": 75,
+          "area_mm2": 0.030320000000000027
+        },
+        "write completion": {
+          "count": 20,
+          "area_mm2": 0.008000000000000002
+        },
+        "other control/output": {
+          "count": 4,
+          "area_mm2": 0.0016
+        },
+        "operator AND node": {
+          "count": 12,
+          "area_mm2": 0.004960000000000001
+        }
+      },
+      "source_sha256": "1acee0e1f2a61849ad8f1c8eb68de066f6d41daa04ad0c4ec92cbe4233da0bf8",
+      "inventory_sha256": "c709b5ad311cd562883045c5f7394f0036085a2da01d607e38a22a87343b58c6",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "count10b",
+      "backend": "flaxc",
+      "total_and2": 263,
+      "groups": {
+        "other control/output": {
+          "count": 38,
+          "area_mm2": 0.01519999999999999
+        },
+        "write completion": {
+          "count": 72,
+          "area_mm2": 0.028800000000000023
+        },
+        "C-element decomposition": {
+          "count": 55,
+          "area_mm2": 0.022000000000000006
+        },
+        "gated data read": {
+          "count": 68,
+          "area_mm2": 0.02720000000000002
+        },
+        "expression AND node": {
+          "count": 30,
+          "area_mm2": 0.011999999999999995
+        }
+      },
+      "source_sha256": "ba5f753938914cccea36332b4d9eac8d7aab0249bf0a1be18a4c53d8ff8fdf01",
+      "inventory_sha256": "6625d3174460a9e5a83a2c8cdf8a673ecd94423f23db61b6d65b9d963f38c280",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "total_and2": 186,
+      "groups": {
+        "C-element decomposition": {
+          "count": 72,
+          "area_mm2": 0.028960000000000024
+        },
+        "gated data read": {
+          "count": 48,
+          "area_mm2": 0.0192
+        },
+        "write completion": {
+          "count": 48,
+          "area_mm2": 0.0192
+        },
+        "other control/output": {
+          "count": 4,
+          "area_mm2": 0.0016
+        },
+        "operator AND node": {
+          "count": 14,
+          "area_mm2": 0.005680000000000002
+        }
+      },
+      "source_sha256": "af0ee7359c5d3a59005586ee46ac413a374faf0e8a19ae6fdf46c073842a1291",
+      "inventory_sha256": "3a8f31f8ec28fdfa0acee5a6814bd2a27e56845d49ac9a68c2ef2dc626cd7f1d",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "pingpong",
+      "backend": "flaxc",
+      "total_and2": 210,
+      "groups": {
+        "C-element decomposition": {
+          "count": 75,
+          "area_mm2": 0.030000000000000027
+        },
+        "other control/output": {
+          "count": 12,
+          "area_mm2": 0.004800000000000001
+        },
+        "write completion": {
+          "count": 48,
+          "area_mm2": 0.0192
+        },
+        "gated data read": {
+          "count": 48,
+          "area_mm2": 0.0192
+        },
+        "expression AND node": {
+          "count": 27,
+          "area_mm2": 0.010799999999999997
+        }
+      },
+      "source_sha256": "f417c41c99c95cb3111abf8bd49d852d4e00ba9917f135fb06a0292c32b3e273",
+      "inventory_sha256": "e99b8880296a8f630cdf993db3135a86a93e854dea2e53d165bf2a4d5fc97d2c",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "decision_tree8",
+      "backend": "balsa-dual-rail",
+      "total_and2": 316,
+      "groups": {
+        "gated data read": {
+          "count": 120,
+          "area_mm2": 0.04911999999999994
+        },
+        "C-element decomposition": {
+          "count": 135,
+          "area_mm2": 0.053999999999999895
+        },
+        "write completion": {
+          "count": 56,
+          "area_mm2": 0.022400000000000007
+        },
+        "other control/output": {
+          "count": 5,
+          "area_mm2": 0.002
+        }
+      },
+      "source_sha256": "d5cd8ffe2002cdaee6e95316465a5f4a3975819a60056dc21322dfd9fb29b4a4",
+      "inventory_sha256": "5c87ff2940d63fa475db090868d3de981369995bc48afde952cbe02d6dee2050",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    },
+    {
+      "design": "decision_tree8",
+      "backend": "flaxc",
+      "total_and2": 301,
+      "groups": {
+        "C-element decomposition": {
+          "count": 110,
+          "area_mm2": 0.043999999999999956
+        },
+        "other control/output": {
+          "count": 31,
+          "area_mm2": 0.012399999999999994
+        },
+        "write completion": {
+          "count": 98,
+          "area_mm2": 0.039199999999999985
+        },
+        "gated data read": {
+          "count": 42,
+          "area_mm2": 0.016799999999999992
+        },
+        "expression AND node": {
+          "count": 20,
+          "area_mm2": 0.008000000000000002
+        }
+      },
+      "source_sha256": "0486fa5e7b67ec467ec409ab8ad161a7e5b156bd5587c4e9c26d0cca15ac68e2",
+      "inventory_sha256": "b7c984a4520f58ecdc767852de57feb57c5be4865314609f01935c7d612909f1",
+      "producer_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    }
+  ]
+}

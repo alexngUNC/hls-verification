@@ -280,3 +280,12 @@ trees. No compiler or native flow was changed for these observations. Next: let
 the approved serial cohort finish, independently collect all rows, refresh plots,
 and distinguish rejected rows from qualified metrics. Then test source-normalized
 controls separately before assigning remaining gaps to HLS methods.
+
+
+The ALU completed: bundled and FlaxC qualify; Balsa DR is rejected for one MT1
+short at 50%. Structural tests and all three native electrical-limit checks
+passed, but geometry failed; no routed replay/power was launched for that row.
+[Failure evidence and next diagnostic steps](REFERENCE-V2-FAILURES.md). The queue
+continues to GCD without target repairs. Twenty rows now qualify. A separate
+[cross-circuit AND audit](COMPLETION-ACROSS-CIRCUITS.md) traces the first six
+qualified dual-rail circuit pairs; no extra EDA was needed.

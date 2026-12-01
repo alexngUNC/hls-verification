@@ -29,6 +29,22 @@ def verify_prepared_files(run,config):
         if sha(run/name)!=digest:raise ValueError('Prepared input changed: '+name)
 
 
+def rejection_details(run):
+    """Describe a retained rejection without promoting it to a qualified row."""
+    path=run/'out/electrical.json'
+    if not path.exists():return {}
+    evidence=json.loads(path.read_text())
+    geometry=evidence.get('geometry') or {}
+    corners=evidence.get('corners',[])
+    checks={k:bool(v) for k,v in geometry.items()}
+    checks.update({r['corner']+'_electrical_limits_passed':r['electrical_limits_passed'] for r in corners})
+    failed=[k for k,v in checks.items() if not v]
+    return {'native_rejection':{'certificate_sha256':sha(path),'status':evidence['status'],
+                                'checks':checks},
+            'native_rejection_summary':'Native rejected checks: '+', '.join(failed) if failed else
+                                       'See retained native certificate and stage log'}
+
+
 def collect(plan_path,study):
     plan=json.loads(plan_path.read_text());state_raw=(study/'status.json').read_bytes();state=json.loads(state_raw)
     if state['plan_sha256']!=sha(plan_path) or state['frozen_inputs']!=freeze(plan):raise ValueError('Study inputs changed')
@@ -37,7 +53,12 @@ def collect(plan_path,study):
     for original in state['cases']:
         row={k:original[k] for k in ['design','backend','status','utilization']}
         if original['status']!='PASS':
-            row['issue']=original.get('issue','Not complete; no qualified primary metrics');rows.append(row);continue
+            row['issue']=original.get('issue','Not complete; no qualified primary metrics')
+            if original['status']=='PHYSICAL_FAILED' and original.get('run_relative'):
+                row.update(rejection_details(ROOT/original['run_relative']))
+                if row.get('native_rejection_summary'):
+                    row['issue']=row['native_rejection_summary']+'. Original stage diagnostic: '+row['issue']
+            rows.append(row);continue
         entry=next(e for e in plan['designs'] if e['design']==row['design']);run=ROOT/original['run_relative']
         config=json.loads((run/'configuration.json').read_text())
         verify_prepared_files(run,config)

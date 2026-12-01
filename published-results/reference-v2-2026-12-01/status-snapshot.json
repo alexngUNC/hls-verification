@@ -907,20 +907,113 @@
     {
       "design": "alu8",
       "backend": "balsa-bundled-data",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-alu8-20261201/alu8/balsa-bundled-data",
+      "area_mm2": 0.42176,
+      "active_cells": 1426,
+      "load_cells": 472,
+      "full_transactions_per_corner": 1348,
+      "baseline_activity_power_uw": 171.76436,
+      "physical_netlist_sha256": "7edbc3d4e5d9006408ac23f1c1af2e70c1b9df9f20f93b49583eda4fc93ac7bd",
+      "power_uw": 171.58093,
+      "dynamic_power_uw": 0.31562,
+      "leakage_power_uw": 171.26531000000003,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "ec76fe217056900ff4547267ebae3fa2e76472cd5c267731c9154cba025a4919",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 6,
+        "measured_transactions": 64,
+        "required_features": [
+          "add",
+          "abs",
+          "xor",
+          "min",
+          "abs-lt",
+          "abs-ge",
+          "min-lt",
+          "min-ge"
+        ],
+        "measured_features": {
+          "add": 10,
+          "abs": 19,
+          "abs-ge": 11,
+          "abs-lt": 8,
+          "xor": 20,
+          "min": 15,
+          "min-ge": 7,
+          "min-lt": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/alu8/balsa-bundled-data/invocation-e7cbe5fc5a/results.json",
+      "workload_evidence_sha256": "8a249d44a91c7f1b027631c801617311b273f4538896a4385b849034c2e731d4",
+      "workload_hashes": {
+        "activity_evidence": "a0fc5ff3d655b20bcdc2a91fb6a0e40514120e3d03c4025a8da845d0b30b35d9",
+        "power_evidence": "04afbbbd7b4c6e302fba27d37b9969c8b58f6f8d48f1c24ff5ba4da88d2dd15f",
+        "attribution": "17e663fe2f4e899393f4f5be1f37c1a16d38bb3759a03836e1b78622732a1009",
+        "physical_netlist": "7edbc3d4e5d9006408ac23f1c1af2e70c1b9df9f20f93b49583eda4fc93ac7bd"
+      }
     },
     {
       "design": "alu8",
       "backend": "balsa-dual-rail",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PHYSICAL_FAILED",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-alu8-20261201/alu8/balsa-dual-rail",
+      "issue": "Unresolved tool errors in runs/demos/reference-v2-alu8-20261201/alu8/balsa-dual-rail/innovus-console.log: []",
+      "demo_exit_code": 1
     },
     {
       "design": "alu8",
       "backend": "flaxc",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-alu8-20261201/alu8/flaxc",
+      "area_mm2": 1.27736,
+      "active_cells": 4205,
+      "load_cells": 1632,
+      "full_transactions_per_corner": 1348,
+      "baseline_activity_power_uw": 507.3117499999999,
+      "physical_netlist_sha256": "54a55d98b40baaf7103b6eb33d2f8b5e6db9da46446c56e687b0c18eae03f046",
+      "power_uw": 508.1493500000001,
+      "dynamic_power_uw": 0.46283,
+      "leakage_power_uw": 507.68652000000003,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "ec76fe217056900ff4547267ebae3fa2e76472cd5c267731c9154cba025a4919",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 6,
+        "measured_transactions": 64,
+        "required_features": [
+          "add",
+          "abs",
+          "xor",
+          "min",
+          "abs-lt",
+          "abs-ge",
+          "min-lt",
+          "min-ge"
+        ],
+        "measured_features": {
+          "add": 10,
+          "abs": 19,
+          "abs-ge": 11,
+          "abs-lt": 8,
+          "xor": 20,
+          "min": 15,
+          "min-ge": 7,
+          "min-lt": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/alu8/flaxc/invocation-ef60b42eb8/results.json",
+      "workload_evidence_sha256": "4af720dc1310ada7ab5a88204e253a86dee71b5b17f8eadc90a7c7ab0612802d",
+      "workload_hashes": {
+        "activity_evidence": "fdb4027eb238db99ae5ff8c23eefa1480e6f595753d06a6188fff3a045b0e2df",
+        "power_evidence": "7db59d5114d88ce4ad9398aa7062771a53f4278594fc3a354d98bf905a81d99d",
+        "attribution": "acb0f08fd5375475bddfdf64dfdf3cdc05b400e453656c56bfe0fdd24de4fc3f",
+        "physical_netlist": "54a55d98b40baaf7103b6eb33d2f8b5e6db9da46446c56e687b0c18eae03f046"
+      }
     },
     {
       "design": "gcd8",
@@ -995,6 +1088,6 @@
       "utilization": 0.5
     }
   ],
-  "updated_at": "2026-12-01T19:13:33.915545+00:00",
-  "current_action": "alu8 physical/full replay"
+  "updated_at": "2026-12-01T19:29:10.982810+00:00",
+  "current_action": "gcd8 physical/full replay"
 }

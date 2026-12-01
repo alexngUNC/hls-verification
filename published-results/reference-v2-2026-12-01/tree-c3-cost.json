@@ -1,0 +1,45 @@
+{
+  "scope": "Native gates under nearest generated C3 hierarchy, including 132 local tie cells; not isolated compiler savings",
+  "logical_C3_count": 402,
+  "C3_by_Breeze_component": {
+    "BrzVariable_8_3_s0_": 3,
+    "BrzVariable_8_2_s0_": 6,
+    "BrzConcur_3": 1,
+    "BrzBinaryFuncConstR_1_8_7_s8_LessThan_s5_f_m2m": 56,
+    "BrzBinaryFuncConstR_1_8_8_s8_LessThan_s5_f_m4m": 56,
+    "BrzBinaryFuncConstR_1_8_6_s8_LessThan_s5_f_m1m": 56,
+    "BrzBinaryFuncConstR_1_8_8_s8_LessThan_s5_f_m5m": 56,
+    "BrzBinaryFuncConstR_1_8_8_s15_GreaterOrEqu_m3m": 168
+  },
+  "native_cell_groups": {
+    "AND3_X4RL_T5": {
+      "count": 270,
+      "area_mm2": 0.10799999999999957
+    },
+    "AOI21_X4RL_T5": {
+      "count": 402,
+      "area_mm2": 0.06432000000000007
+    },
+    "OR3_X4RL_T5": {
+      "count": 402,
+      "area_mm2": 0.1608000000000005
+    },
+    "INV_X2RL_T5": {
+      "count": 402,
+      "area_mm2": 0.06432000000000007
+    },
+    "TIELO_T5": {
+      "count": 132,
+      "area_mm2": 0.010560000000000022
+    },
+    "AND3_X1RL_T5": {
+      "count": 132,
+      "area_mm2": 0.07392000000000003
+    }
+  },
+  "hashes": {
+    "source": "d5cd8ffe2002cdaee6e95316465a5f4a3975819a60056dc21322dfd9fb29b4a4",
+    "native_inventory": "5c87ff2940d63fa475db090868d3de981369995bc48afde952cbe02d6dee2050",
+    "hierarchy_helper": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+  }
+}

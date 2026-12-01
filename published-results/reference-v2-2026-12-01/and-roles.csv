@@ -1,0 +1,60 @@
+design,backend,role,count,area_mm2
+threshold8,balsa-dual-rail,gated data read,66,0.026400000000000017
+threshold8,balsa-dual-rail,C-element decomposition,61,0.024400000000000012
+threshold8,balsa-dual-rail,write completion,50,0.02
+threshold8,balsa-dual-rail,other control/output,6,0.0024000000000000002
+threshold8,balsa-dual-rail,operator AND node,14,0.005600000000000002
+threshold8,flaxc,C-element decomposition,67,0.026800000000000018
+threshold8,flaxc,other control/output,10,0.004000000000000001
+threshold8,flaxc,write completion,60,0.02400000000000001
+threshold8,flaxc,gated data read,66,0.026400000000000017
+threshold8,flaxc,expression AND node,47,0.018799999999999997
+iir8,balsa-dual-rail,gated data read,84,0.03360000000000002
+iir8,balsa-dual-rail,C-element decomposition,27,0.011039999999999998
+iir8,balsa-dual-rail,write completion,54,0.021600000000000005
+iir8,balsa-dual-rail,other control/output,4,0.0016
+iir8,balsa-dual-rail,operator AND node,48,0.01936
+iir8,flaxc,other control/output,22,0.0088
+iir8,flaxc,write completion,114,0.045599999999999946
+iir8,flaxc,C-element decomposition,84,0.03360000000000002
+iir8,flaxc,gated data read,104,0.04159999999999997
+iir8,flaxc,expression AND node,75,0.030000000000000027
+accumulator8,balsa-dual-rail,gated data read,116,0.04639999999999994
+accumulator8,balsa-dual-rail,C-element decomposition,28,0.011199999999999996
+accumulator8,balsa-dual-rail,write completion,100,0.04063999999999999
+accumulator8,balsa-dual-rail,other control/output,5,0.002
+accumulator8,balsa-dual-rail,operator AND node,42,0.016959999999999992
+accumulator8,flaxc,other control/output,26,0.010399999999999998
+accumulator8,flaxc,write completion,168,0.06719999999999982
+accumulator8,flaxc,C-element decomposition,131,0.052399999999999905
+accumulator8,flaxc,gated data read,152,0.060799999999999854
+accumulator8,flaxc,expression AND node,72,0.028800000000000023
+count10b,balsa-dual-rail,gated data read,52,0.020800000000000003
+count10b,balsa-dual-rail,C-element decomposition,75,0.030320000000000027
+count10b,balsa-dual-rail,write completion,20,0.008000000000000002
+count10b,balsa-dual-rail,other control/output,4,0.0016
+count10b,balsa-dual-rail,operator AND node,12,0.004960000000000001
+count10b,flaxc,other control/output,38,0.01519999999999999
+count10b,flaxc,write completion,72,0.028800000000000023
+count10b,flaxc,C-element decomposition,55,0.022000000000000006
+count10b,flaxc,gated data read,68,0.02720000000000002
+count10b,flaxc,expression AND node,30,0.011999999999999995
+pingpong,balsa-dual-rail,C-element decomposition,72,0.028960000000000024
+pingpong,balsa-dual-rail,gated data read,48,0.0192
+pingpong,balsa-dual-rail,write completion,48,0.0192
+pingpong,balsa-dual-rail,other control/output,4,0.0016
+pingpong,balsa-dual-rail,operator AND node,14,0.005680000000000002
+pingpong,flaxc,C-element decomposition,75,0.030000000000000027
+pingpong,flaxc,other control/output,12,0.004800000000000001
+pingpong,flaxc,write completion,48,0.0192
+pingpong,flaxc,gated data read,48,0.0192
+pingpong,flaxc,expression AND node,27,0.010799999999999997
+decision_tree8,balsa-dual-rail,gated data read,120,0.04911999999999994
+decision_tree8,balsa-dual-rail,C-element decomposition,135,0.053999999999999895
+decision_tree8,balsa-dual-rail,write completion,56,0.022400000000000007
+decision_tree8,balsa-dual-rail,other control/output,5,0.002
+decision_tree8,flaxc,C-element decomposition,110,0.043999999999999956
+decision_tree8,flaxc,other control/output,31,0.012399999999999994
+decision_tree8,flaxc,write completion,98,0.039199999999999985
+decision_tree8,flaxc,gated data read,42,0.016799999999999992
+decision_tree8,flaxc,expression AND node,20,0.008000000000000002

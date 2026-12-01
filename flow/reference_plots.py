@@ -20,7 +20,9 @@ def main():
     by={(r['design'],r['backend']):r for r in rows};a.output.mkdir(parents=True,exist_ok=False)
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
     def save(fig,name):
-        for ext in ['png','svg','pdf']:fig.savefig(a.output/(name+'.'+ext),dpi=200)
+        for ext in ['png','svg','pdf']:
+            path=a.output/(name+'.'+ext);fig.savefig(path,dpi=200)
+            if ext=='svg':path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines())+'\n')
         plt.close(fig)
     for field,title,label,filename in [
         ('area_mm2','Corrected reference: active cell area','Active area (mm²; logarithmic scale)','01_active_area'),

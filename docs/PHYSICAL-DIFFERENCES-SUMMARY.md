@@ -70,3 +70,11 @@ shared through the variable interface in Balsa. Their AND2 components occupy
 0.02880 versus 0.01600 mm² in the matched counter. This is a cost location, not
 an isolated optimization saving or a correctness bug. An earlier X2-only role
 split was corrected to include all drive strengths; measured totals were correct.
+
+
+The [cross-circuit completion audit](COMPLETION-ACROSS-CIRCUITS.md) extends the
+write-completion trace to six corrected circuit pairs. It also locates the
+decision-tree gap: 392 of 402 Balsa C3s occur inside comparison components. Their
+1,608 mapped gates alone occupy 0.47136 mm², before 0.01056 mm² local ties and
+separate dedicated loads; the whole FlaxC tree is 0.42304 mm². These are
+state-holding computational templates, not removable protocol-only overhead.
