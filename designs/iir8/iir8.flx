@@ -1,0 +1,12 @@
+process Average(in C: chan<u10>, out Y: chan<u8>) {
+  var cmd: u10; var state: u8; var sample: u8; var mode: u2; var sum: u9;
+  state = 0;
+  loop {
+    C ? cmd; sample = u8(cmd); mode = u2(cmd >> 8);
+    if (mode == u2(0)) { state = 0; }
+    elif (mode == u2(1)) { state = sample; }
+    elif (mode == u2(2)) { sum = u9(state) + u9(sample); state = u8(sum >> 1); }
+    Y ! state;
+  }
+}
+top AverageTop(in C: chan<u10>, out Y: chan<u8>) { inst p = Average(C,Y); }

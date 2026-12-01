@@ -1,0 +1,28 @@
+type Byte is 8 bits
+
+procedure Ping (input command : Byte; output req : Byte;
+                input resp : Byte; output result : Byte) is
+  variable x, y : Byte
+begin
+  loop
+    command -> x;
+    req <- x;
+    resp -> y;
+    result <- y
+  end
+end
+
+procedure Pong (input req : Byte; output resp : Byte) is
+  variable value : Byte
+begin
+  loop
+    req -> value;
+    resp <- (value + 1 as Byte)
+  end
+end
+
+procedure pingpong (input command : Byte; output result : Byte) is
+  channel req, resp : Byte
+begin
+  Ping (command, req, resp, result) || Pong (req, resp)
+end

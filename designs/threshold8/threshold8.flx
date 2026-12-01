@@ -1,0 +1,8 @@
+process Threshold(in X: chan<u8>, in T: chan<u8>, out Y: chan<u9>) {
+  var x: u8; var t: u8; var answer: u9;
+  loop { par { X ? x; T ? t; }
+    if (x > t) { answer = u9(x) | u9(256); } else { answer = 0; }
+    Y ! answer;
+  }
+}
+top ThresholdTop(in X: chan<u8>, in T: chan<u8>, out Y: chan<u9>) { inst p = Threshold(X,T,Y); }

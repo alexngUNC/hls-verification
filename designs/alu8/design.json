@@ -1,0 +1,25 @@
+{
+  "description": "Unsigned 8-bit add, absolute difference, XOR and minimum; 16-bit result",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/alu8/alu8.balsa",
+  "balsa_raw_top": "Balsa_circuit",
+  "balsa_top": "BalsaALU",
+  "flaxc_source": "designs/alu8/alu8.flx",
+  "flaxc_top": "Circuit",
+  "vectors": "designs/alu8/vectors.json",
+  "oracle": "alu",
+  "inputs": [
+    {
+      "name": "command",
+      "width": 18,
+      "balsa": "command",
+      "flaxc": "C",
+      "fixture_key": "command"
+    }
+  ],
+  "output": {
+    "width": 16,
+    "balsa": "result",
+    "flaxc": "R"
+  }
+}

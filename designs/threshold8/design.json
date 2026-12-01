@@ -1,0 +1,33 @@
+{
+  "description": "Runtime threshold: flagged sample when x>t, zero otherwise",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/threshold8/threshold8.balsa",
+  "balsa_raw_top": "Balsa_threshold8",
+  "balsa_top": "BalsaThreshold",
+  "flaxc_source": "designs/threshold8/threshold8.flx",
+  "flaxc_top": "ThresholdTop",
+  "vectors": "designs/threshold8/vectors.json",
+  "oracle": "threshold",
+  "stateful": false,
+  "inputs": [
+    {
+      "name": "X",
+      "width": 8,
+      "balsa": "X",
+      "flaxc": "X",
+      "fixture_key": "x"
+    },
+    {
+      "name": "T",
+      "width": 8,
+      "balsa": "T",
+      "flaxc": "T",
+      "fixture_key": "t"
+    }
+  ],
+  "output": {
+    "width": 9,
+    "balsa": "Y",
+    "flaxc": "Y"
+  }
+}

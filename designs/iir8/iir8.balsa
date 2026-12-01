@@ -1,0 +1,22 @@
+type Byte is 8 bits
+type Command is record sample : Byte; mode : 2 bits end
+type HalfSum is record dropped : bit; upper : Byte end
+procedure iir8 (input C : Command; output Y : Byte) is
+  variable request : Command
+  variable state : Byte
+  variable half : HalfSum
+begin
+  state := 0;
+  loop
+    C -> request;
+    case request.mode of
+      0 then state := 0
+    | 1 then state := request.sample
+    | 2 then
+        half := (((state as 9 bits) + (request.sample as 9 bits)) as HalfSum);
+        state := half.upper
+    | 3 then continue
+    end;
+    Y <- state
+  end
+end

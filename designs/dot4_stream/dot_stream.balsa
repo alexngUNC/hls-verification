@@ -1,0 +1,32 @@
+-- Four byte pairs per frame; full-precision 20-bit result.
+-- Shared iterative multiplier; matched streaming interface to FlaxC.
+type Byte is 8 bits
+type Product is 16 bits
+type Sum is 20 bits
+procedure dot_stream (input A : Byte; input B : Byte; output D : Sum) is
+ variable a, b, mask : Byte
+ variable shifted, product : Product
+ variable step : 4 bits
+ variable i : 3 bits
+ variable acc : Sum
+ shared Multiply is begin
+   product := 0; shifted := (a as Product); mask := 1; step := 0;
+   loop while step < 8 then
+     if (b and mask) /= 0 then product := (product + shifted as Product) end;
+     shifted := (shifted + shifted as Product);
+     mask := (mask + mask as Byte);
+     step := (step + 1 as 4 bits)
+   end
+ end
+begin
+ loop
+   acc := 0; i := 0;
+   loop while i < 4 then
+     begin A -> a || B -> b end;
+     Multiply ();
+     acc := (acc + (product as Sum) as Sum);
+     i := (i + 1 as 3 bits)
+   end;
+   D <- acc
+ end
+end

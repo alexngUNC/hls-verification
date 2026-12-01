@@ -1,0 +1,34 @@
+{
+  "description": "Four streamed unsigned-byte pairs per 20-bit dot result; Balsa iterative multiplication versus FlaxC native multiply",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/dot4_stream/dot_stream.balsa",
+  "balsa_raw_top": "Balsa_dot__stream",
+  "balsa_top": "BalsaDotStream",
+  "flaxc_source": "designs/dot4_stream/dot.flx",
+  "flaxc_top": "DotTop",
+  "vectors": "designs/dot4_stream/vectors.json",
+  "oracle": "dot",
+  "stateful": false,
+  "beats_per_result": 4,
+  "inputs": [
+    {
+      "name": "A",
+      "width": 8,
+      "balsa": "A",
+      "flaxc": "A",
+      "fixture_key": "a"
+    },
+    {
+      "name": "B",
+      "width": 8,
+      "balsa": "B",
+      "flaxc": "B",
+      "fixture_key": "b"
+    }
+  ],
+  "output": {
+    "width": 20,
+    "balsa": "D",
+    "flaxc": "D"
+  }
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "${BASH_SOURCE[0]}")/_env.sh"
+export MPLCONFIGDIR="$HLS_REPO_ROOT/build/plot-config"
+export XDG_CACHE_HOME="$HLS_REPO_ROOT/build/cache"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p "$MPLCONFIGDIR" "$XDG_CACHE_HOME"
+exec "${PYTHON:-python3}" "$HLS_REPO_ROOT/flow/plots.py" "$@"

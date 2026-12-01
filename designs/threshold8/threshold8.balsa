@@ -1,0 +1,13 @@
+type Byte is 8 bits
+type Flagged is record value : Byte; event : bit end
+procedure threshold8 (input X : Byte; input T : Byte; output Y : Flagged) is
+  variable x, t : Byte
+  variable answer : Flagged
+begin
+  loop
+    begin X -> x || T -> t end;
+    if x > t then answer.value := x; answer.event := 1
+    else answer.value := 0; answer.event := 0 end;
+    Y <- answer
+  end
+end

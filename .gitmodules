@@ -1,0 +1,6 @@
+[submodule "third_party/async-hls"]
+	path = third_party/async-hls
+	url = git@github.com:andrewaja/async-hls.git
+[submodule "third_party/balsa"]
+	path = third_party/balsa
+	url = https://github.com/alexngUNC/balsa.git

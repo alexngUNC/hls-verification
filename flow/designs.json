@@ -1,0 +1,343 @@
+{
+  "accumulator8": {
+    "description": "Stateful modulo-256 clear/load/add/hold accumulator",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/accumulator8/accumulator8.balsa",
+    "balsa_raw_top": "Balsa_circuit",
+    "balsa_top": "BalsaAccumulator",
+    "flaxc_source": "designs/accumulator8/accumulator8.flx",
+    "flaxc_top": "Circuit",
+    "vectors": "designs/accumulator8/vectors.json",
+    "oracle": "accumulator",
+    "inputs": [
+      {
+        "name": "command",
+        "width": 18,
+        "balsa": "command",
+        "flaxc": "C",
+        "fixture_key": "command"
+      }
+    ],
+    "output": {
+      "width": 16,
+      "balsa": "result",
+      "flaxc": "R"
+    },
+    "stateful": true
+  },
+  "alu8": {
+    "description": "Unsigned 8-bit add, absolute difference, XOR and minimum; 16-bit result",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/alu8/alu8.balsa",
+    "balsa_raw_top": "Balsa_circuit",
+    "balsa_top": "BalsaALU",
+    "flaxc_source": "designs/alu8/alu8.flx",
+    "flaxc_top": "Circuit",
+    "vectors": "designs/alu8/vectors.json",
+    "oracle": "alu",
+    "inputs": [
+      {
+        "name": "command",
+        "width": 18,
+        "balsa": "command",
+        "flaxc": "C",
+        "fixture_key": "command"
+      }
+    ],
+    "output": {
+      "width": 16,
+      "balsa": "result",
+      "flaxc": "R"
+    }
+  },
+  "count10b": {
+    "description": "Loadable up/down decade counter; exact original shared contract",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/count10b/count10b.balsa",
+    "balsa_raw_top": "Balsa_updown10",
+    "balsa_top": "BalsaCounter",
+    "flaxc_source": "designs/count10b/count10b.flx",
+    "flaxc_top": "CounterTop",
+    "vectors": "designs/count10b/vectors.json",
+    "oracle": "counter",
+    "inputs": [
+      {
+        "name": "command",
+        "width": 6,
+        "balsa": "in__sigs",
+        "flaxc": "C",
+        "fixture_key": "packed_command"
+      }
+    ],
+    "output": {
+      "width": 4,
+      "balsa": "count",
+      "flaxc": "R"
+    },
+    "stateful": true
+  },
+  "cubic": {
+    "description": "Sensor-calibration-inspired unsigned cubic, exact integer arithmetic; architectures differ",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/cubic/cubic.balsa",
+    "balsa_raw_top": "Balsa_cubic",
+    "balsa_top": "BalsaCubic",
+    "flaxc_source": "designs/cubic/cubic.flx",
+    "flaxc_top": "CubicTop",
+    "vectors": "designs/cubic/vectors.json",
+    "oracle": "cubic",
+    "inputs": [
+      {
+        "name": "X",
+        "width": 8,
+        "balsa": "X",
+        "flaxc": "X",
+        "fixture_key": "x"
+      },
+      {
+        "name": "A",
+        "width": 8,
+        "balsa": "A",
+        "flaxc": "A",
+        "fixture_key": "a"
+      },
+      {
+        "name": "B",
+        "width": 8,
+        "balsa": "B",
+        "flaxc": "B",
+        "fixture_key": "b"
+      },
+      {
+        "name": "C",
+        "width": 8,
+        "balsa": "C",
+        "flaxc": "C",
+        "fixture_key": "c"
+      },
+      {
+        "name": "D",
+        "width": 8,
+        "balsa": "D",
+        "flaxc": "D",
+        "fixture_key": "d"
+      }
+    ],
+    "output": {
+      "width": 32,
+      "balsa": "Y",
+      "flaxc": "Y"
+    }
+  },
+  "decision_tree8": {
+    "description": "Synthetic asymmetric tree; one to five source comparisons",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/decision_tree8/decision_tree8.balsa",
+    "balsa_raw_top": "Balsa_decision__tree8",
+    "balsa_top": "BalsaTree",
+    "flaxc_source": "designs/decision_tree8/decision_tree8.flx",
+    "flaxc_top": "TreeTop",
+    "vectors": "designs/decision_tree8/vectors.json",
+    "oracle": "tree",
+    "stateful": false,
+    "inputs": [
+      {
+        "name": "A",
+        "width": 8,
+        "balsa": "A",
+        "flaxc": "A",
+        "fixture_key": "a"
+      },
+      {
+        "name": "B",
+        "width": 8,
+        "balsa": "B",
+        "flaxc": "B",
+        "fixture_key": "b"
+      },
+      {
+        "name": "C",
+        "width": 8,
+        "balsa": "C",
+        "flaxc": "C",
+        "fixture_key": "c"
+      }
+    ],
+    "output": {
+      "width": 4,
+      "balsa": "Y",
+      "flaxc": "Y"
+    }
+  },
+  "dot4_stream": {
+    "description": "Four streamed unsigned-byte pairs per 20-bit dot result; Balsa iterative multiplication versus FlaxC native multiply",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/dot4_stream/dot_stream.balsa",
+    "balsa_raw_top": "Balsa_dot__stream",
+    "balsa_top": "BalsaDotStream",
+    "flaxc_source": "designs/dot4_stream/dot.flx",
+    "flaxc_top": "DotTop",
+    "vectors": "designs/dot4_stream/vectors.json",
+    "oracle": "dot",
+    "stateful": false,
+    "beats_per_result": 4,
+    "inputs": [
+      {
+        "name": "A",
+        "width": 8,
+        "balsa": "A",
+        "flaxc": "A",
+        "fixture_key": "a"
+      },
+      {
+        "name": "B",
+        "width": 8,
+        "balsa": "B",
+        "flaxc": "B",
+        "fixture_key": "b"
+      }
+    ],
+    "output": {
+      "width": 20,
+      "balsa": "D",
+      "flaxc": "D"
+    }
+  },
+  "gcd8": {
+    "description": "Unsigned byte greatest common divisor by Euclidean subtraction",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/gcd8/gcd8.balsa",
+    "balsa_raw_top": "Balsa_circuit",
+    "balsa_top": "BalsaGCD",
+    "flaxc_source": "designs/gcd8/gcd8.flx",
+    "flaxc_top": "Circuit",
+    "vectors": "designs/gcd8/vectors.json",
+    "oracle": "gcd",
+    "inputs": [
+      {
+        "name": "command",
+        "width": 18,
+        "balsa": "command",
+        "flaxc": "C",
+        "fixture_key": "command"
+      }
+    ],
+    "output": {
+      "width": 16,
+      "balsa": "result",
+      "flaxc": "R"
+    },
+    "stateful": false
+  },
+  "iir8": {
+    "description": "Stateful exponential average with clear/load/update/hold",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/iir8/iir8.balsa",
+    "balsa_raw_top": "Balsa_iir8",
+    "balsa_top": "BalsaAverage",
+    "flaxc_source": "designs/iir8/iir8.flx",
+    "flaxc_top": "AverageTop",
+    "vectors": "designs/iir8/vectors.json",
+    "oracle": "iir",
+    "stateful": true,
+    "inputs": [
+      {
+        "name": "C",
+        "width": 10,
+        "balsa": "C",
+        "flaxc": "C",
+        "fixture_key": "command"
+      }
+    ],
+    "output": {
+      "width": 8,
+      "balsa": "Y",
+      "flaxc": "Y"
+    }
+  },
+  "pingpong": {
+    "description": "Two communicating modules: Ping sends a byte to Pong and returns its modulo-256 increment",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/pingpong/pingpong.balsa",
+    "balsa_raw_top": "Balsa_pingpong",
+    "balsa_top": "BalsaPingPong",
+    "flaxc_source": "designs/pingpong/pingpong.flx",
+    "flaxc_top": "Handshake",
+    "vectors": "designs/pingpong/vectors.json",
+    "oracle": "pingpong",
+    "stateful": false,
+    "inputs": [
+      {
+        "name": "command",
+        "width": 8,
+        "balsa": "command",
+        "flaxc": "X",
+        "fixture_key": "command"
+      }
+    ],
+    "output": {
+      "width": 8,
+      "balsa": "result",
+      "flaxc": "Y"
+    }
+  },
+  "quadratic": {
+    "description": "Unsigned quadratic y=x*x+3*x+7; iterative Balsa square versus native FlaxC multiply",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/quadratic/quadratic.balsa",
+    "balsa_raw_top": "Balsa_quadratic",
+    "balsa_top": "BalsaQuadratic",
+    "flaxc_source": "designs/quadratic/quadratic.flx",
+    "flaxc_top": "QuadraticTop",
+    "vectors": "designs/quadratic/vectors.json",
+    "oracle": "quadratic",
+    "stateful": false,
+    "inputs": [
+      {
+        "name": "X",
+        "width": 8,
+        "balsa": "X",
+        "flaxc": "X",
+        "fixture_key": "x"
+      }
+    ],
+    "output": {
+      "width": 17,
+      "balsa": "Y",
+      "flaxc": "Y"
+    }
+  },
+  "threshold8": {
+    "description": "Runtime threshold: flagged sample when x>t, zero otherwise",
+    "balsa_source_root": "verification",
+    "balsa_source": "designs/threshold8/threshold8.balsa",
+    "balsa_raw_top": "Balsa_threshold8",
+    "balsa_top": "BalsaThreshold",
+    "flaxc_source": "designs/threshold8/threshold8.flx",
+    "flaxc_top": "ThresholdTop",
+    "vectors": "designs/threshold8/vectors.json",
+    "oracle": "threshold",
+    "stateful": false,
+    "inputs": [
+      {
+        "name": "X",
+        "width": 8,
+        "balsa": "X",
+        "flaxc": "X",
+        "fixture_key": "x"
+      },
+      {
+        "name": "T",
+        "width": 8,
+        "balsa": "T",
+        "flaxc": "T",
+        "fixture_key": "t"
+      }
+    ],
+    "output": {
+      "width": 9,
+      "balsa": "Y",
+      "flaxc": "Y"
+    }
+  }
+}

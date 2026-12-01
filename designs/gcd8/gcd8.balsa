@@ -1,0 +1,20 @@
+type Byte is 8 bits
+type Word is 16 bits
+type Command is record a : Byte; b : Byte; op : 2 bits end
+procedure circuit (input command : Command; output result : Word) is
+  variable request : Command
+  variable a, b, state : Byte
+  variable answer : Word
+begin
+  state := 0;
+  loop
+    command -> request;
+    a := request.a; b := request.b;
+    loop while (a /= 0) and (b /= 0) and (a /= b) then
+      if a > b then a := (a - b as Byte) else b := (b - a as Byte) end
+    end;
+    if a = b then answer := (a as Word)
+    else answer := (a + b as Word) end;
+    result <- answer
+  end
+end

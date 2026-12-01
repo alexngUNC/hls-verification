@@ -1,0 +1,40 @@
+{
+  "description": "Synthetic asymmetric tree; one to five source comparisons",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/decision_tree8/decision_tree8.balsa",
+  "balsa_raw_top": "Balsa_decision__tree8",
+  "balsa_top": "BalsaTree",
+  "flaxc_source": "designs/decision_tree8/decision_tree8.flx",
+  "flaxc_top": "TreeTop",
+  "vectors": "designs/decision_tree8/vectors.json",
+  "oracle": "tree",
+  "stateful": false,
+  "inputs": [
+    {
+      "name": "A",
+      "width": 8,
+      "balsa": "A",
+      "flaxc": "A",
+      "fixture_key": "a"
+    },
+    {
+      "name": "B",
+      "width": 8,
+      "balsa": "B",
+      "flaxc": "B",
+      "fixture_key": "b"
+    },
+    {
+      "name": "C",
+      "width": 8,
+      "balsa": "C",
+      "flaxc": "C",
+      "fixture_key": "c"
+    }
+  ],
+  "output": {
+    "width": 4,
+    "balsa": "Y",
+    "flaxc": "Y"
+  }
+}

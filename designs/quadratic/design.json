@@ -1,0 +1,26 @@
+{
+  "description": "Unsigned quadratic y=x*x+3*x+7; iterative Balsa square versus native FlaxC multiply",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/quadratic/quadratic.balsa",
+  "balsa_raw_top": "Balsa_quadratic",
+  "balsa_top": "BalsaQuadratic",
+  "flaxc_source": "designs/quadratic/quadratic.flx",
+  "flaxc_top": "QuadraticTop",
+  "vectors": "designs/quadratic/vectors.json",
+  "oracle": "quadratic",
+  "stateful": false,
+  "inputs": [
+    {
+      "name": "X",
+      "width": 8,
+      "balsa": "X",
+      "flaxc": "X",
+      "fixture_key": "x"
+    }
+  ],
+  "output": {
+    "width": 17,
+    "balsa": "Y",
+    "flaxc": "Y"
+  }
+}

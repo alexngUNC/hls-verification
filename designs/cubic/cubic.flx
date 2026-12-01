@@ -1,0 +1,14 @@
+// Runtime-coefficient cubic: y = a*x^3 + b*x^2 + c*x + d.
+process Cubic(in X: chan<u8>, in A: chan<u8>, in B: chan<u8>,
+              in C: chan<u8>, in D: chan<u8>, out Y: chan<u32>) {
+  var x: u8;
+  var a: u8; var b: u8; var c: u8; var d: u8;
+  loop {
+    par { X ? x; A ? a; B ? b; C ? c; D ? d; }
+    Y ! ((u32(a)*u32(x) + u32(b))*u32(x) + u32(c))*u32(x) + u32(d);
+  }
+}
+top CubicTop(in X: chan<u8>, in A: chan<u8>, in B: chan<u8>,
+             in C: chan<u8>, in D: chan<u8>, out Y: chan<u32>) {
+  inst cubic = Cubic(X,A,B,C,D,Y);
+}

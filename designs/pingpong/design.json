@@ -1,0 +1,26 @@
+{
+  "description": "Two communicating modules: Ping sends a byte to Pong and returns its modulo-256 increment",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/pingpong/pingpong.balsa",
+  "balsa_raw_top": "Balsa_pingpong",
+  "balsa_top": "BalsaPingPong",
+  "flaxc_source": "designs/pingpong/pingpong.flx",
+  "flaxc_top": "Handshake",
+  "vectors": "designs/pingpong/vectors.json",
+  "oracle": "pingpong",
+  "stateful": false,
+  "inputs": [
+    {
+      "name": "command",
+      "width": 8,
+      "balsa": "command",
+      "flaxc": "X",
+      "fixture_key": "command"
+    }
+  ],
+  "output": {
+    "width": 8,
+    "balsa": "result",
+    "flaxc": "Y"
+  }
+}

@@ -1,0 +1,11 @@
+// Unsigned quadratic calibration: y = x*x + 3*x + 7, full precision.
+process Quadratic(in X: chan<u8>, out Y: chan<u17>) {
+  var x: u8;
+  loop {
+    X ? x;
+    Y ! u17(x) * u17(x) + 3 * u17(x) + 7;
+  }
+}
+top QuadraticTop(in X: chan<u8>, out Y: chan<u17>) {
+  inst q = Quadratic(X,Y);
+}

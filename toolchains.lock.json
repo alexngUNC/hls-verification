@@ -1,0 +1,11 @@
+{
+  "balsa": {
+    "url": "https://github.com/alexngUNC/balsa.git",
+    "commit": "647429131fa592f996e222f319c526c2421bdb93"
+  },
+  "async-hls": {
+    "url": "git@github.com:andrewaja/async-hls.git",
+    "commit": "1cb63e5e72a4ece2a567c1ed8ae4823d5e9e3def",
+    "note": "Compiler sources/CMake inputs match tested local 55c6beb; its flow-only changes are superseded by maintained flow/."
+  }
+}

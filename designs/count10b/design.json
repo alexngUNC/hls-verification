@@ -1,0 +1,26 @@
+{
+  "description": "Loadable up/down decade counter; exact original shared contract",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/count10b/count10b.balsa",
+  "balsa_raw_top": "Balsa_updown10",
+  "balsa_top": "BalsaCounter",
+  "flaxc_source": "designs/count10b/count10b.flx",
+  "flaxc_top": "CounterTop",
+  "vectors": "designs/count10b/vectors.json",
+  "oracle": "counter",
+  "inputs": [
+    {
+      "name": "command",
+      "width": 6,
+      "balsa": "in__sigs",
+      "flaxc": "C",
+      "fixture_key": "packed_command"
+    }
+  ],
+  "output": {
+    "width": 4,
+    "balsa": "count",
+    "flaxc": "R"
+  },
+  "stateful": true
+}

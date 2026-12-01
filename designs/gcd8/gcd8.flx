@@ -1,0 +1,15 @@
+process P(in C: chan<u18>, out R: chan<u16>) {
+  var cmd: u18; var a: u8; var b: u8; var op: u2;
+  var state: u8; var answer: u16;
+  state = 0;
+  loop {
+    C ? cmd;
+    a = u8(cmd); b = u8(cmd >> 8); op = u2(cmd >> 16);
+    while (a != u8(0) && b != u8(0) && a != b) {
+      if (a > b) { a = a - b; } else { b = b - a; }
+    }
+    if (a == b) { answer = u16(a); } else { answer = u16(a) + u16(b); }
+    R ! answer;
+  }
+}
+top Circuit(in C: chan<u18>, out R: chan<u16>) { inst p = P(C,R); }

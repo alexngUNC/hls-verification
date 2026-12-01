@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Small public interface to the maintained, evidence-gated HLS flow."""
+import argparse
+import datetime
+import html
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+FLOW = ROOT/'flow'
+sys.path.insert(0,str(FLOW))
+from execution import sha
+from verify import fixtures
+
+BACKENDS = ('balsa-bundled-data','balsa-dual-rail','flaxc')
+
+
+def registry():
+    data={}
+    for file in sorted((ROOT/'designs').glob('*/design.json')):
+        data[file.parent.name]=json.loads(file.read_text())
+    return data
+
+
+def flows(values):
+    if 'all' in values:
+        if values!=['all']:raise ValueError('Use all alone, or name individual flows')
+        return list(BACKENDS)
+    return list(dict.fromkeys(values))
+
+
+def git_pin(path):
+    return subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True,stderr=subprocess.DEVNULL).strip()
+
+
+def requirements(backends,through,design=None):
+    checks=[]
+    def check(name,ok,detail):checks.append({'name':name,'ok':bool(ok),'detail':str(detail)})
+    check('Python >=3.11',sys.version_info>=(3,11),sys.version.split()[0])
+    check('Linux resource controls',sys.platform.startswith('linux') and hasattr(os,'sched_setaffinity'),sys.platform)
+    pins=json.loads((ROOT/'toolchains.lock.json').read_text())
+    for name in ('balsa','async-hls'):
+        needed=(name=='balsa' and any(b!='flaxc' for b in backends)) or (name=='async-hls' and 'flaxc' in backends)
+        if not needed:continue
+        try:actual=git_pin(ROOT/'third_party'/name)
+        except subprocess.CalledProcessError:actual='missing; run git submodule update --init --recursive'
+        check(name+' source pin',actual==pins[name]['commit'],actual)
+    tools=['xrun']
+    if any(b!='flaxc' for b in backends):tools+=['balsa-c','balsa-netlist','balsa-config']
+    for tool in tools:
+        found=shutil.which(tool);check(tool,found is not None,found or 'not in PATH; load modules/configure local tools')
+    if 'flaxc' in backends:
+        compiler=Path(os.environ.get('FLAXC',ROOT/'build/flaxc/flaxc'))
+        check('flaxc',compiler.is_file() and os.access(compiler,os.X_OK),compiler)
+    if through!='verify':
+        for tool in ('genus','innovus'):
+            found=shutil.which(tool);check(tool,found is not None,found or 'not in PATH')
+        pdk=Path(os.environ.get('FLX_PDK','/missing-pdk'))
+        for rel in ['std_cells/G3SC_T5_v1.0.1/verilog/G3SC_T5.v',
+                    'routing_kit/4lm_vhvh-w1p4_v1.0.1/qrcTechFile/qrcTechFile']:
+            check('PDK '+rel,(pdk/rel).is_file(),pdk/rel)
+        for corner in ['typ_nom_1p50v_25c','slo_max_1p35v_-10c','fas_min_1p65v_55c']:
+            # Library filenames vary slightly; the common flow checks exact views.
+            libdir=pdk/'std_cells/G3SC_T5_v1.0.1/liberty'
+            check('Liberty '+corner,any(libdir.glob('*'+corner+'*')),libdir)
+        stream=Path(os.environ.get('FLX_STREAM_MAP','/missing-stream-map'))
+        check('stream map',stream.is_file(),stream)
+    data=registry()
+    for name,d in data.items():
+        if design and name!=design:continue
+        try:
+            rows=json.loads((ROOT/d['vectors']).read_text());fixtures(d,rows)
+            for key in ('balsa_source','flaxc_source'):
+                if not (ROOT/d[key]).is_file():raise ValueError('Missing '+d[key])
+            check(name+' oracle/fixtures',True,str(len(rows))+' expected results independently recomputed')
+        except (OSError,ValueError,AssertionError,KeyError) as exc:check(name+' oracle/fixtures',False,exc)
+    return checks
+
+
+def show_checks(checks):
+    for c in checks:print(('OK   ' if c['ok'] else 'FAIL ')+c['name']+': '+c['detail'])
+    print('Tool presence is checked here. Licenses are confirmed only by actual successful tool execution.')
+    return all(c['ok'] for c in checks)
+
+
+def read_json(file):
+    return json.loads(file.read_text()) if file.exists() else None
+
+
+def summarize(run,backend,code):
+    structural=read_json(run/'verification/abstract/evidence.json')
+    audit=read_json(run/'out/electrical.json')
+    corners={c:read_json(run/'verification'/('route-'+c)/'evidence.json') for c in ('typical','slow','fast')}
+    activity=read_json(run/'verification/route-typical-activity/evidence.json')
+    power=read_json(run/'power/evidence.json')
+    log=run/'verification/abstract/console.log'
+    events=re.findall(r'^EVENT (\d+) ([\d.]+) ([\d.]+) ([\d.]+)$',log.read_text(),re.M)[:3] if log.exists() else []
+    return {'backend':backend,'exit_code':code,'source_generated':(run/'configuration.json').exists(),
+            'structural':'PASS' if structural and structural['status']=='PASS' else 'FAIL' if structural else 'NOT RUN',
+            'transactions':structural['transactions'] if structural else None,
+            'native_physical':'PASS' if audit and audit['accepted_for_requested_purpose'] else 'FAIL' if audit else 'NOT RUN',
+            'routed':{c:x['status'] if x else 'NOT RUN' for c,x in corners.items()},
+            'activity':activity['status'] if activity else 'NOT RUN',
+            'power':'ESTIMATED' if power else 'NOT RUN',
+            'power_uw':power['values']['total_w']*1e6 if power else None,
+            'first_events_ns':[{'transaction':int(i),'start':float(start),'valid':float(valid),'complete':float(end)} for i,start,valid,end in events],
+            'first_expected':structural['expected'][:3] if structural and 'expected' in structural else [],
+            'waveforms':[str(p.relative_to(run.parent.parent)) for p in [run/'verification/abstract/waveforms.vcd',run/'verification/route-typical-activity/activity.vcd'] if p.exists()],
+            'run':str(run)}
+
+
+def write_summary(batch,summary):
+    (batch/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    lines=['# Demo result','',summary['status'],'',
+           'Design: '+summary['design']+'; requested stage: '+summary['through']+'.',
+           'Timing policy: '+summary['timing_model']+'. Power is modeled; this is not analog/timing/bending signoff.','',
+           '| Flow | Structural | Native physical | Typical /slow /fast routed | Power |',
+           '| --- | --- | --- | --- | --- |']
+    for r in summary['results']:
+        lines.append('| '+' | '.join([r['backend'],r['structural'],r['native_physical'],' / '.join(r['routed'].values()),r['power']+(f" ({r['power_uw']:.3f} µW)" if r['power_uw'] is not None else '')])+' |')
+    lines+=['','Structural PASS means exact expected values/count/order plus protocol, stability, illegal/unknown rail and timeout checks. Routed PASS additionally requires complete SDF/available timing-check annotation and no detected timing violations. Finite tests are not formal proof.','',
+            'NOT RUN is not a pass. Compile/netlist generation alone is not a functional result.','',
+            '## Waveforms','']
+    for r in summary['results']:
+        for wave in r['waveforms']:lines.append('- `simvision "'+wave+'"` (run this from this demo directory).')
+        if r.get('first_events_ns'):
+            lines.append('- '+r['backend']+' first transactions, ns: '+', '.join(str(e['transaction'])+': valid '+str(e['valid'])+', complete '+str(e['complete']) for e in r['first_events_ns'])+'. Expected outputs: '+str(r.get('first_expected',[]))+'.')
+    lines+=['','See the repository docs/WAVEFORMS.md for signals and handshake interpretation. Individual pipeline logs/evidence are in each flow directory.']
+    (batch/'SUMMARY.md').write_text('\n'.join(lines)+'\n')
+    (batch/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>HLS demo result</title><style>body{max-width:1000px;margin:2rem auto;font:16px system-ui}pre{white-space:pre-wrap}</style><h1>HLS demo result</h1><pre>'+html.escape('\n'.join(lines))+'</pre>')
+
+
+def demo(a):
+    backends=flows(a.flows);data=registry()
+    if a.design not in data:raise ValueError('Unknown preset; run scripts/demo --list')
+    if not show_checks(requirements(backends,a.through,a.design)):return 2
+    run_id=a.run_id or datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6]
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*',run_id):raise ValueError('Invalid run ID')
+    batch=ROOT/'runs/demos'/run_id
+    if batch.exists() and not a.resume:raise ValueError('Run exists; choose a new ID or --resume')
+    if a.resume and not batch.exists():raise ValueError('Cannot resume a nonexistent run')
+    d=data[a.design]
+    contract={'design':a.design,'backends':backends,'timing_model':a.timing_model,'utilization':a.utilization,
+              'design_sha256':sha(ROOT/'designs'/a.design/'design.json'),
+              'source_hashes':{d[k]:sha(ROOT/d[k]) for k in ('balsa_source','flaxc_source','vectors')},
+              'compiler_pins':json.loads((ROOT/'toolchains.lock.json').read_text())}
+    if a.resume and read_json(batch/'manifest.json')!=contract:raise ValueError('Inputs/configuration changed; choose a fresh run')
+    batch.mkdir(parents=True,exist_ok=True)
+    (batch/'manifest.json').write_text(json.dumps(contract,indent=2)+'\n')
+    (batch/'batch-designs.json').write_text(json.dumps({'designs':[a.design]})+'\n')
+    # Keep the registry next to low-level tools for their existing CLI contract.
+    # Manifests under designs/ are authoritative; check rather than silently rewrite.
+    if json.loads((FLOW/'designs.json').read_text())!=data:raise ValueError('Registry index is stale; run scripts/register')
+    results=[];env=dict(os.environ,HLS_VERIFY_ROOT=str(ROOT))
+    stage={'verify':'verify','apr':'apr','power':'measure'}[a.through]
+    for backend in backends:
+        run=batch/a.design/backend;code=0
+        if not run.exists():
+            args=['--flaxc',os.environ.get('FLAXC',str(ROOT/'build/flaxc/flaxc'))] if backend=='flaxc' else ['--balsa-repo',str(ROOT/'third_party/balsa')]
+            cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization)]+args
+            code=subprocess.run(cmd,env=env).returncode
+        if code==0:
+            cmd=[sys.executable,str(FLOW/'pipeline.py'),str(run),'--through',stage,'--cpus',str(a.cpus)]
+            if a.waves:cmd+=['--waves']
+            with (run/'pipeline.log').open('a') as log:
+                code=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
+        result=summarize(run,backend,code);results.append(result)
+        print(backend+': '+result['structural']+' structural; '+str(code)+' pipeline exit',flush=True)
+        current={'design':a.design,'through':a.through,'timing_model':a.timing_model,'status':'IN PROGRESS','results':results}
+        write_summary(batch,current)
+    passed=all(r['exit_code']==0 and r['structural']=='PASS' for r in results)
+    if a.through!='verify':passed=passed and all(r['native_physical']=='PASS' for r in results)
+    if a.through=='power':passed=passed and all(all(v=='PASS' for v in r['routed'].values()) and r['activity']=='PASS' and r['power']=='ESTIMATED' for r in results)
+    if a.through=='power':
+        for script in ('report.py','physical_status.py'):
+            cmd=[sys.executable,str(FLOW/script),str(batch),'--output',str(batch/'reports')]
+            if script=='report.py':cmd+=['--design',a.design]
+            if subprocess.run(cmd,env=env).returncode:passed=False
+        published=read_json(batch/'reports/comparison.json')
+        if not published or any(r['status']!='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION' for r in published['rows'] if r['backend'] in backends):passed=False
+    status={'verify':'PASS: STRUCTURAL VERIFICATION','apr':'PASS: APR CHECKS ONLY; ROUTED/POWER NOT RUN','power':'PASS: ROUTED VERIFICATION; POWER ESTIMATED'}[a.through] if passed else 'FAIL: inspect retained logs/evidence'
+    current.update(status=status);write_summary(batch,current)
+    print(status+'\nResults: '+str(batch/'SUMMARY.md'),flush=True)
+    return 0 if passed else 1
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
+    for name in ('doctor','demo'):
+        p=sub.add_parser(name)
+        p.add_argument('--flows',nargs='+',choices=['all',*BACKENDS],default=['all'])
+        p.add_argument('--through',choices=['verify','apr','power'],default='verify')
+        if name=='doctor':p.add_argument('--design',choices=sorted(registry()))
+        else:
+            p.add_argument('design',nargs='?');p.add_argument('--list',action='store_true')
+            p.add_argument('--cpus',type=int,choices=[1,2,3,4],default=1)
+            p.add_argument('--utilization',type=float,default=.50)
+            p.add_argument('--timing-model',choices=['clamped','strict'],default='clamped')
+            p.add_argument('--waves',action='store_true');p.add_argument('--run-id');p.add_argument('--resume',action='store_true')
+    a=parser.parse_args()
+    try:
+        if a.command=='doctor':return 0 if show_checks(requirements(flows(a.flows),a.through,a.design)) else 2
+        if a.list:
+            for name,d in registry().items():print(name+': '+d['description'])
+            return 0
+        if not a.design:parser.error('Choose a design, or use --list')
+        if not .1<=a.utilization<=.85:parser.error('Utilization must be 0.10 through 0.85')
+        return demo(a)
+    except (OSError,ValueError,subprocess.CalledProcessError) as exc:
+        print('ERROR: '+str(exc),file=sys.stderr);return 2
+
+
+if __name__=='__main__':raise SystemExit(main())

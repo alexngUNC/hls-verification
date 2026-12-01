@@ -1,0 +1,113 @@
+# HLS verification demos
+
+Run the same circuit contracts through **Balsa bundled-data**, **Balsa dual-rail**
+and **FlaxC dual-rail**, with self-checking Cadence Xcelium simulation. An optional
+FlexIC physical flow adds Genus synthesis, Innovus APR, three-corner routed
+simulation, checked switching activity, and modeled area/power comparisons.
+
+Start with **count10b** for a small arithmetic/state demo, or **pingpong** for two
+communicating modules. Eleven presets are included. Compiler sources are pinned
+Git submodules; installed tools, PDKs, local configuration and generated results
+are excluded from Git.
+
+## Quick start
+
+You need Linux, Python 3.11+, Git, licensed Xcelium, and either installed matching
+compilers or the compiler build prerequisites. async-hls currently requires
+upstream repository access and GitHub SSH authentication. A Cadence/PDK install
+is not bundled and this is not a hosted, license-free simulator.
+
+```bash
+git clone --recurse-submodules git@github.com:alexngUNC/hls-verification.git
+cd hls-verification
+cp configs/example.env configs/local.env
+# Edit configs/local.env or load your site's modules/tool paths in this shell.
+
+./scripts/setup                         # local builds, one core/job, no sudo
+./scripts/doctor --design count10b      # paths, pins, inputs and independent oracle
+./scripts/demo count10b --flows all --through verify --waves
+```
+
+Setup needs CMake/C++17 for FlaxC and a C/C++ toolchain, make, pkg-config,
+GTK 2 development headers, GMP and Guile for Balsa. If matching compilers are
+already installed, configure BALSAHOME/FLAXC and skip setup.
+See [setup and site configuration](docs/SETUP.md), including example module names.
+Tool discovery does not prove license availability; successful simulation does.
+
+The command prints its results directory. Open `SUMMARY.md` or `index.html` there.
+The summary distinguishes structural PASS, physical checks, routed replays, and
+modeled power; **NOT RUN is never a pass**. Raw logs and hash-bound certificates
+remain alongside each run. Failures return nonzero and preserve their evidence.
+
+```bash
+./scripts/demo --list
+./scripts/demo pingpong --flows all --through verify --waves
+./scripts/demo count10b --flows flaxc --through verify
+```
+
+[Waveform guide](docs/WAVEFORMS.md): actual first-transaction timestamps are
+written into each summary. Output request/valid, acknowledgement and data are
+available in the captured VCD. Transaction parity does not mean identical
+rail-level waveforms or identical handshake direction across flows.
+
+## Optional physical comparison
+
+Configure licensed Genus/Innovus plus local G3SC_T5_v1.0.1 PDK and stream-map
+paths. Then run:
+
+```bash
+./scripts/doctor --design count10b --through power
+./scripts/demo count10b --flows all --through power --cpus 3
+```
+
+Jobs run **sequentially**, with low priority and one logical core by default;
+`--cpus` is bounded to 1–4. A per-user lock prevents overlapping native jobs
+across clones using this packaged runner. Respect other jobs on shared servers.
+No large parallel compiler builds are launched.
+
+Optional plots (requires the packages in requirements-plots.txt):
+
+```bash
+./scripts/plot runs/demos/YOUR-RUN-ID/reports
+```
+
+The default physical timing policy is **clamped**, matching our comparison:
+known negative SDF delays may be clamped by Xcelium. This assumption is reported
+and does not qualify the timing model, analog behavior, bending tolerance or
+Calibre signoff. `--timing-model strict` retains negative-delay rejection.
+Real connected loading, slew, capacitance, geometry and unknown classifications
+are still checked. `--through apr` stops before routed simulation and power.
+See [verification and metric meanings](docs/VALIDATION.md).
+
+## Presets and adding designs
+
+`designs/<name>/` contains both language sources, deterministic expected vectors,
+and a manifest with widths, ports, oracle and state/frame semantics.
+[Adding a design](docs/ADDING-DESIGNS.md) explains the supported contract and how
+to register an independent expected-result function. Arbitrary HDL is not
+self-checking simply because it compiles.
+
+Current presets: count10b, pingpong, alu8, gcd8, accumulator8, quadratic, cubic,
+threshold8, iir8, decision_tree8 and dot4_stream.
+
+## Reference results and reproducibility
+
+The [November 27 reference study](published-results/README.md) records eleven
+circuits / 33 implementations. Its tables/plots are a historical reference,
+**not results from your new clone**. [Per-circuit analysis](docs/REFERENCE-ANALYSIS.md)
+explains architecture, cells, loading, storage and flow overhead, plus potential
+FlaxC improvements. Power/energy are model estimates. Multiplier architectures
+differ in several presets; this is not an intrinsic language-efficiency ranking.
+
+Fresh runs live under ignored `runs/demos/<id>/`. Choose `--run-id my-demo` for
+a memorable name; `--resume` reuses a compatible existing run with the same ID.
+Changed inputs/configurations require a fresh run. Saved failed native attempts
+are never overwritten; see the troubleshooting guide for separately named retries.
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s flow/common/tests -v
+```
+
+These unit tests need no Cadence license or PDK. They are separate from actual
+functional/physical verification. See [dependency provenance](THIRD_PARTY.md).

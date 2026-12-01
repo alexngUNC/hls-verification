@@ -1,0 +1,26 @@
+{
+  "description": "Stateful exponential average with clear/load/update/hold",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/iir8/iir8.balsa",
+  "balsa_raw_top": "Balsa_iir8",
+  "balsa_top": "BalsaAverage",
+  "flaxc_source": "designs/iir8/iir8.flx",
+  "flaxc_top": "AverageTop",
+  "vectors": "designs/iir8/vectors.json",
+  "oracle": "iir",
+  "stateful": true,
+  "inputs": [
+    {
+      "name": "C",
+      "width": 10,
+      "balsa": "C",
+      "flaxc": "C",
+      "fixture_key": "command"
+    }
+  ],
+  "output": {
+    "width": 8,
+    "balsa": "Y",
+    "flaxc": "Y"
+  }
+}

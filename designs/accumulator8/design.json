@@ -1,0 +1,26 @@
+{
+  "description": "Stateful modulo-256 clear/load/add/hold accumulator",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/accumulator8/accumulator8.balsa",
+  "balsa_raw_top": "Balsa_circuit",
+  "balsa_top": "BalsaAccumulator",
+  "flaxc_source": "designs/accumulator8/accumulator8.flx",
+  "flaxc_top": "Circuit",
+  "vectors": "designs/accumulator8/vectors.json",
+  "oracle": "accumulator",
+  "inputs": [
+    {
+      "name": "command",
+      "width": 18,
+      "balsa": "command",
+      "flaxc": "C",
+      "fixture_key": "command"
+    }
+  ],
+  "output": {
+    "width": 16,
+    "balsa": "result",
+    "flaxc": "R"
+  },
+  "stateful": true
+}

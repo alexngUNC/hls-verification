@@ -1,0 +1,53 @@
+{
+  "description": "Sensor-calibration-inspired unsigned cubic, exact integer arithmetic; architectures differ",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/cubic/cubic.balsa",
+  "balsa_raw_top": "Balsa_cubic",
+  "balsa_top": "BalsaCubic",
+  "flaxc_source": "designs/cubic/cubic.flx",
+  "flaxc_top": "CubicTop",
+  "vectors": "designs/cubic/vectors.json",
+  "oracle": "cubic",
+  "inputs": [
+    {
+      "name": "X",
+      "width": 8,
+      "balsa": "X",
+      "flaxc": "X",
+      "fixture_key": "x"
+    },
+    {
+      "name": "A",
+      "width": 8,
+      "balsa": "A",
+      "flaxc": "A",
+      "fixture_key": "a"
+    },
+    {
+      "name": "B",
+      "width": 8,
+      "balsa": "B",
+      "flaxc": "B",
+      "fixture_key": "b"
+    },
+    {
+      "name": "C",
+      "width": 8,
+      "balsa": "C",
+      "flaxc": "C",
+      "fixture_key": "c"
+    },
+    {
+      "name": "D",
+      "width": 8,
+      "balsa": "D",
+      "flaxc": "D",
+      "fixture_key": "d"
+    }
+  ],
+  "output": {
+    "width": 32,
+    "balsa": "Y",
+    "flaxc": "Y"
+  }
+}

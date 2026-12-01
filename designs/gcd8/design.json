@@ -1,0 +1,26 @@
+{
+  "description": "Unsigned byte greatest common divisor by Euclidean subtraction",
+  "balsa_source_root": "verification",
+  "balsa_source": "designs/gcd8/gcd8.balsa",
+  "balsa_raw_top": "Balsa_circuit",
+  "balsa_top": "BalsaGCD",
+  "flaxc_source": "designs/gcd8/gcd8.flx",
+  "flaxc_top": "Circuit",
+  "vectors": "designs/gcd8/vectors.json",
+  "oracle": "gcd",
+  "inputs": [
+    {
+      "name": "command",
+      "width": 18,
+      "balsa": "command",
+      "flaxc": "C",
+      "fixture_key": "command"
+    }
+  ],
+  "output": {
+    "width": 16,
+    "balsa": "result",
+    "flaxc": "R"
+  },
+  "stateful": false
+}
