@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,7 @@ FLOW = ROOT/'flow'
 sys.path.insert(0,str(FLOW))
 from execution import sha
 from verify import fixtures
+from timing import StageTimings, requested_stages, duration, invocation_id, utc_now
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from terminal_ui import Terminal, LABELS
 
@@ -130,6 +132,9 @@ def summarize(run,backend,code):
 
 def write_summary(batch,summary):
     (batch/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if summary.get('timing'):
+        history=batch/'invocations';history.mkdir(exist_ok=True)
+        (history/(summary['timing']['invocation_id']+'.json')).write_text(json.dumps(summary,indent=2)+'\n')
     lines=['# Demo result','',summary['status'],'',
            'Design: '+summary['design']+'; requested stage: '+summary['through']+'.',
            'Timing policy: '+summary['timing_model']+'. Power is modeled; this is not analog/timing/bending signoff.','',
@@ -138,8 +143,23 @@ def write_summary(batch,summary):
     for r in summary['results']:
         lines.append('| '+' | '.join([r['backend'],r['structural'],r['native_physical'],' / '.join(r['routed'].values()),r['power']+(f" ({r['power_uw']:.3f} µW)" if r['power_uw'] is not None else '')])+' |')
     lines+=['','Structural PASS means exact expected values/count/order plus protocol, stability, illegal/unknown rail and timeout checks. Routed PASS additionally requires complete SDF/available timing-check annotation and no detected timing violations. Finite tests are not formal proof.','',
-            'NOT RUN is not a pass. Compile/netlist generation alone is not a functional result.','',
-            '## Waveforms','']
+            'NOT RUN is not a pass. Compile/netlist generation alone is not a functional result.']
+    if summary.get('timing'):
+        t=summary['timing']
+        lines+=['','## Wall-clock runtime','',
+                'This invocation: **'+duration(t['elapsed_wall_seconds'])+'**. Prerequisites/setup: '+duration(t['setup_wall_seconds'])+'. Report checks: '+duration(t['report_checks_wall_seconds'])+'.',
+                'Invocation ID: `'+t['invocation_id']+'`. Native core limit: '+str(t['cpu_limit'])+'.',
+                '', '| Flow | Stage | Execution | This invocation | Earlier tool run |',
+                '| --- | --- | --- | ---: | ---: |']
+        for r in summary['results']:
+            ft=r.get('timing')
+            if not ft:continue
+            for s in ft['stages']:
+                lines.append('| '+' | '.join([r['backend'],s['label'],s['status'],duration(s['elapsed_wall_seconds']),duration(s.get('prior_tool_wall_seconds'))])+' |')
+            lines.append('| '+r['backend']+' | **Flow total** | | **'+duration(ft['elapsed_wall_seconds'])+'** | |')
+        lines+=['','REUSED means the stage did not rerun its tool; this invocation measures its lookup/validation overhead. Earlier tool times come from saved execution records and are not added to this invocation. A dash means unavailable or not run, not zero. Older source-generation timings may be unavailable.',
+                'Stage elapsed includes wrapper startup/checking; flow and invocation totals include additional orchestration overhead. Total is measured through final report assembly. Wall time includes I/O, license waits and shared-server contention; it is neither CPU time nor simulated circuit delay. Each invocation is preserved under invocations/.']
+    lines+=['','## Waveforms','']
     for r in summary['results']:
         for wave in r['waveforms']:lines.append('- `simvision "'+wave+'"` (run this from this demo directory).')
         if r.get('first_events_ns'):
@@ -150,6 +170,7 @@ def write_summary(batch,summary):
 
 
 def demo(a):
+    start=time.perf_counter();started_at=utc_now();timing_id=invocation_id()
     terminal=Terminal(a.color)
     backends=flows(a.flows);data=registry()
     if a.design not in data:raise ValueError('Unknown preset; run scripts/demo --list')
@@ -174,35 +195,59 @@ def demo(a):
     # Manifests under designs/ are authoritative; check rather than silently rewrite.
     if json.loads((FLOW/'designs.json').read_text())!=data:raise ValueError('Registry index is stale; run scripts/register')
     results=[];env=dict(os.environ,HLS_VERIFY_ROOT=str(ROOT))
+    setup_seconds=time.perf_counter()-start
+    report_seconds=None
+    def timed_summary(status):
+        return {'design':a.design,'through':a.through,'timing_model':a.timing_model,'status':status,'results':results,
+                'timing':{'invocation_id':timing_id,'started_at':started_at,
+                          'finished_at':utc_now() if status!='IN PROGRESS' else None,
+                          'elapsed_wall_seconds':time.perf_counter()-start,'setup_wall_seconds':setup_seconds,
+                          'report_checks_wall_seconds':report_seconds,'cpu_limit':a.cpus}}
     stage={'verify':'verify','apr':'apr','power':'measure'}[a.through]
     terminal.heading('Running flows')
     for index,backend in enumerate(backends,1):
+        flow_start=time.perf_counter()
         run=batch/a.design/backend;code=0
+        generation=StageTimings(batch/'timing'/timing_id/(backend+'-generation.json'))
         label=LABELS.get(backend,backend)
         terminal.line(terminal.paint(f'[{index}/{len(backends)}] {label}', '1;36'))
         terminal.line(terminal.paint('      Logs: '+str(run), '2'))
-        if not run.exists():
-            args=['--flaxc',os.environ.get('FLAXC',str(ROOT/'build/flaxc/flaxc'))] if backend=='flaxc' else ['--balsa-repo',str(ROOT/'third_party/balsa')]
-            cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization)]+args
-            run.parent.mkdir(parents=True,exist_ok=True)
-            # The preparer owns creation of its run directory; place its console
-            # log alongside it so partial compile failures remain reviewable.
-            with (run.parent/(backend+'-prepare.log')).open('w') as log:
-                code=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
+        reused=run.exists()
+        with generation.stage('generation',reused=reused,execution_record=run/'prepare.execution.json') as record:
+            if not reused:
+                args=['--flaxc',os.environ.get('FLAXC',str(ROOT/'build/flaxc/flaxc'))] if backend=='flaxc' else ['--balsa-repo',str(ROOT/'third_party/balsa')]
+                cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization)]+args
+                run.parent.mkdir(parents=True,exist_ok=True)
+                # The preparer owns creation of its run directory; place its console
+                # log alongside it so partial compile failures remain reviewable.
+                with (run.parent/(backend+'-prepare.log')).open('w') as log:
+                    code=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
+            if code or not (run/'configuration.json').exists():record['status']='FAILED'
+        if not reused and run.exists():
+            (run/'prepare.execution.json').write_text(json.dumps({'elapsed_wall_seconds':generation.stages[0]['elapsed_wall_seconds'],'exit_code':code})+'\n')
         if code==0:
-            cmd=[sys.executable,str(FLOW/'pipeline.py'),str(run),'--through',stage,'--cpus',str(a.cpus)]
+            cmd=[sys.executable,str(FLOW/'pipeline.py'),str(run),'--through',stage,'--cpus',str(a.cpus),'--timing-id',timing_id]
             if a.waves:cmd+=['--waves']
             with (run/'pipeline.log').open('a') as log:
                 code=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
-        result=summarize(run,backend,code);results.append(result)
+        result=summarize(run,backend,code)
+        pipeline_time=read_json(run/'timing'/(timing_id+'.json'))
+        recorded={s['stage']:s for s in generation.stages+(pipeline_time['stages'] if pipeline_time else [])}
+        stages=[]
+        for key,label in requested_stages(a.through):
+            s=dict(recorded.get(key,{'stage':key,'status':'NOT RUN','elapsed_wall_seconds':None,'prior_tool_wall_seconds':None}))
+            s['label']=label;stages.append(s)
+        result['timing']={'elapsed_wall_seconds':time.perf_counter()-flow_start,'stages':stages}
+        results.append(result)
         detail=f"{result['transactions']:,} transactions checked" if result['structural']=='PASS' else 'verification did not complete'
-        terminal.line('      '+terminal.status('DONE' if code==0 else 'FAIL')+'  '+detail)
-        current={'design':a.design,'through':a.through,'timing_model':a.timing_model,'status':'IN PROGRESS','results':results}
+        terminal.line('      '+terminal.status('DONE' if code==0 else 'FAIL')+'  '+detail+'  |  '+duration(result['timing']['elapsed_wall_seconds']))
+        current=timed_summary('IN PROGRESS')
         write_summary(batch,current)
     passed=all(r['exit_code']==0 and r['structural']=='PASS' for r in results)
     if a.through!='verify':passed=passed and all(r['native_physical']=='PASS' for r in results)
     if a.through=='power':passed=passed and all(all(v=='PASS' for v in r['routed'].values()) and r['activity']=='PASS' and r['power']=='ESTIMATED' for r in results)
     if a.through=='power':
+        reporting_start=time.perf_counter()
         for script in ('report.py','physical_status.py'):
             cmd=[sys.executable,str(FLOW/script),str(batch),'--output',str(batch/'reports')]
             if script=='report.py':cmd+=['--design',a.design]
@@ -210,8 +255,9 @@ def demo(a):
                 if subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode:passed=False
         published=read_json(batch/'reports/comparison.json')
         if not published or any(r['status']!='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION' for r in published['rows'] if r['backend'] in backends):passed=False
+        report_seconds=time.perf_counter()-reporting_start
     status={'verify':'PASS: STRUCTURAL VERIFICATION','apr':'PASS: APR CHECKS ONLY; ROUTED/POWER NOT RUN','power':'PASS: ROUTED VERIFICATION; POWER ESTIMATED'}[a.through] if passed else 'FAIL: inspect retained logs/evidence'
-    current.update(status=status);write_summary(batch,current)
+    current=timed_summary(status);write_summary(batch,current)
     terminal.results(current,batch)
     return 0 if passed else 1
 

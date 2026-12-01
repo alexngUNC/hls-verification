@@ -1,6 +1,10 @@
 """Small dependency-free terminal presentation; persisted reports stay plain."""
 import os
 import sys
+from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'flow'))
+from timing import duration
 
 
 LABELS = {
@@ -32,6 +36,12 @@ class Terminal:
             return self.paint(text, '1;32')
         if text.startswith(('FAIL', 'ERROR')):
             return self.paint(text, '1;31')
+        if text == 'FAILED':
+            return self.paint(text, '1;31')
+        if text == 'REUSED':
+            return self.paint(text, '33')
+        if text == 'EXECUTED':
+            return self.paint(text, '36')
         if text.startswith(('ESTIMATED', 'DONE', 'READY')):
             return self.paint(text, '36')
         if text in ('NOT RUN', '-'):
@@ -78,6 +88,23 @@ class Terminal:
             self.line(self.paint('Physical implementation, routed replay and power were not requested.', '2'))
         elif summary['through'] == 'apr':
             self.line(self.paint('Routed replay and power were not requested.', '2'))
+        if summary.get('timing'):
+            self.heading('Wall-clock runtime')
+            rows=[]
+            for r in summary['results']:
+                ft=r.get('timing')
+                if not ft:continue
+                for index,s in enumerate(ft['stages']):
+                    rows.append([LABELS.get(r['backend'],r['backend']) if index==0 else '',s['label'],s['status'],
+                                 duration(s['elapsed_wall_seconds']),duration(s.get('prior_tool_wall_seconds'))])
+                rows.append(['','Flow total','',duration(ft['elapsed_wall_seconds']),''])
+            self.table(['Flow','Stage','Execution','This invocation','Earlier tool run'],rows)
+            timing=summary['timing']
+            self.line()
+            self.line(self.paint('  Total elapsed  '+duration(timing['elapsed_wall_seconds']),'1'))
+            self.line('  Prerequisites/setup  '+duration(timing['setup_wall_seconds'])+'    Report checks  '+duration(timing['report_checks_wall_seconds']))
+            self.line(self.paint('  REUSED: no tool rerun; current time is lookup/checking. Earlier times are not added to totals.','2'))
+            self.line(self.paint('  Wall time includes startup, I/O and license waits; this is not simulated circuit time.','2'))
         self.line()
         self.line('  Report     ' + str(batch/'SUMMARY.md'))
         self.line('  Browser    ' + str(batch/'index.html'))

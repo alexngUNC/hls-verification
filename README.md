@@ -50,6 +50,17 @@ remain alongside each run. Failures return nonzero and preserve their evidence.
 ./scripts/demo count10b --flows flaxc --through verify
 ```
 
+The terminal, SUMMARY.md, index.html and summary.json include wall-clock timing
+for generation, structural simulation, synthesis, APR, each routed corner,
+activity capture and power, as applicable. Flow totals and the total invocation
+are measured separately, including orchestration overhead.
+
+A reused stage is labeled **REUSED**: its current time is lookup/validation,
+while an available earlier tool runtime is shown in a separate column. Earlier
+times are not added to the current total. Unknown historical times stay blank.
+Each resume creates an invocation record under `invocations/`; older timing
+history is preserved. These are tool wall times, not CPU time or circuit delay.
+
 [Waveform guide](docs/WAVEFORMS.md): actual first-transaction timestamps are
 written into each summary. Output request/valid, acknowledgement and data are
 available in the captured VCD. Transaction parity does not mean identical

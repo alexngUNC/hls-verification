@@ -56,3 +56,27 @@ not a supposedly isolated compiler efficiency score.
 Tests are finite. Calibre, transistor-level/analog timing, bending qualification,
 a synchronous reference and the planned custom FlaxC C-element remain separate
 work. No custom C-element is selected by this demo.
+
+## Tool runtime
+
+Wall-clock timing is separate from functional verification and simulated circuit
+time. The summary includes per-stage current elapsed time, per-flow elapsed time,
+and the total invocation through final report assembly. Flow totals also include
+orchestration; stage durations need not sum exactly to the enclosing total.
+Prerequisites/setup and final physical-report checks are identified separately.
+
+REUSED stages perform no new tool execution. Their elapsed time records the
+current lookup/validation overhead; a separate earlier-tool column reads the
+saved execution sidecar. Older generation durations may be unknown. No time is
+inferred from file modification dates, and historical times are not added to a
+resumed invocation. NOT RUN/unknown durations are blank, not zero.
+
+Wall time includes startup, file I/O, license waits and shared-server contention.
+Structural Xcelium and power use one core; synthesis/APR respect the invocation's
+reported native core limit. These timings are not controlled compiler benchmarks,
+CPU utilization measurements, or hardware latency/throughput measurements.
+
+Each invocation has its own ID and preserved invocations/<id>.json record.
+Per-stage timing records are saved as stages progress, including failures. An
+interrupted RUNNING stage without a final duration remains unknown. Timing
+metadata does not determine the circuit's functional PASS/fail verdict.
