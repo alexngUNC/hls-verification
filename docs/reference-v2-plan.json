@@ -1,0 +1,111 @@
+{
+  "scope": "Separate corrected-flow reference using original preset sources; historical tables preserved",
+  "resource_approval": "User approved the larger cases sequentially at low priority on at most four logical cores on 2026-12-01",
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "rebuild-final"
+  },
+  "activity_label": "comparison-v2",
+  "designs": [
+    {
+      "design": "threshold8",
+      "run_id": "reference-v2-threshold8-20261201",
+      "utilization": 0.5,
+      "cpus": 2,
+      "activity_vectors": "designs/threshold8/activity-comparison-v2.json",
+      "activity_contract": "designs/threshold8/activity-comparison-v2.contract.json",
+      "warmup": 3
+    },
+    {
+      "design": "iir8",
+      "run_id": "reference-v2-iir8-20261201",
+      "utilization": 0.5,
+      "cpus": 2,
+      "activity_vectors": "designs/iir8/activity-comparison-v2.json",
+      "activity_contract": "designs/iir8/activity-comparison-v2.contract.json",
+      "warmup": 4
+    },
+    {
+      "design": "accumulator8",
+      "run_id": "reference-v2-accumulator8-20261201",
+      "utilization": 0.5,
+      "cpus": 2,
+      "activity_vectors": "designs/accumulator8/activity-comparison-v2.json",
+      "activity_contract": "designs/accumulator8/activity-comparison-v2.contract.json",
+      "warmup": 4
+    },
+    {
+      "design": "count10b",
+      "run_id": "reference-v2-count10b-20261201",
+      "utilization": 0.45,
+      "cpus": 2,
+      "activity_vectors": "designs/count10b/activity-comparison-v2.json",
+      "activity_contract": "designs/count10b/activity-comparison-v2.contract.json",
+      "warmup": 4
+    },
+    {
+      "design": "pingpong",
+      "run_id": "pingpong-load-rebuild-20261201",
+      "utilization": 0.5,
+      "cpus": 2,
+      "activity_vectors": "designs/pingpong/activity-comparison-v2.json",
+      "activity_contract": "designs/pingpong/activity-comparison-v2.contract.json",
+      "warmup": 2
+    },
+    {
+      "design": "decision_tree8",
+      "run_id": "reference-v2-decision_tree8-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/decision_tree8/activity-comparison-v2.json",
+      "activity_contract": "designs/decision_tree8/activity-comparison-v2.contract.json",
+      "warmup": 8
+    },
+    {
+      "design": "alu8",
+      "run_id": "reference-v2-alu8-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/alu8/activity-comparison-v2.json",
+      "activity_contract": "designs/alu8/activity-comparison-v2.contract.json",
+      "warmup": 6
+    },
+    {
+      "design": "gcd8",
+      "run_id": "reference-v2-gcd8-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/gcd8/activity-comparison-v2.json",
+      "activity_contract": "designs/gcd8/activity-comparison-v2.contract.json",
+      "warmup": 4
+    },
+    {
+      "design": "quadratic",
+      "run_id": "reference-v2-quadratic-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/quadratic/activity-comparison-v2.json",
+      "activity_contract": "designs/quadratic/activity-comparison-v2.contract.json",
+      "warmup": 3
+    },
+    {
+      "design": "dot4_stream",
+      "run_id": "reference-v2-dot4_stream-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/dot4_stream/activity-comparison-v2.json",
+      "activity_contract": "designs/dot4_stream/activity-comparison-v2.contract.json",
+      "warmup": 3
+    },
+    {
+      "design": "cubic",
+      "run_id": "reference-v2-cubic-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/cubic/activity-comparison-v2.json",
+      "activity_contract": "designs/cubic/activity-comparison-v2.contract.json",
+      "warmup": 2
+    }
+  ]
+}

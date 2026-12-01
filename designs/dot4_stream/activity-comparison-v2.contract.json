@@ -1,0 +1,17 @@
+{
+  "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+  "warmup_transactions": 3,
+  "measured_transactions": 64,
+  "required_features": [
+    "zero",
+    "single-product",
+    "multiple-products",
+    "maximum-inputs"
+  ],
+  "measured_features": {
+    "zero": 8,
+    "multiple-products": 33,
+    "maximum-inputs": 1,
+    "single-product": 23
+  }
+}

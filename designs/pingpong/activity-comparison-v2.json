@@ -1,0 +1,332 @@
+[
+  {
+    "index": 1,
+    "command": 0,
+    "expected": 1
+  },
+  {
+    "index": 256,
+    "command": 255,
+    "expected": 0
+  },
+  {
+    "index": 1,
+    "command": 0,
+    "expected": 1
+  },
+  {
+    "index": 256,
+    "command": 255,
+    "expected": 0
+  },
+  {
+    "index": 134,
+    "command": 133,
+    "expected": 134
+  },
+  {
+    "index": 116,
+    "command": 115,
+    "expected": 116
+  },
+  {
+    "index": 34,
+    "command": 33,
+    "expected": 34
+  },
+  {
+    "index": 201,
+    "command": 200,
+    "expected": 201
+  },
+  {
+    "index": 281,
+    "command": 0,
+    "expected": 1
+  },
+  {
+    "index": 258,
+    "command": 255,
+    "expected": 0
+  },
+  {
+    "index": 233,
+    "command": 232,
+    "expected": 233
+  },
+  {
+    "index": 93,
+    "command": 92,
+    "expected": 93
+  },
+  {
+    "index": 62,
+    "command": 61,
+    "expected": 62
+  },
+  {
+    "index": 242,
+    "command": 241,
+    "expected": 242
+  },
+  {
+    "index": 137,
+    "command": 136,
+    "expected": 137
+  },
+  {
+    "index": 197,
+    "command": 196,
+    "expected": 197
+  },
+  {
+    "index": 198,
+    "command": 197,
+    "expected": 198
+  },
+  {
+    "index": 244,
+    "command": 243,
+    "expected": 244
+  },
+  {
+    "index": 189,
+    "command": 188,
+    "expected": 189
+  },
+  {
+    "index": 240,
+    "command": 239,
+    "expected": 240
+  },
+  {
+    "index": 181,
+    "command": 180,
+    "expected": 181
+  },
+  {
+    "index": 177,
+    "command": 176,
+    "expected": 177
+  },
+  {
+    "index": 270,
+    "command": 254,
+    "expected": 255
+  },
+  {
+    "index": 228,
+    "command": 227,
+    "expected": 228
+  },
+  {
+    "index": 4,
+    "command": 3,
+    "expected": 4
+  },
+  {
+    "index": 282,
+    "command": 255,
+    "expected": 0
+  },
+  {
+    "index": 187,
+    "command": 186,
+    "expected": 187
+  },
+  {
+    "index": 271,
+    "command": 255,
+    "expected": 0
+  },
+  {
+    "index": 110,
+    "command": 109,
+    "expected": 110
+  },
+  {
+    "index": 40,
+    "command": 39,
+    "expected": 40
+  },
+  {
+    "index": 31,
+    "command": 30,
+    "expected": 31
+  },
+  {
+    "index": 193,
+    "command": 192,
+    "expected": 193
+  },
+  {
+    "index": 158,
+    "command": 157,
+    "expected": 158
+  },
+  {
+    "index": 249,
+    "command": 248,
+    "expected": 249
+  },
+  {
+    "index": 175,
+    "command": 174,
+    "expected": 175
+  },
+  {
+    "index": 234,
+    "command": 233,
+    "expected": 234
+  },
+  {
+    "index": 163,
+    "command": 162,
+    "expected": 163
+  },
+  {
+    "index": 176,
+    "command": 175,
+    "expected": 176
+  },
+  {
+    "index": 286,
+    "command": 254,
+    "expected": 255
+  },
+  {
+    "index": 217,
+    "command": 216,
+    "expected": 217
+  },
+  {
+    "index": 95,
+    "command": 94,
+    "expected": 95
+  },
+  {
+    "index": 135,
+    "command": 134,
+    "expected": 135
+  },
+  {
+    "index": 10,
+    "command": 9,
+    "expected": 10
+  },
+  {
+    "index": 194,
+    "command": 193,
+    "expected": 194
+  },
+  {
+    "index": 170,
+    "command": 169,
+    "expected": 170
+  },
+  {
+    "index": 63,
+    "command": 62,
+    "expected": 63
+  },
+  {
+    "index": 241,
+    "command": 240,
+    "expected": 241
+  },
+  {
+    "index": 284,
+    "command": 128,
+    "expected": 129
+  },
+  {
+    "index": 256,
+    "command": 255,
+    "expected": 0
+  },
+  {
+    "index": 178,
+    "command": 177,
+    "expected": 178
+  },
+  {
+    "index": 64,
+    "command": 63,
+    "expected": 64
+  },
+  {
+    "index": 17,
+    "command": 16,
+    "expected": 17
+  },
+  {
+    "index": 78,
+    "command": 77,
+    "expected": 78
+  },
+  {
+    "index": 199,
+    "command": 198,
+    "expected": 199
+  },
+  {
+    "index": 101,
+    "command": 100,
+    "expected": 101
+  },
+  {
+    "index": 149,
+    "command": 148,
+    "expected": 149
+  },
+  {
+    "index": 79,
+    "command": 78,
+    "expected": 79
+  },
+  {
+    "index": 119,
+    "command": 118,
+    "expected": 119
+  },
+  {
+    "index": 261,
+    "command": 1,
+    "expected": 2
+  },
+  {
+    "index": 74,
+    "command": 73,
+    "expected": 74
+  },
+  {
+    "index": 41,
+    "command": 40,
+    "expected": 41
+  },
+  {
+    "index": 182,
+    "command": 181,
+    "expected": 182
+  },
+  {
+    "index": 188,
+    "command": 187,
+    "expected": 188
+  },
+  {
+    "index": 263,
+    "command": 255,
+    "expected": 0
+  },
+  {
+    "index": 43,
+    "command": 42,
+    "expected": 43
+  },
+  {
+    "index": 111,
+    "command": 110,
+    "expected": 111
+  }
+]

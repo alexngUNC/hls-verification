@@ -1,0 +1,274 @@
+[
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65791,
+    "expected": 255
+  },
+  {
+    "command": 131073,
+    "expected": 0
+  },
+  {
+    "command": 196608,
+    "expected": 0
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65536,
+    "expected": 0
+  },
+  {
+    "command": 131073,
+    "expected": 1
+  },
+  {
+    "command": 196608,
+    "expected": 1
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65537,
+    "expected": 1
+  },
+  {
+    "command": 131327,
+    "expected": 0
+  },
+  {
+    "command": 196608,
+    "expected": 0
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65663,
+    "expected": 127
+  },
+  {
+    "command": 131073,
+    "expected": 128
+  },
+  {
+    "command": 196608,
+    "expected": 128
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65664,
+    "expected": 128
+  },
+  {
+    "command": 131327,
+    "expected": 127
+  },
+  {
+    "command": 196608,
+    "expected": 127
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65790,
+    "expected": 254
+  },
+  {
+    "command": 131073,
+    "expected": 255
+  },
+  {
+    "command": 196608,
+    "expected": 255
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65791,
+    "expected": 255
+  },
+  {
+    "command": 131327,
+    "expected": 254
+  },
+  {
+    "command": 196608,
+    "expected": 254
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65621,
+    "expected": 85
+  },
+  {
+    "command": 131073,
+    "expected": 86
+  },
+  {
+    "command": 196608,
+    "expected": 86
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65706,
+    "expected": 170
+  },
+  {
+    "command": 131327,
+    "expected": 169
+  },
+  {
+    "command": 196608,
+    "expected": 169
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65536,
+    "expected": 0
+  },
+  {
+    "command": 131073,
+    "expected": 1
+  },
+  {
+    "command": 196608,
+    "expected": 1
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65537,
+    "expected": 1
+  },
+  {
+    "command": 131327,
+    "expected": 0
+  },
+  {
+    "command": 196608,
+    "expected": 0
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65663,
+    "expected": 127
+  },
+  {
+    "command": 131073,
+    "expected": 128
+  },
+  {
+    "command": 196608,
+    "expected": 128
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65664,
+    "expected": 128
+  },
+  {
+    "command": 131327,
+    "expected": 127
+  },
+  {
+    "command": 196608,
+    "expected": 127
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65790,
+    "expected": 254
+  },
+  {
+    "command": 131073,
+    "expected": 255
+  },
+  {
+    "command": 196608,
+    "expected": 255
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65791,
+    "expected": 255
+  },
+  {
+    "command": 131327,
+    "expected": 254
+  },
+  {
+    "command": 196608,
+    "expected": 254
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65621,
+    "expected": 85
+  },
+  {
+    "command": 131073,
+    "expected": 86
+  },
+  {
+    "command": 196608,
+    "expected": 86
+  },
+  {
+    "command": 0,
+    "expected": 0
+  },
+  {
+    "command": 65706,
+    "expected": 170
+  },
+  {
+    "command": 131327,
+    "expected": 169
+  },
+  {
+    "command": 196608,
+    "expected": 169
+  }
+]

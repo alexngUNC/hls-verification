@@ -1,0 +1,342 @@
+[
+  {
+    "packed_command": 5,
+    "expected": 5,
+    "phase": "warmup"
+  },
+  {
+    "packed_command": 16,
+    "expected": 4,
+    "phase": "warmup"
+  },
+  {
+    "packed_command": 48,
+    "expected": 5,
+    "phase": "warmup"
+  },
+  {
+    "packed_command": 0,
+    "expected": 0,
+    "phase": "warmup"
+  },
+  {
+    "packed_command": 5,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 0,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 9,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 3,
+    "expected": 3,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 5,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 0,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 9,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 3,
+    "expected": 3,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 5,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 0,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 9,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 3,
+    "expected": 3,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 5,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 8,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 7,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 6,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 5,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 0,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 16,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 9,
+    "expected": 9,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 48,
+    "expected": 0,
+    "phase": "balanced measured"
+  },
+  {
+    "packed_command": 3,
+    "expected": 3,
+    "phase": "balanced measured"
+  }
+]

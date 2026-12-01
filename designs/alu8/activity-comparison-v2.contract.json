@@ -1,0 +1,25 @@
+{
+  "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+  "warmup_transactions": 6,
+  "measured_transactions": 64,
+  "required_features": [
+    "add",
+    "abs",
+    "xor",
+    "min",
+    "abs-lt",
+    "abs-ge",
+    "min-lt",
+    "min-ge"
+  ],
+  "measured_features": {
+    "add": 10,
+    "abs": 19,
+    "abs-ge": 11,
+    "abs-lt": 8,
+    "xor": 20,
+    "min": 15,
+    "min-ge": 7,
+    "min-lt": 8
+  }
+}

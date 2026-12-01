@@ -198,3 +198,22 @@ replacement: real cell area/power/loading/reset views and full reruns are needed
   Do not restart completed
   physical jobs merely to regenerate tables/plots; collection and plotting are
   separate commands. Extend the candidate to other presets only with new evidence.
+
+
+## Active full-reference rollout (user authorized December 1)
+
+The user requested all remaining physical-comparison circuits and explicitly
+approved the larger cases, sequentially at low priority on at most four cores.
+[Rollout plan and commands](REFERENCE-V2-ROLLOUT.md). All eleven presets / three
+flows use explicit cuts, rebuilt loads and ungrouped placement. Initial density
+is 50%, with all counter flows at 45%; source presets remain unchanged. Historical
+mixed-density values remain separate. Each primary power uses an explicit
+warmup + 64-operation semantic-coverage contract and known-load-state checks.
+
+First batch: `runs/demos/reference-v2-threshold8-20261201/`, launched separately
+on two cores. The batch is still active until its demo invocation finishes; do
+not overlap the cohort runner with it. Then launch
+`scripts/reference-study docs/reference-v2-plan.json --output runs/reference-v2-20261201`.
+It reuses the first batch and prior corrected pingpong layout, records every
+failure without target repairs, and maintains status/table as it progresses.
+Independent final collection is required before publishing the new comparison.

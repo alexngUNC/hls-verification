@@ -1,0 +1,1141 @@
+[
+  {
+    "index": 1,
+    "a": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "expected": 0,
+    "category": "zero"
+  },
+  {
+    "index": 2,
+    "a": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "b": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "expected": 260100,
+    "category": "maximum"
+  },
+  {
+    "index": 9,
+    "a": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "expected": 1,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 1,
+    "a": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "expected": 0,
+    "category": "zero"
+  },
+  {
+    "index": 2,
+    "a": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "b": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "expected": 260100,
+    "category": "maximum"
+  },
+  {
+    "index": 9,
+    "a": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "expected": 1,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 713,
+    "a": [
+      29,
+      187,
+      168,
+      107
+    ],
+    "b": [
+      117,
+      231,
+      134,
+      155
+    ],
+    "expected": 85687,
+    "category": "commuted random"
+  },
+  {
+    "index": 745,
+    "a": [
+      100,
+      86,
+      208,
+      102
+    ],
+    "b": [
+      249,
+      85,
+      180,
+      134
+    ],
+    "expected": 83318,
+    "category": "seeded random"
+  },
+  {
+    "index": 667,
+    "a": [
+      212,
+      93,
+      252,
+      238
+    ],
+    "b": [
+      207,
+      244,
+      72,
+      164
+    ],
+    "expected": 123752,
+    "category": "seeded random"
+  },
+  {
+    "index": 268,
+    "a": [
+      0,
+      0,
+      128,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      8,
+      0
+    ],
+    "expected": 1024,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 231,
+    "a": [
+      0,
+      0,
+      4,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      64,
+      0
+    ],
+    "expected": 256,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 67,
+    "a": [
+      128,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      4,
+      0,
+      0,
+      0
+    ],
+    "expected": 512,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 401,
+    "a": [
+      0,
+      0,
+      0,
+      254
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      254
+    ],
+    "expected": 64516,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 562,
+    "a": [
+      204,
+      71,
+      125,
+      186
+    ],
+    "b": [
+      19,
+      207,
+      174,
+      153
+    ],
+    "expected": 68781,
+    "category": "seeded random"
+  },
+  {
+    "index": 516,
+    "a": [
+      250,
+      111,
+      200,
+      182
+    ],
+    "b": [
+      224,
+      242,
+      89,
+      62
+    ],
+    "expected": 111946,
+    "category": "permuted random"
+  },
+  {
+    "index": 466,
+    "a": [
+      129,
+      87,
+      142,
+      84
+    ],
+    "b": [
+      193,
+      100,
+      95,
+      243
+    ],
+    "expected": 67499,
+    "category": "seeded random"
+  },
+  {
+    "index": 185,
+    "a": [
+      0,
+      127,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "expected": 0,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 639,
+    "a": [
+      59,
+      142,
+      149,
+      77
+    ],
+    "b": [
+      29,
+      92,
+      146,
+      34
+    ],
+    "expected": 39147,
+    "category": "permuted random"
+  },
+  {
+    "index": 598,
+    "a": [
+      160,
+      188,
+      35,
+      125
+    ],
+    "b": [
+      138,
+      191,
+      87,
+      18
+    ],
+    "expected": 63283,
+    "category": "seeded random"
+  },
+  {
+    "index": 124,
+    "a": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      128,
+      0,
+      0
+    ],
+    "expected": 256,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 724,
+    "a": [
+      251,
+      146,
+      144,
+      151
+    ],
+    "b": [
+      138,
+      15,
+      189,
+      158
+    ],
+    "expected": 87902,
+    "category": "seeded random"
+  },
+  {
+    "index": 484,
+    "a": [
+      111,
+      136,
+      215,
+      214
+    ],
+    "b": [
+      2,
+      55,
+      132,
+      208
+    ],
+    "expected": 80594,
+    "category": "seeded random"
+  },
+  {
+    "index": 274,
+    "a": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "expected": 0,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 744,
+    "a": [
+      217,
+      28,
+      65,
+      219
+    ],
+    "b": [
+      83,
+      216,
+      100,
+      186
+    ],
+    "expected": 71293,
+    "category": "permuted random"
+  },
+  {
+    "index": 394,
+    "a": [
+      0,
+      0,
+      0,
+      128
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      128
+    ],
+    "expected": 16384,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 396,
+    "a": [
+      0,
+      0,
+      0,
+      128
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "expected": 32640,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 488,
+    "a": [
+      183,
+      149,
+      158,
+      171
+    ],
+    "b": [
+      172,
+      205,
+      51,
+      75
+    ],
+    "expected": 82904,
+    "category": "commuted random"
+  },
+  {
+    "index": 377,
+    "a": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      254
+    ],
+    "expected": 0,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 584,
+    "a": [
+      92,
+      252,
+      178,
+      207
+    ],
+    "b": [
+      6,
+      96,
+      224,
+      82
+    ],
+    "expected": 81590,
+    "category": "commuted random"
+  },
+  {
+    "index": 816,
+    "a": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "expected": 0,
+    "category": "zero after maximum"
+  },
+  {
+    "index": 480,
+    "a": [
+      85,
+      1,
+      220,
+      28
+    ],
+    "b": [
+      35,
+      102,
+      114,
+      98
+    ],
+    "expected": 30901,
+    "category": "permuted random"
+  },
+  {
+    "index": 361,
+    "a": [
+      0,
+      0,
+      0,
+      64
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      16
+    ],
+    "expected": 1024,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 353,
+    "a": [
+      0,
+      0,
+      0,
+      32
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      16
+    ],
+    "expected": 512,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 631,
+    "a": [
+      122,
+      222,
+      55,
+      126
+    ],
+    "b": [
+      22,
+      135,
+      205,
+      7
+    ],
+    "expected": 44811,
+    "category": "seeded random"
+  },
+  {
+    "index": 540,
+    "a": [
+      161,
+      155,
+      254,
+      173
+    ],
+    "b": [
+      103,
+      72,
+      216,
+      100
+    ],
+    "expected": 99907,
+    "category": "permuted random"
+  },
+  {
+    "index": 455,
+    "a": [
+      196,
+      143,
+      20,
+      99
+    ],
+    "b": [
+      80,
+      129,
+      62,
+      50
+    ],
+    "expected": 40317,
+    "category": "commuted random"
+  },
+  {
+    "index": 8,
+    "a": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "b": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "expected": 1020,
+    "category": "ones swapped"
+  },
+  {
+    "index": 465,
+    "a": [
+      41,
+      182,
+      132,
+      75
+    ],
+    "b": [
+      141,
+      177,
+      173,
+      128
+    ],
+    "expected": 70431,
+    "category": "permuted random"
+  },
+  {
+    "index": 374,
+    "a": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "expected": 0,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 790,
+    "a": [
+      241,
+      60,
+      216,
+      10
+    ],
+    "b": [
+      200,
+      197,
+      84,
+      105
+    ],
+    "expected": 79214,
+    "category": "seeded random"
+  },
+  {
+    "index": 219,
+    "a": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      4,
+      0
+    ],
+    "expected": 8,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 578,
+    "a": [
+      178,
+      161,
+      88,
+      77
+    ],
+    "b": [
+      81,
+      61,
+      6,
+      88
+    ],
+    "expected": 31543,
+    "category": "commuted random"
+  },
+  {
+    "index": 80,
+    "a": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "expected": 1,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 61,
+    "a": [
+      64,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      16,
+      0,
+      0,
+      0
+    ],
+    "expected": 1024,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 385,
+    "a": [
+      0,
+      0,
+      0,
+      127
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "expected": 0,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 775,
+    "a": [
+      90,
+      148,
+      234,
+      209
+    ],
+    "b": [
+      86,
+      33,
+      101,
+      141
+    ],
+    "expected": 65727,
+    "category": "seeded random"
+  },
+  {
+    "index": 682,
+    "a": [
+      114,
+      232,
+      168,
+      142
+    ],
+    "b": [
+      212,
+      80,
+      212,
+      97
+    ],
+    "expected": 92118,
+    "category": "seeded random"
+  },
+  {
+    "index": 316,
+    "a": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      128
+    ],
+    "expected": 128,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 498,
+    "a": [
+      176,
+      134,
+      96,
+      71
+    ],
+    "b": [
+      115,
+      156,
+      232,
+      52
+    ],
+    "expected": 67108,
+    "category": "permuted random"
+  },
+  {
+    "index": 350,
+    "a": [
+      0,
+      0,
+      0,
+      32
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "expected": 64,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 468,
+    "a": [
+      84,
+      142,
+      87,
+      129
+    ],
+    "b": [
+      243,
+      95,
+      100,
+      193
+    ],
+    "expected": 67499,
+    "category": "permuted random"
+  },
+  {
+    "index": 708,
+    "a": [
+      249,
+      58,
+      41,
+      45
+    ],
+    "b": [
+      42,
+      9,
+      241,
+      199
+    ],
+    "expected": 29816,
+    "category": "permuted random"
+  },
+  {
+    "index": 595,
+    "a": [
+      87,
+      221,
+      108,
+      118
+    ],
+    "b": [
+      56,
+      125,
+      237,
+      219
+    ],
+    "expected": 83935,
+    "category": "seeded random"
+  },
+  {
+    "index": 325,
+    "a": [
+      0,
+      0,
+      0,
+      4
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "expected": 4,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 701,
+    "a": [
+      24,
+      233,
+      34,
+      46
+    ],
+    "b": [
+      155,
+      119,
+      51,
+      113
+    ],
+    "expected": 38379,
+    "category": "commuted random"
+  },
+  {
+    "index": 133,
+    "a": [
+      0,
+      8,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "expected": 8,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 378,
+    "a": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "expected": 0,
+    "category": "isolated lane boundaries"
+  },
+  {
+    "index": 539,
+    "a": [
+      100,
+      216,
+      72,
+      103
+    ],
+    "b": [
+      173,
+      254,
+      155,
+      161
+    ],
+    "expected": 99907,
+    "category": "commuted random"
+  },
+  {
+    "index": 40,
+    "a": [
+      8,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      128,
+      0,
+      0,
+      0
+    ],
+    "expected": 1024,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 677,
+    "a": [
+      202,
+      209,
+      25,
+      117
+    ],
+    "b": [
+      24,
+      60,
+      48,
+      85
+    ],
+    "expected": 28533,
+    "category": "commuted random"
+  },
+  {
+    "index": 252,
+    "a": [
+      0,
+      0,
+      32,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      8,
+      0
+    ],
+    "expected": 256,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 370,
+    "a": [
+      0,
+      0,
+      0,
+      128
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      32
+    ],
+    "expected": 4096,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 649,
+    "a": [
+      86,
+      244,
+      201,
+      41
+    ],
+    "b": [
+      250,
+      129,
+      11,
+      220
+    ],
+    "expected": 64207,
+    "category": "seeded random"
+  },
+  {
+    "index": 709,
+    "a": [
+      182,
+      166,
+      253,
+      100
+    ],
+    "b": [
+      229,
+      15,
+      127,
+      245
+    ],
+    "expected": 100799,
+    "category": "seeded random"
+  },
+  {
+    "index": 256,
+    "a": [
+      0,
+      0,
+      32,
+      0
+    ],
+    "b": [
+      0,
+      0,
+      128,
+      0
+    ],
+    "expected": 4096,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 68,
+    "a": [
+      128,
+      0,
+      0,
+      0
+    ],
+    "b": [
+      8,
+      0,
+      0,
+      0
+    ],
+    "expected": 1024,
+    "category": "isolated lane bit pair"
+  },
+  {
+    "index": 312,
+    "a": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      8
+    ],
+    "expected": 8,
+    "category": "isolated lane bit pair"
+  }
+]

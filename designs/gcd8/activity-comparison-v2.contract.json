@@ -1,0 +1,19 @@
+{
+  "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+  "warmup_transactions": 4,
+  "measured_transactions": 64,
+  "required_features": [
+    "zero-input",
+    "equal",
+    "a-gt",
+    "a-lt",
+    "coprime"
+  ],
+  "measured_features": {
+    "zero-input": 2,
+    "equal": 47,
+    "coprime": 7,
+    "a-lt": 6,
+    "a-gt": 10
+  }
+}

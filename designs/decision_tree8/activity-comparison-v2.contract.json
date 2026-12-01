@@ -1,0 +1,25 @@
+{
+  "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+  "warmup_transactions": 8,
+  "measured_transactions": 64,
+  "required_features": [
+    "leaf-1",
+    "leaf-2",
+    "leaf-3",
+    "leaf-4",
+    "leaf-5",
+    "leaf-6",
+    "leaf-7",
+    "leaf-8"
+  ],
+  "measured_features": {
+    "leaf-1": 13,
+    "leaf-2": 6,
+    "leaf-3": 13,
+    "leaf-8": 6,
+    "leaf-5": 5,
+    "leaf-7": 8,
+    "leaf-4": 8,
+    "leaf-6": 5
+  }
+}

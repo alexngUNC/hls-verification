@@ -1,0 +1,13 @@
+{
+  "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+  "warmup_transactions": 2,
+  "measured_transactions": 64,
+  "required_features": [
+    "wrap",
+    "ordinary"
+  ],
+  "measured_features": {
+    "ordinary": 58,
+    "wrap": 6
+  }
+}
