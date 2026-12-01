@@ -1,0 +1,53 @@
+# Fresh-clone check — 30 November 2026
+
+Code commit: d554577. Both submodules were fetched from their GitHub remotes at
+the commits in toolchains.lock.json. The compiler builds were created locally
+from those pins; the separate clone used those installed tools through its own
+ignored local configuration. It did not copy the historical runs or installed
+legacy toolchain. Licensed Cadence tools and PDK remained external prerequisites.
+
+## Confirmed on the original Linux server
+
+- Balsa and FlaxC setup completed locally using one low-priority core/job.
+- Balsa's formerly local Guile while-name fix is now an explicit, hash-pinned
+  build-copy patch. Submodule source checkouts stay unchanged.
+- 35 unit/interface/checker tests pass locally and in GitHub Actions.
+- count10b structural Xcelium: PASS, 1,181 commands per flow, all three flows.
+- pingpong structural Xcelium: PASS, 288 transactions per flow, all three flows.
+- All six structural demos produced actual VCDs and first-transaction timestamps.
+- count10b full physical demo: PASS native DRC/connectivity/connected electrical
+  checks and all 1,181 commands at each of three routed corners, per flow.
+  This is 10,629 full routed output comparisons.
+- Checked activity and nominal power estimation completed in all three flows.
+- The source repository and compiler submodules remain clean after runs; local
+  settings, build outputs and generated evidence are ignored.
+
+Counter modeled power: Balsa bundled 65.58466 µW; Balsa DR 150.10768 µW;
+FlaxC 226.25746 µW. Negative-delay clamping is the declared modeling assumption.
+These are estimates, not silicon power or qualified timing/bending/analog signoff.
+
+The first clean Balsa build exposed the missing Guile compatibility step and
+failed before simulation; those failed attempts remain locally preserved. The
+corrected fresh runs use new IDs. No failed result was relabeled a pass.
+A regression also checks that configs/local.env is ignored.
+
+## Demo commands
+
+After setup/site configuration, use a fresh run ID in your clone:
+
+```bash
+./scripts/demo count10b --flows all --through verify --waves --run-id counter-demo
+./scripts/demo pingpong --flows all --through verify --waves --run-id handshake-demo
+# Optional: extend the same counter run through the physical flow.
+./scripts/demo count10b --flows all --through power --waves --run-id counter-demo --resume --cpus 3
+./scripts/plot runs/demos/counter-demo/reports
+```
+
+For a short live presentation use the structural demos; physical jobs take
+minutes. Show SUMMARY.md/index.html, the waveform timestamps, and reference
+plots while explaining the longer physical stages. Interactive SimVision GUI
+use was not tested headlessly; the VCD capture itself was tested.
+
+No EDA jobs from these checks remain running after completion. The complete
+local certificates/logs are in the fresh-clone test runs; they are intentionally
+not published with licensed or machine-specific collateral.

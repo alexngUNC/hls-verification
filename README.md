@@ -90,6 +90,8 @@ self-checking simply because it compiles.
 Current presets: count10b, pingpong, alu8, gcd8, accumulator8, quadratic, cubic,
 threshold8, iir8, decision_tree8 and dot4_stream.
 
+See the [fresh-clone test record](docs/TESTED.md) for the exact checks performed.
+
 ## Reference results and reproducibility
 
 The [November 27 reference study](published-results/README.md) records eleven
