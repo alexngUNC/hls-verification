@@ -35,7 +35,7 @@ def prior_seconds(file):
         value=json.loads(Path(file).read_text()).get('elapsed_wall_seconds')
         if isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value) and value>=0:
             return value
-    except (OSError,ValueError,AttributeError):
+    except (OSError,ValueError,AttributeError,OverflowError):
         pass
     return None
 

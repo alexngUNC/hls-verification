@@ -51,3 +51,17 @@ use was not tested headlessly; the VCD capture itself was tested.
 No EDA jobs from these checks remain running after completion. The complete
 local certificates/logs are in the fresh-clone test runs; they are intentionally
 not published with licensed or machine-specific collateral.
+
+## Runtime-reporting follow-up
+
+The runtime breakdown was checked with a new, one-core FlaxC pingpong simulation
+and a cached resume. The fresh invocation recorded generation and structural
+verification as EXECUTED; the resume recorded REUSED, with current checking time
+separate from the earlier execution time. Both passed the same functional suite.
+
+The existing full counter was resumed serially across all three flows without
+rerunning EDA. Its nine stages per flow were explicitly REUSED, with earlier
+native execution durations where available. Unknown older generation durations
+remained blank. Reports preserve separate invocation history; no old timing was
+silently relabeled as new work. The unit/checker suite now has 40 passing tests,
+including failed/interrupted stages, missing timings, and resume history.

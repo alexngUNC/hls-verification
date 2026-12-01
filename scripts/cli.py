@@ -147,7 +147,7 @@ def write_summary(batch,summary):
     if summary.get('timing'):
         t=summary['timing']
         lines+=['','## Wall-clock runtime','',
-                'This invocation: **'+duration(t['elapsed_wall_seconds'])+'**. Prerequisites/setup: '+duration(t['setup_wall_seconds'])+'. Report checks: '+duration(t['report_checks_wall_seconds'])+'.',
+                'This invocation: **'+duration(t['elapsed_wall_seconds'])+'**. Preflight/run setup: '+duration(t['setup_wall_seconds'])+'. Report checks: '+duration(t['report_checks_wall_seconds'])+'.',
                 'Invocation ID: `'+t['invocation_id']+'`. Native core limit: '+str(t['cpu_limit'])+'.',
                 '', '| Flow | Stage | Execution | This invocation | Earlier tool run |',
                 '| --- | --- | --- | ---: | ---: |']
@@ -158,7 +158,7 @@ def write_summary(batch,summary):
                 lines.append('| '+' | '.join([r['backend'],s['label'],s['status'],duration(s['elapsed_wall_seconds']),duration(s.get('prior_tool_wall_seconds'))])+' |')
             lines.append('| '+r['backend']+' | **Flow total** | | **'+duration(ft['elapsed_wall_seconds'])+'** | |')
         lines+=['','REUSED means the stage did not rerun its tool; this invocation measures its lookup/validation overhead. Earlier tool times come from saved execution records and are not added to this invocation. A dash means unavailable or not run, not zero. Older source-generation timings may be unavailable.',
-                'Stage elapsed includes wrapper startup/checking; flow and invocation totals include additional orchestration overhead. Total is measured through final report assembly. Wall time includes I/O, license waits and shared-server contention; it is neither CPU time nor simulated circuit delay. Each invocation is preserved under invocations/.']
+                'Stage elapsed includes wrapper startup/checking; flow and invocation totals include additional orchestration overhead. Total is measured from demo entry, after shell/site configuration, through final report assembly. The current core limit applies to this invocation; earlier tool runs may have used other limits, recorded in their execution sidecars. Wall time includes I/O, license waits and shared-server contention; it is neither CPU time nor simulated circuit delay. Each invocation is preserved under invocations/.']
     lines+=['','## Waveforms','']
     for r in summary['results']:
         for wave in r['waveforms']:lines.append('- `simvision "'+wave+'"` (run this from this demo directory).')

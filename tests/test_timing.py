@@ -43,7 +43,8 @@ class TimingTests(unittest.TestCase):
             file=Path(tmp)/'old.json'
             self.assertIsNone(prior_seconds(file))
             for data in ('broken','{}','{"elapsed_wall_seconds":-1}',
-                         '{"elapsed_wall_seconds":NaN}','{"elapsed_wall_seconds":true}'):
+                         '{"elapsed_wall_seconds":NaN}','{"elapsed_wall_seconds":true}',
+                         json.dumps({'elapsed_wall_seconds':10**400})):
                 file.write_text(data)
                 self.assertIsNone(prior_seconds(file))
             file.write_text('{"elapsed_wall_seconds":0}')

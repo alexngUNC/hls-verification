@@ -102,7 +102,7 @@ class Terminal:
             timing=summary['timing']
             self.line()
             self.line(self.paint('  Total elapsed  '+duration(timing['elapsed_wall_seconds']),'1'))
-            self.line('  Prerequisites/setup  '+duration(timing['setup_wall_seconds'])+'    Report checks  '+duration(timing['report_checks_wall_seconds']))
+            self.line('  Preflight/run setup  '+duration(timing['setup_wall_seconds'])+'    Report checks  '+duration(timing['report_checks_wall_seconds']))
             self.line(self.paint('  REUSED: no tool rerun; current time is lookup/checking. Earlier times are not added to totals.','2'))
             self.line(self.paint('  Wall time includes startup, I/O and license waits; this is not simulated circuit time.','2'))
         self.line()

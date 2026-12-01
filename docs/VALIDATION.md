@@ -61,7 +61,8 @@ work. No custom C-element is selected by this demo.
 
 Wall-clock timing is separate from functional verification and simulated circuit
 time. The summary includes per-stage current elapsed time, per-flow elapsed time,
-and the total invocation through final report assembly. Flow totals also include
+and the total invocation from demo entry (after shell/site configuration) through
+final report assembly. One-time compiler installation is outside this timer. Flow totals also include
 orchestration; stage durations need not sum exactly to the enclosing total.
 Prerequisites/setup and final physical-report checks are identified separately.
 
@@ -73,7 +74,8 @@ resumed invocation. NOT RUN/unknown durations are blank, not zero.
 
 Wall time includes startup, file I/O, license waits and shared-server contention.
 Structural Xcelium and power use one core; synthesis/APR respect the invocation's
-reported native core limit. These timings are not controlled compiler benchmarks,
+reported native core limit. Earlier tool times may use other limits; their
+original execution sidecars retain those settings. These timings are not controlled compiler benchmarks,
 CPU utilization measurements, or hardware latency/throughput measurements.
 
 Each invocation has its own ID and preserved invocations/<id>.json record.
