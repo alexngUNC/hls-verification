@@ -11,6 +11,9 @@ circuit. The [six-case CSV](results.csv), [evidence index](results.json), and
 | Balsa DR | 1,122 → 1,122 | 0.30128 → 0.30128 | 143.16131 → 143.16279 |
 | FlaxC DR | 1,055 → 1,055 | 0.27944 → 0.27944 | 139.93292 → 139.93935 |
 
+Area here means **active standard-cell area**, excluding fillers. Paired core/die
+outlines are held fixed; these controls do not demonstrate a smaller chip outline.
+
 - Balsa has one top-level guide; FlaxC has two, reflecting source hierarchy.
   Ungrouped runs execute zero such guides. These were soft placement constraints
   introduced for layout readability, not HLS requirements.

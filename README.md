@@ -160,3 +160,8 @@ The [final-loading control](published-results/loading-control-2026-12-01/README.
 passes all three pingpong flows and traces a large modeled-power artifact to
 staged dummy loads. It includes waveform-based leakage attribution and a
 concrete equal-area, lower-leakage replacement example.
+
+The [counter loading control](published-results/counter-loading-control-2026-12-01/README.md)
+also passes all three flows. A separate [balanced counter workload](published-results/counter-balanced-workload-2026-12-01/README.md)
+fixes the discovered load-only activity prefix and reuses the same layouts via
+`scripts/power-workload`, without rerunning APR or overwriting earlier estimates.

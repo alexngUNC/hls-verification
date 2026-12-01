@@ -23,7 +23,8 @@ def main():
     plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False})
     def save(fig,name,caption):
         fig.text(.5,.015,caption,ha='center',va='bottom',fontsize=9)
-        fig.tight_layout(rect=(0,.11,1,.92))
+        bottom=.11+.055*max(0,caption.count('\n')-1)
+        fig.tight_layout(rect=(0,bottom,1,.92))
         for suffix in ['png','svg','pdf']:
             fig.savefig(out/(name+'.'+suffix),dpi=200)
         plt.close(fig)
@@ -49,6 +50,7 @@ def main():
         fig.suptitle(name+': '+('rebuilding dummy loads after sizing' if loading else 'testing the inherited placement guides'),fontsize=15)
         fig.legend(['Incremental loads','Rebuilt final loads'] if loading else ['Hierarchy guides','Ungrouped'],loc='upper center',bbox_to_anchor=(.5,.91),ncol=2,frameon=False)
         caption=('Paired final-sized graphs match; only flow-owned dummy loads are rebuilt, then all native/replay/power gates rerun.' if loading else 'Paired synthesis netlists, SDC, floorplans, source and workload match; only placement-guide policy changes.')
+        if circuit=='count10b':caption+='\nCounter power uses the original load-only prefix; full functional suites include counting.'
         save(fig,('06_counter_loading_control' if circuit=='count10b' else '05_loading_control') if loading else '04_placement_control',caption+'\nAll declared checks pass. Power is modeled; negative-delay clamping accepted.')
         return
     counter={(r['backend'],r['profile']):r for r in data if r['group']=='counter-source'}

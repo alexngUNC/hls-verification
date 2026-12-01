@@ -1,0 +1,26 @@
+{
+  "scope": "Native instance leaf roles plus structural mappings; higher-level expression/control ownership remains to trace",
+  "routed_roles": {
+    "balsa-dual-rail": {
+      "AND2": {
+        "u": 131,
+        "c_and": 79
+      },
+      "NOR2": {
+        "u": 22,
+        "c_out": 2
+      }
+    },
+    "flaxc": {
+      "AND2": {
+        "u": 208,
+        "c_and": 55
+      },
+      "NOR2": {
+        "l_fb": 23,
+        "u": 2,
+        "c_out": 55
+      }
+    }
+  }
+}

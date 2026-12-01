@@ -1,10 +1,11 @@
 from pathlib import Path
 import sys
+import json
 import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'flow'))
-from load_power_audit import input_duties, leakage_states
+from load_power_audit import input_duties, leakage_states, audit
 
 
 class LoadPowerTests(unittest.TestCase):
@@ -31,6 +32,18 @@ class LoadPowerTests(unittest.TestCase):
             self.assertEqual(leakage_states(p,{'INV_TEST'}),{'INV_TEST':{'!A':.002,'A':.008}})
             with self.assertRaisesRegex(ValueError,'Uncharacterized'):
                 leakage_states(p,{'MISSING'})
+
+
+
+    def test_attribution_rejects_different_corner_library_before_replay_reads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'power').mkdir();(root/'out/load-policy/import').mkdir(parents=True)
+            (root/'power/evidence.json').write_text('{}')
+            (root/'out/load-policy/import/load-plan.json').write_text(json.dumps({'hashes':{
+                '/external/G3SC_T5_typ_nom_1p50v_25c_nldm.lib':'expected-native-digest'}}))
+            library=root/'wrong-corner.lib';library.write_text('different characterization')
+            with self.assertRaisesRegex(ValueError,'native nominal characterization'):
+                audit(root,library)
 
 
 

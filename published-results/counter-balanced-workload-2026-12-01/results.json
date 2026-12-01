@@ -1,0 +1,73 @@
+{
+  "scope": "Named typical routed workload; clamping accepted; library-model power, not silicon/signoff",
+  "vectors_sha256": "0acbcbb133fa9d7de3702ff82d65f69d8c0e17d230cf1a864575de031fa49908",
+  "producer_sha256": "cfd9396ff271c72efdb4b7918236f9ffb7002f43d1785f81d6f843272a81583c",
+  "results": [
+    {
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "status": "VERIFIED_WORKLOAD_POWER_ESTIMATED",
+      "workload": "balanced-counter-v1",
+      "checked_transactions": 68,
+      "measured_transactions": 64,
+      "warmup_transactions": 4,
+      "total_power_uw": 80.52328999999999,
+      "dynamic_power_uw": 0.25576,
+      "leakage_power_uw": 80.26751999999999,
+      "load_leakage_uw": 11.692821655610938,
+      "remaining_leakage_uw": 68.57469834438905,
+      "modeled_energy_nj_per_operation": 9.90586485034711,
+      "hashes": {
+        "activity_evidence": "019a4ee9dbfbcb63cf895cbfc617da0d9a9ea51a7b6d333a1589f0279a0c7180",
+        "power_evidence": "ed1473c01321fffa0de5a9e688ce654e8d22a789c3fa3458905bafafa8addc8b",
+        "attribution": "bf39a0a433df3aa8b2da0df88609e62247d6126fe4c6520a01cf95ef490f863b",
+        "physical_netlist": "60313294a67d2d834efcbbaafa52330bd0937aa7fd8ff8b6be34d12e4573e5b5"
+      },
+      "run_relative": "runs/demos/count10b-self-load-rebuild-20261201/count10b/balsa-bundled-data"
+    },
+    {
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "status": "VERIFIED_WORKLOAD_POWER_ESTIMATED",
+      "workload": "balanced-counter-v1",
+      "checked_transactions": 68,
+      "measured_transactions": 64,
+      "warmup_transactions": 4,
+      "total_power_uw": 116.31643000000001,
+      "dynamic_power_uw": 0.13811,
+      "leakage_power_uw": 116.17832000000001,
+      "load_leakage_uw": 16.378287814653717,
+      "remaining_leakage_uw": 99.8000321853463,
+      "modeled_energy_nj_per_operation": 14.514879636576312,
+      "hashes": {
+        "activity_evidence": "e7028f26ef635f0ddc833bb093a76f6601124c25822e42a92b538161bffc887e",
+        "power_evidence": "a64e15818bc74023dca7a2a5bed3e995edce93926060d4089ab1cf792b9ace97",
+        "attribution": "7aa70240ff1d3f1e21cc10258250afd2f0aad6afb1a8eab5fa424c8fcd363e96",
+        "physical_netlist": "8ac3697dad91e5d60b0e81a80a7184c3df3b35a006586b2eae4381de9bf05f80"
+      },
+      "run_relative": "runs/demos/count10b-self-load-rebuild-20261201/count10b/balsa-dual-rail"
+    },
+    {
+      "design": "count10b",
+      "backend": "flaxc",
+      "status": "VERIFIED_WORKLOAD_POWER_ESTIMATED",
+      "workload": "balanced-counter-v1",
+      "checked_transactions": 68,
+      "measured_transactions": 64,
+      "warmup_transactions": 4,
+      "total_power_uw": 117.86046,
+      "dynamic_power_uw": 0.15591,
+      "leakage_power_uw": 117.70454,
+      "load_leakage_uw": 12.60947047929369,
+      "remaining_leakage_uw": 105.0950695207063,
+      "modeled_energy_nj_per_operation": 18.005582804576154,
+      "hashes": {
+        "activity_evidence": "36cc8035db0fc468348dd306614fc1cfd9ec6cdb17b2a990d9384fb8eabd4cf5",
+        "power_evidence": "da8e6cb1da93b2ee6acf786b24fc39dc89a46469f74dda0f523f4a029337e674",
+        "attribution": "4a824800dac15fc5915ea954e0f2af540b8445a703734109e8c5123752fbdc54",
+        "physical_netlist": "09aabe2bf0fb78f4df3bb809086b7b8dd90710f235da3a5da514bd807f55b351"
+      },
+      "run_relative": "runs/demos/count10b-self-load-rebuild-20261201/count10b/flaxc"
+    }
+  ]
+}

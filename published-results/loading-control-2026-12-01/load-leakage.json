@@ -38,7 +38,7 @@
         "activity": "4da01994eafacc7297165020f071e4562c1ffbfa6e9f07a2c514b120fe7cb6a5",
         "power_evidence": "f120ef6e655e4f4c00079604d234a046c7d4a83f61280be03611e4ecc6dd7d0a",
         "inventory": "b9f953df01b6812327620befd54e643f257278e6406c25d9826bfdabaac2d988",
-        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+        "producer": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8"
       }
     },
     {
@@ -78,7 +78,7 @@
         "activity": "0667714e2c6a91b6fc80230ef0817edbe20b7b776b5b830ce66eb74cd415d8e0",
         "power_evidence": "ba314212694873641680967c338abe2f2e426a814474802774ebeaaa8424fa7f",
         "inventory": "6c4658bcaa066f08261280ebbc10a2daa91eaffa510f4aa2dee4a30663fbb3ef",
-        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+        "producer": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8"
       }
     },
     {
@@ -118,7 +118,7 @@
         "activity": "840c54a9ca615bc032eabb393c92ac923600da8ee37f5f844e8e22421f82285f",
         "power_evidence": "a9246419797e1e85f658e2a43684012a7f13c29be6e779f90a3f6a4c5ec45f4e",
         "inventory": "d60cd82ec0fa517abdcb23a844ba020427c06da01069d4e907c35e5d57dd8df0",
-        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+        "producer": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8"
       }
     },
     {
@@ -158,7 +158,7 @@
         "activity": "9f20fbf691b2b384faf3722cda755a029d7c867e82410c2d3421c3e83c3c89a3",
         "power_evidence": "661015d198ee07107b8a0691cc97cdd09a4545a0b79ace81d427a695b097f24b",
         "inventory": "bf654d2e6996c129cc6fcdbf78f7f62d254f8a77a861ad92a74c410ad47c52e3",
-        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+        "producer": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8"
       }
     },
     {
@@ -198,7 +198,7 @@
         "activity": "ddeb30bde02090ce78bf2a971765fae29dedc138f0fb0eda098e519a5f46fe9c",
         "power_evidence": "334059ba6573e9cfdb0ac49789130b196ebea2acda1f3d474e0ac1f9c6927ffa",
         "inventory": "3a8f31f8ec28fdfa0acee5a6814bd2a27e56845d49ac9a68c2ef2dc626cd7f1d",
-        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+        "producer": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8"
       }
     },
     {
@@ -238,7 +238,7 @@
         "activity": "5932643d72d6bc06893e0a3f48533c7853d4041406cade1392b9674ccca4b1b2",
         "power_evidence": "331cebc8c130a3a949aef39307d8226b6e2b451de21d0f92a530d7c5c9e36149",
         "inventory": "e99b8880296a8f630cdf993db3135a86a93e854dea2e53d165bf2a4d5fc97d2c",
-        "producer": "e39dcda8546c62de5cc602991a74bb8fd7ffd331f0b56574226e9d9a678973f2"
+        "producer": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8"
       }
     }
   ]

@@ -15,6 +15,9 @@ unchanged compiler output. This is an infrastructure policy effect.
 | Balsa DR | 1,122 → 1,035 | 488 → 401 | 0.30128 → 0.28784 | 143.16279 → 118.09412 |
 | FlaxC DR | 1,055 → 980 | 441 → 366 | 0.27944 → 0.27944 | 139.93935 → 103.51332 |
 
+Area here means **active standard-cell area**, excluding fillers. Paired core/die
+outlines are held fixed; these controls do not demonstrate a smaller chip outline.
+
 - Bundled area/power fall 2.08% / 3.64%; Balsa DR falls 4.46% / 17.51%.
   FlaxC area is unchanged while modeled power falls 26.03%.
 - Every non-load active-cell category has unchanged count and area. The area
@@ -92,8 +95,10 @@ lowest-power cell or changing the library.
   antenna data are unavailable to the native checker; Calibre signoff is not
   claimed. This small qualification is not an eleven-circuit regression.
 
-Defaults remain `incremental` loading and historical placement guides. Counter
-qualification is tracked separately in the investigation checkpoint. Historical
+Defaults remain `incremental` loading and historical placement guides. [Counter
+qualification](../counter-loading-control-2026-12-01/README.md) also passes all
+three flows; its historical load-only power is labeled separately from the
+new balanced workload. Historical
 results and all original native evidence are preserved.
 
 ## Reproduce

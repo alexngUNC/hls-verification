@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "${BASH_SOURCE[0]}")/_env.sh"
+exec "${PYTHON:-python3}" "$HLS_REPO_ROOT/flow/workload.py" "$@"

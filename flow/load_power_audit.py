@@ -83,10 +83,18 @@ def leakage_states(path, cells):
     return result
 
 
-def audit(run, library):
-    power=json.loads((run/'power/evidence.json').read_text())
+def audit(run, library, power_directory="power"):
+    work=run/power_directory
+    power=json.loads((work/'evidence.json').read_text())
+    # Attribution must use the same nominal characterization as the native job,
+    # not an arbitrary corner or similarly named library supplied at collection.
+    recorded=json.loads((run/'out/load-policy/import/load-plan.json').read_text())['hashes']
+    nominal=[digest for name,digest in recorded.items()
+             if Path(name).name=='G3SC_T5_typ_nom_1p50v_25c_nldm.lib']
+    if len(nominal)!=1 or sha(library)!=nominal[0]:
+        raise ValueError('Attribution library differs from native nominal characterization')
     activity,vcd=prerequisites(run,power.get('activity_label','route-typical-activity'))
-    with (run/'power/physical-inventory.tsv').open() as stream:
+    with (work/'physical-inventory.tsv').open() as stream:
         loads={r['instance']:r['cell'] for r in csv.DictReader(stream,delimiter='\t')
                if r['instance'].startswith('FLX_MINLOAD_')}
     duties=input_duties(vcd,loads,activity['activity_window_ns'])
@@ -103,15 +111,17 @@ def audit(run, library):
     return {'scope':'Nominal Liberty/VCD leakage reconstruction; checked native total remains authoritative',
             'load_cells':len(loads),'load_leakage_uw':total,'native_total_leakage_uw':native,
             'remaining_leakage_uw':native-total,'cells':categories,
-            'hashes':{'library':sha(library),'activity':sha(vcd),'power_evidence':sha(run/'power/evidence.json'),
-                      'inventory':sha(run/'power/physical-inventory.tsv'),'producer':sha(Path(__file__))}}
+            'hashes':{'library':sha(library),'activity':sha(vcd),'power_evidence':sha(work/'evidence.json'),
+                      'inventory':sha(work/'physical-inventory.tsv'),'producer':sha(Path(__file__))}}
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run',type=Path);p.add_argument('--library',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--power-label',default='')
     a=p.parse_args()
+    if a.power_label and not re.fullmatch(r'[A-Za-z0-9_-]+',a.power_label):p.error('Invalid power label')
     if a.output.exists():p.error('Preserve existing attribution evidence')
-    result=audit(a.run.resolve(),a.library)
+    result=audit(a.run.resolve(),a.library,'power-'+a.power_label if a.power_label else 'power')
     a.output.write_text(json.dumps(result,indent=2)+'\n')
     print('Reconstructed dummy-load leakage, µW:',result['load_leakage_uw'])

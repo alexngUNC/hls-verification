@@ -139,7 +139,7 @@ def adapter(design, backend, top):
     return '\n'.join(text + ['endmodule']) + '\n'
 
 
-def bench(design, count, stage, sdf, selection, vcd, activity, input_setup_ns=2):
+def bench(design, count, stage, sdf, selection, vcd, activity, input_setup_ns=2, activity_warmup=2):
     ports = design['inputs']; iw = sum(p['width'] for p in ports); ow = design['output']['width']; n = len(ports)
     beats=design.get('beats_per_result',1)
     supplier, receiver = (1750, 100000) if stage == 'route' else (10, 20)
@@ -172,7 +172,7 @@ def bench(design, count, stage, sdf, selection, vcd, activity, input_setup_ns=2)
               ' #200000ns; rst=0; #50000ns; start=1; activity_start=$realtime;']
     lines += [f' for(i=0;i<{count};i++) begin']
     if vcd:
-        lines += [f'  if(i==2) begin activity_start=$realtime; $dumpfile({json.dumps(str(vcd))}); $dumpvars(0,dut.raw); end']
+        lines += [f'  if(i=={activity_warmup}) begin activity_start=$realtime; $dumpfile({json.dumps(str(vcd))}); $dumpvars(0,dut.raw); end']
     lines += ['  operation_start=$realtime;']
     if beats>1:lines += [f'  for(beat=0;beat<{beats};beat++) begin']
     lines += ['  fork']
@@ -204,6 +204,8 @@ def main():
     p.add_argument('--wall-timeout', type=int, default=600)
     p.add_argument('--activity-count', type=int, default=64)
     p.add_argument('--label', default='')
+    p.add_argument('--activity-vectors',type=Path,help='Explicit ordered, independently checked activity rows; requires a fresh label')
+    p.add_argument('--activity-warmup',type=int,default=2)
     p.add_argument('--trace', action='store_true', help='Diagnostic waveform; cannot qualify measurements')
     p.add_argument('--no-sdf', action='store_true', help='Diagnostic routed-netlist replay only; never measurement qualification')
     p.add_argument('--input-setup-ns', type=int, default=2, help='Diagnostic data-before-ack lead probe')
@@ -213,19 +215,24 @@ def main():
     if a.input_setup_ns < 1:p.error('Input setup must be positive')
     if a.label and not re.fullmatch(r'[A-Za-z0-9_-]+',a.label):p.error('Invalid label')
     if not 4 <= a.activity_count <= 256:p.error('Activity count must be 4 through 256')
+    if (a.activity_vectors or a.activity_warmup!=2) and (not a.activity or not a.label):p.error('Custom activity requires --activity and a fresh --label')
+    if not 0 <= a.activity_warmup < a.activity_count:p.error('Warmup must be less than activity count')
     run = a.run.resolve(); config = json.loads((run/'configuration.json').read_text())
     design = json.loads((run/'design.json').read_text()); rows = json.loads((run/'vectors.json').read_text())
+    if a.activity_vectors:rows=json.loads(a.activity_vectors.read_text())
     pairs = fixtures(design, rows)
     if a.activity:
-        if design.get('stateful', design['oracle']=='counter'):
+        if a.activity_vectors or design.get('stateful', design['oracle']=='counter'):
             pairs = pairs[:a.activity_count]  # preserve state history; never sample stateful vectors independently
         else:
             indices = sorted(random.Random(573).sample(range(len(pairs)),min(a.activity_count,len(pairs))))
             pairs = [pairs[i] for i in indices]
+    if a.activity and len(pairs)<=a.activity_warmup:p.error('No measured operations after warmup')
     label = a.stage + ('-'+a.corner if a.stage=='route' else '') + ('-activity' if a.activity else '')
     if a.label:label+='-'+a.label
     work = run/'verification'/label
     work.mkdir(parents=True, exist_ok=False)
+    if a.activity_vectors:(work/'activity-source.json').write_text(json.dumps(rows,indent=2)+'\n')
     ow=design['output']['width']; (work/'vectors.hex').write_text(''.join(format((cmd<<ow)|exp,'x')+'\n' for cmd,exp in pairs))
     backend=config['backend']; top=config['top']; files=[]; sdf=None
     if a.stage=='abstract':
@@ -238,7 +245,7 @@ def main():
     (work/'adapter.sv').write_text(adapter(design,backend,top))
     vcd=work/'activity.vcd' if a.activity else None
     selection='MINIMUM' if a.corner=='fast' else 'MAXIMUM'
-    bench_text=bench(design,len(pairs),a.stage,sdf,selection,vcd,a.activity,a.input_setup_ns)
+    bench_text=bench(design,len(pairs),a.stage,sdf,selection,vcd,a.activity,a.input_setup_ns,a.activity_warmup)
     if a.waves:
         bench_text=bench_text.replace('module tb;', 'module tb;\ninitial begin $dumpfile("waveforms.vcd"); $dumpvars(0,tb); end')
     if a.trace:bench_text=bench_text.replace('module tb;', 'module tb;\ninitial begin $dumpfile("diagnostic.vcd"); $dumpvars(0,dut.raw); end')
@@ -273,13 +280,15 @@ def main():
               'stage':a.stage,'corner':a.corner if a.stage=='route' else None,'transactions':len(pairs),'actual':actual,'expected':expected,
               'exit_code':code,'path_annotation_percent':coverage,'available_timing_checks':tcheck_count,
               'timing_check_annotation_percent':tcheck_coverage,'timing_violations':violations,
-              'activity_transactions':len(pairs)-2 if a.activity else None,
+              'activity_transactions':len(pairs)-a.activity_warmup if a.activity else None,
+              'activity_warmup_transactions':a.activity_warmup if a.activity else None,
               'clamp_warning_messages':len(re.findall(r'\*W,SDFNDP',log)),
               'verifier_sha256':sha(Path(__file__)),
               'clamping_accepted_for_this_comparison':True,'command':command,
               'activity_window_ns':list(map(float,window.groups())) if window else None,
               'physical_input_sha256':sha(run/'input'/(top+'.v')),
               'hashes':{str(f):sha(f) for f in files+[work/'adapter.sv',work/'bench.sv',work/'vectors.hex',run/'design.json',run/'vectors.json']}}
+    if a.activity_vectors:evidence['hashes'][str(work/'activity-source.json')]=sha(work/'activity-source.json')
     if sdf:evidence['hashes'][str(sdf)]=sha(sdf)
     if cut_arc_audit:
         evidence['feedback_cut_arc_audit']=cut_arc_audit

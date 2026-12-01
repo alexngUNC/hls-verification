@@ -86,9 +86,12 @@ def parse_power(report, console, activity):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path)
     p.add_argument('--cpu',type=int,default=3);p.add_argument('--activity-label',default='route-typical-activity')
-    a=p.parse_args();run=a.run.resolve();config=json.loads((run/'configuration.json').read_text())
+    p.add_argument('--output-label',default='',help='Write a separate immutable named power estimate using the same routed design')
+    a=p.parse_args()
+    if a.output_label and not re.fullmatch(r'[A-Za-z0-9_-]+',a.output_label):p.error('Invalid output label')
+    run=a.run.resolve();config=json.loads((run/'configuration.json').read_text())
     activity,vcd=prerequisites(run,a.activity_label)
-    work=run/'power';work.mkdir(exist_ok=False)
+    work=run/('power-'+a.output_label if a.output_label else 'power');work.mkdir(exist_ok=False)
     begin,end=activity['activity_window_ns']
     lines=['setMultiCpuUsage -localCpu 1','source {'+str(run/'out'/(config['top']+'_gen3.enc'))+'}',
            'setMultiCpuUsage -localCpu 1',
@@ -122,7 +125,7 @@ def main():
         raise ValueError('Nonconstant cell lacks internal-power characterization')
     evidence={'status':'WORKLOAD_POWER_ESTIMATE','method':'Liberty+extracted RC, static average using VCD switching/duty activity; not analog or peak-power signoff',
               'effective_activity':effective,'power_detail_sha256':sha(work/'power-detail.rpt'),
-              'activity_label':a.activity_label,'corner':'typical 1.50 V 25 C','clamped_sdf_activity_assumed_acceptable':True,
+              'power_output_label':a.output_label,'activity_label':a.activity_label,'corner':'typical 1.50 V 25 C','clamped_sdf_activity_assumed_acceptable':True,
               'full_timing_model_qualified':False,'values':values,
               'known_missing_internal_power_tables':missing_cells,
               'activity_evidence_sha256':sha(run/'verification'/a.activity_label/'evidence.json'),

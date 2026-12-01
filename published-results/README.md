@@ -28,3 +28,14 @@ utilization. No failed exit status was rewritten.
 
 Raw licensed collateral, workstation paths and full tool logs are excluded from
 Git. A fresh demo generates its own hash-bound evidence under ignored runs/.
+
+
+December 1 follow-ups: [placement control](placement-control-2026-12-01/README.md),
+[pingpong loading](loading-control-2026-12-01/README.md),
+[counter loading](counter-loading-control-2026-12-01/README.md), and
+[balanced counter power](counter-balanced-workload-2026-12-01/README.md).
+The historical counter activity prefix contains only loads; its power is not
+representative counting activity. Full functional verification still covers
+counting. The new balanced table also changes source/flow relative to the original
+reference study, so it must not be treated as an isolated workload delta from that
+older reference. Older tables remain intact.

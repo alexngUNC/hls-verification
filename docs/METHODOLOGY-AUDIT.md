@@ -95,6 +95,35 @@ state leakage. The linked report gives a concrete capacitance and leakage exampl
 Thus counts, area and power need separate explanations. These are model-based
 attributions, not measured device power.
 
+The [stateful counter loading control](../published-results/counter-loading-control-2026-12-01/README.md)
+also passes all three flows, with 1,181 commands at each routed corner. Non-load
+area remains 0.19560 mm² for Balsa DR and 0.21704 mm² for FlaxC. The cell-type
+difference table accounts for the full 0.02144 mm² gap; tracing each type back to
+its logical primitive/controller owner remains necessary before assigning that
+gap to a synthesis method rather than decomposition or sizing.
+
+### A separate power-stimulus artifact: stateful prefix sampling
+
+Preserving an ordered prefix avoids corrupting state history, but the first 64
+counter vectors are **all loads**; counting starts at vector 402. The full
+verification suite covers counting, but the old activity does not. Balsa bundled
+self-update leaves the unselected up-count guard latch `raw/I15/I2/u` unwritten;
+its `c42_d` remains X throughout the power window. Strict load leakage attribution
+rejected that interval. Native 100% activity-net annotation is not proof of
+representative operation coverage or known internal states.
+
+This is our activity-workload construction, not a compiler correctness bug.
+Old load-only estimates are preserved and explicitly labeled. A named balanced
+fixture warms both directions/temporaries, then measures 16 loads, 24 up and
+24 down operations with wraparound. `scripts/power-workload` reuses accepted
+routed layouts, runs normal oracle/protocol/timing checks, writes separate power
+directories and requires known dummy-load inputs for leakage reconstruction.
+The [balanced follow-up](../published-results/counter-balanced-workload-2026-12-01/README.md)
+passes all three flows and finds no unknown dummy-load input intervals after
+warmup. Its power changes are modest (+1.43%, −0.02%, −1.95%); do not confuse
+this effect with the much larger stale-load leakage artifact. No values are forced and no
+native layout or compiler output changes to improve a power result.
+
 ## What would support a compiler-method claim
 
 ### Same-source indication experiment: a real method cost

@@ -98,8 +98,22 @@ bundled area changes by less than 1%.
 The loading reconstruction safety tests reject unowned/changed cells and outputs
 with consumers or ports. Controlled-case checks reject changes to synthesis,
 workload, density, floorplan, placement or the sized graph when those must remain
-fixed. There are now 58 passing dependency-free checks (40 public-flow and
+fixed. There are now 62 passing dependency-free checks (44 public-flow and
 18 common). All three pingpong loading reconstructions pass the full native/replay/power
 pipeline; matched sized pin/port graphs are checked, and VCD/Liberty leakage
 reconstruction explains the power change. Counter generalization is tracked
 in the investigation checkpoint; unit tests alone do not qualify it.
+
+
+The self-update counter loading control also passes all three flows, each with
+1,181 transactions per routed corner; native pin/port graphs match the parents
+before reconstruction. A subsequent activity audit found that the historical
+64-vector prefix contains only loads and leaves a bundled guard latch unwritten.
+That strict leakage reconstruction was rejected and preserved; no state was forced.
+
+The separate named balanced workload passes 68 nominal routed transactions per
+flow, measuring 64 after four warmups (16 loads, 24 up, 24 down, including wraps).
+Checked native power and strict known-load-input leakage reconstruction pass
+for all three unchanged routed designs. Cached named-workload validation passes
+without EDA reruns. Unit tests enforce operation coverage, warmup-window placement,
+invalid empty measurement rejection, and matching nominal characterization.

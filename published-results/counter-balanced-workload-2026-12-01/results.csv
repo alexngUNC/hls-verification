@@ -1,0 +1,4 @@
+design,backend,status,workload,checked_transactions,measured_transactions,warmup_transactions,total_power_uw,dynamic_power_uw,leakage_power_uw,load_leakage_uw,remaining_leakage_uw,modeled_energy_nj_per_operation
+count10b,balsa-bundled-data,VERIFIED_WORKLOAD_POWER_ESTIMATED,balanced-counter-v1,68,64,4,80.52328999999999,0.25576,80.26751999999999,11.692821655610938,68.57469834438905,9.90586485034711
+count10b,balsa-dual-rail,VERIFIED_WORKLOAD_POWER_ESTIMATED,balanced-counter-v1,68,64,4,116.31643000000001,0.13811,116.17832000000001,16.378287814653717,99.8000321853463,14.514879636576312
+count10b,flaxc,VERIFIED_WORKLOAD_POWER_ESTIMATED,balanced-counter-v1,68,64,4,117.86046,0.15591,117.70454,12.60947047929369,105.0950695207063,18.005582804576154

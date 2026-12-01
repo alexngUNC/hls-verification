@@ -8,7 +8,7 @@ differences, but the historical branded area rankings mixed these factors.
 
 Start with the [concise summary](PHYSICAL-DIFFERENCES-SUMMARY.md),
 [controlled tables/figures](../published-results/methodology-2026-12-01/README.md),
-and [root-cause audit](METHODOLOGY-AUDIT.md). The original ten controlled cases plus three placement and three loading
+and [root-cause audit](METHODOLOGY-AUDIT.md). The original ten controlled cases plus three placement and six loading
 follow-ups are fully accepted under the stated negative-delay clamping/modeling assumptions. Do not
 replace the eleven-circuit historical table or claim universal compiler rankings.
 
@@ -74,13 +74,38 @@ inverter types and unused outputs before removal; native completion and immutabl
 input hashes are checked on reuse. All-corner zero-wire min/max planning and
 all existing native/replay/power gates remain mandatory. Default is `incremental`.
 
-**Active generalization:** `runs/demos/count10b-self-load-rebuild-20261201/`, all
-three flows at 45%, two cores, explicit cuts, historical hierarchy guides and
-matched sequential self-update sources (explicit initial zero). It compares to
-the corresponding existing self-update cases, changing only final loading.
-`docs/methodology-counter-loading-cases.json` declares the pairs. Do not claim
-this counter batch passes until each native/replay/power gate finishes. Check its
-status/logs before launching another native job. No compiler repository changed.
+**Completed counter generalization:** `runs/demos/count10b-self-load-rebuild-20261201/`
+passes all three flows, matched self-update sources/explicit initial zero, 45%,
+two cores and historical guides. All three full routed corner replays check
+1,181 commands. Paired sized graphs match; only load categories change. See
+[counter paired results](../published-results/counter-loading-control-2026-12-01/README.md).
+
+**New root cause: counter power stimulus.** Default stateful activity takes the
+first 64 vectors; all are loads, and the first count operation is vector 402.
+The full correctness suite still covers counting. In bundled self-update,
+`raw/I15/I2/u` (`LAT_X4PC_T5`) drives `c42_d`, the one-bit up-count `guard`
+(Breeze component 15, source `if count_reg /= max_count`). The load-only prefix
+never writes it: VCD stays X throughout the measured window. A strict dummy-load
+leakage reconstruction rejected `FLX_MINLOAD_import_000251/A`; no binary duty
+or attribution was invented. The rejected read-only attempt is documented,
+not a functional failure of externally valid results.
+
+**Completed activity correction:** `scripts/power-workload` runs a named ordered activity
+fixture and separately named power directory on an already qualified routed
+run, with the shared lock and one low-priority core. It never reruns synthesis
+or APR and never overwrites old power. New `designs/count10b/activity-balanced.json`
+has four warmup operations (load 5, down, up, load 0), then 64 measured operations:
+16 loads, 24 up, 24 down, including both wraparounds. Independent oracle and
+normal protocol/timing/annotation checks apply; strict load-input leakage
+integration must find no unknown intervals. The invocation is
+`runs/counter-balanced-workload-20261201/` and uses the three reconstructed
+counter layouts above, activity/power label `balanced-counter-v1`. Check its
+completion receipts if resuming. All three named activity/power estimates pass:
+80.52329 / 116.31643 / 117.86046 µW (bundled / Balsa DR / FlaxC). Each checks
+68 transactions and measures 64 after four warmups. Strict reconstruction finds
+no unknown dummy-load input interval. A cached invocation revalidates all three
+without EDA. [Balanced workload report](../published-results/counter-balanced-workload-2026-12-01/README.md).
+No compiler changed. All jobs from this checkpoint are complete.
 
 `docs/methodology-cases.json` selects the ten accepted cases. Its relative batch
 paths resolve under ignored `runs/demos/`; the curated results JSON binds receipts
@@ -107,44 +132,51 @@ when provenance and area-category checks were strengthened.
 
 ## Prioritized next experiments
 
-1. **Extend final-loading reconstruction beyond pingpong.** The controlled
-   pingpong experiment passes; finish the counter generalization above. It tests
-   rebuilding only the flow-owned dummy loads after the last sizing pass, rather
-   than retaining early loads and appending more. Validate ownership/cell types
-   and unused outputs before removal; do not delete useful logic. Keep initial
-   sizing/placement policy fixed to isolate this change. The pingpong area predictions were confirmed, including
-   unchanged FlaxC area despite fewer cells. Model leakage attribution now
-   explains the large power reduction. All three corners, native limits, routed replay and
-   checked power must pass before calling a saving real.
-2. **Extracted-aware loading is a separate experiment.** Nominal wire screening
-   is not all-corner proof. Wire routed solely to dummy cells can disappear when
-   they are removed. Route/extract the functional network and use actual bounds;
-   never waive explicit library minimum capacitance or count coupling as a fixed
-   minimum-load floor. Keep first-failure evidence and do not chase best QoR.
-3. **Bundled acknowledgement margin.** A named delay-depth sweep on small circuits
-   can test whether 16 cells is excessive. Retain protected delay types and all
-   pulse-width/setup/hold checks; do not suppress a violation to shrink area.
-   A finite passing depth is not universal matched-delay/bending qualification.
-4. **Compiler guard/liveness methods.** Trace stable guards and temporary sharing
-   before proposing a compiler branch. FlaxC's guard registers have a stability
-   purpose; eliminating them requires a sound controller/evaluation change, not
-   deleting registers in emitted Verilog. Both compilers snapshot self-updates.
-   Preserve the teammate's working async-hls checkout; any necessary compiler
-   experiment should use an isolated branch/checkout and explicit patches.
-5. **Architecture-matched arithmetic.** Normalize sharing, widths, initialization,
-   source lifetimes and indication assumptions for cubic/dot before assigning
-   their large gaps to HLS. Both cubic sources already use Horner form. Balsa need
-   not be bit serial; its current iterative helper is a source architecture choice.
-6. **Sizing/environment sensitivity.** Record the effect of the 75,000 ns path
-   objective, fanout 8 and fixed external driver/load. They are choices, not clock
-   periods or qualified performance limits. In this library a higher drive label
-   can have smaller area; use actual native cell mix, not generic CMOS intuition.
-7. **Power stimulus sensitivity.** Current power uses a synthetic serial workload
-   with 1,750 ns supplier response and 100,000 ns output hold. Logical vectors
-   match, but internal dwell times and completed operations per second can differ.
-   Representative/fixed-arrival-rate workloads and per-instance power attribution
-   would separate structural cost from this environment; do not assign area
-   category percentages directly to power.
+1. **Trace the residual counter non-load area by logical owner and sizing.**
+   After matched self-update sources and load reconstruction, Balsa DR has
+   0.19560 mm² non-load area versus FlaxC 0.21704. The cell-type CSV sums exactly
+   to the 0.02144 difference: +59 AND2 and +56 NOR2 in FlaxC are partly offset by
+   fewer INV/OAI/AOI/higher-arity gates. Initial inventory confirms the complete
+   AND2 family is 263 versus 210 and NOR2 is 80 versus 24 **before constraints/APR**.
+   FlaxC has 73 extra ordinary AND2 but 20 fewer C-element AND2. NOR2 roles trace
+   to 55 reset C-element outputs + 23 SRL feedback + two direct gates in FlaxC
+   versus two reset C outputs + 22 direct gates in Balsa. The mapped-before-APR
+   CSV and gate-origin JSON record this evidence. Next trace the ordinary AND2
+   difference into expression/read/write/controller sites and compare sizing. Do not call the entire remaining gap intrinsic
+   to HLS: reset/C-element decomposition and drive choices remain confounders.
+2. **Promote explicit workload/coverage contracts.** Named balanced counter power
+   is complete, but `scripts/demo` retains historical activity selection for
+   compatibility. Add design-specific workload metadata/semantic coverage and
+   warmup requirements before interpreting all other stateful powers. Preserve
+   state history; do not independently sample commands that depend on earlier
+   state. Check unknown activity separately from external functional correctness.
+3. **Broader policy qualification.** Final-load reconstruction passes pingpong
+   and the self-update counter in all three flows. Scratch-counter, DIMS and the
+   other presets have not been rerun with it. Keep defaults unchanged until the
+   chosen reference policy is qualified. Larger arithmetic APR jobs require the
+   user's shared-server resource approval; do not silently launch an eleven-case
+   batch. Preserve routing failures and density changes as separate results.
+4. **Bundled acknowledgement margin.** A named delay-depth sweep on small circuits
+   can test whether 16 protected cells is excessive. Retain pulse-width/setup/hold
+   and all three corners; do not suppress a violation to shrink area. A finite
+   passing depth is not universal matched-delay or bending qualification.
+5. **Architecture-matched arithmetic and compiler methods.** Normalize sharing,
+   widths, initialization, source lifetimes and indication assumptions for cubic/
+   dot before assigning their large gaps to HLS. Balsa need not be bit serial.
+   Guard or temporary elimination requires sound liveness/stability reasoning;
+   both compilers snapshot self-updates. Use an isolated compiler branch if a
+   necessary compiler change is demonstrated, preserving the teammate's checkout.
+6. **Sizing/environment sensitivity.** Measure inherited 75,000 ns path objectives,
+   fanout 8, external driver/load and physical palette effects one at a time.
+   These are engineering choices, not clocks or qualified performance limits.
+   Higher drive labels can have smaller area in this PDK. Use actual native mix.
+7. **Extracted-aware loading and power stimulus.** Nominal wire screening is not
+   all-corner proof; wires routed solely to removed loads may disappear. Never
+   waive explicit library minimum capacitance or count coupling as a fixed floor.
+   Current power still uses synthetic serial 1,750 ns supplier / 100,000 ns output
+   hold. Representative/fixed-arrival workloads and per-instance native power
+   would separate structural cost from dwell assumptions. Model-based energies
+   and event durations are not maximum-throughput or bending qualification.
 
 The future custom C-element is for **FlaxC only**, per the user's plan. DR and
 DIMS have 75 and 183 AL_C2 instances in pingpong, so report their custom-cell
@@ -161,7 +193,8 @@ replacement: real cell area/power/loading/reset views and full reruns are needed
   repair lists, timing-violation waivers or compilation-only functional passes.
 - Negative-delay clamping is accepted for current comparisons; full timing-model,
   analog and bending qualification remain deferred. Calibre signoff is not claimed.
-- The original ten controlled cases are complete; check the loading-control
-  batch above for current activity before launching another job. Do not restart completed
+- The nineteen controlled physical cases and three named balanced nominal
+  activity/power cases are complete. No native job remains from this checkpoint.
+  Do not restart completed
   physical jobs merely to regenerate tables/plots; collection and plotting are
   separate commands. Extend the candidate to other presets only with new evidence.

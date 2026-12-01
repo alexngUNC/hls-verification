@@ -1,0 +1,31 @@
+id,category,cells,area_mm2
+counter-sequential-balsa-bundled-data,C-element mapped gates,46,0.012240000000000004
+counter-sequential-balsa-bundled-data,Ordinary drive buffers,17,0.00544
+counter-sequential-balsa-bundled-data,Dedicated loads,289,0.05872000000000013
+counter-sequential-balsa-bundled-data,Protected delays,96,0.03839999999999999
+counter-sequential-balsa-bundled-data,Remaining active,221,0.07959999999999992
+counter-sequential-balsa-dual-rail,C-element mapped gates,334,0.09319999999999945
+counter-sequential-balsa-dual-rail,Ordinary drive buffers,11,0.00352
+counter-sequential-balsa-dual-rail,Dedicated loads,483,0.10367999999999909
+counter-sequential-balsa-dual-rail,Protected delays,0,0.0
+counter-sequential-balsa-dual-rail,Remaining active,299,0.09887999999999963
+counter-sequential-flaxc,C-element mapped gates,220,0.06599999999999984
+counter-sequential-flaxc,Ordinary drive buffers,27,0.008640000000000002
+counter-sequential-flaxc,Dedicated loads,451,0.08959999999999936
+counter-sequential-flaxc,Protected delays,0,0.0
+counter-sequential-flaxc,Remaining active,416,0.14239999999999928
+counter-sequential-balsa-bundled-data-rebuild,C-element mapped gates,46,0.012240000000000004
+counter-sequential-balsa-bundled-data-rebuild,Ordinary drive buffers,17,0.00544
+counter-sequential-balsa-bundled-data-rebuild,Dedicated loads,263,0.05488000000000013
+counter-sequential-balsa-bundled-data-rebuild,Protected delays,96,0.03839999999999999
+counter-sequential-balsa-bundled-data-rebuild,Remaining active,221,0.07959999999999992
+counter-sequential-balsa-dual-rail-rebuild,C-element mapped gates,334,0.09319999999999945
+counter-sequential-balsa-dual-rail-rebuild,Ordinary drive buffers,11,0.00352
+counter-sequential-balsa-dual-rail-rebuild,Dedicated loads,402,0.09103999999999969
+counter-sequential-balsa-dual-rail-rebuild,Protected delays,0,0.0
+counter-sequential-balsa-dual-rail-rebuild,Remaining active,299,0.09887999999999963
+counter-sequential-flaxc-rebuild,C-element mapped gates,220,0.06599999999999984
+counter-sequential-flaxc-rebuild,Ordinary drive buffers,27,0.008640000000000002
+counter-sequential-flaxc-rebuild,Dedicated loads,396,0.0895999999999998
+counter-sequential-flaxc-rebuild,Protected delays,0,0.0
+counter-sequential-flaxc-rebuild,Remaining active,416,0.14239999999999928
