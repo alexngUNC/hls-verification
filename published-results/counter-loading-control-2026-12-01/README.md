@@ -77,8 +77,8 @@ by an Innovus repair script, though their physical decomposition is target-speci
 [Leaf-role accounting](gate-origin.json) locates the sources:
 
 - FlaxC AND2: 208 direct `AL_AND2` gates + 55 C-element `c_and` gates.
-  Balsa: 135 ordinary mapped AND2 + 75 C-element `c_and` gates. The net difference
-  is 73 more ordinary AND2 minus 20 C-element AND2 = **53 more AND2** in FlaxC.
+  Balsa: 131 ordinary mapped AND2 + 79 C-element `c_and` gates. The net difference
+  is 77 more ordinary AND2 minus 24 C-element AND2 = **53 more AND2** in FlaxC.
 - FlaxC NOR2: 55 resettable C-element outputs + 23 SRL feedback gates + two
   direct NOR gates = 80. Balsa: two resettable C-element outputs + 22 direct
   mapped NOR gates = 24. This exposes reset/storage/template differences;
@@ -88,8 +88,32 @@ by an Innovus repair script, though their physical decomposition is target-speci
   **whole AND2-family** gap is 0.02072 mm², not the 0.02360 mm² single-drive-cell
   difference in the first table. This library's drive labels do not order area.
 
-What remains: trace the 73 ordinary-AND difference into expression evaluation,
-read/write qualification, selection and controller sites; then separate that
-logical architecture from our cell decomposition and the sizing environment.
-This is evidence of generated-method/template differences, not a claim that
-all remaining area is an intrinsic language cost.
+The [all-drive role accounting](and-role-accounting.csv) now traces the ordinary
+AND difference. **Correction:** the first role split used only X2RL gates and
+missed six X1RL gates (four C-element ANDs and two operator ANDs). Total counts,
+areas, and verification results were already correct; the role split above and
+`gate-origin.json` now include both drive strengths.
+
+| AND role | Balsa DR count / mm² | FlaxC count / mm² |
+|---|---:|---:|
+| Gated data reads | 72 / 0.02880 | 68 / 0.02720 |
+| Write completion | 40 / 0.01600 | 72 / 0.02880 |
+| Operator/expression ANDs | 12 / 0.00496 | 30 / 0.01200 |
+| Other control/output | 7 / 0.00280 | 38 / 0.01520 |
+| C-element decomposition | 79 / 0.03192 | 55 / 0.02200 |
+| **All AND2** | **210 / 0.08448** | **263 / 0.10520** |
+
+Balsa stores a bit in `DRLATCH`, whose AO22 acknowledgement checks
+`(in_0 & out_0) | (in_1 & out_1)`. This comparator belongs to the variable's shared
+write interface. FlaxC `write(var,d)` builds the same two-AND/OR comparison
+**at each write site**, then joins the bit completions. This matched example
+has 40 versus 72 physical ANDs in write completion, a **0.01280 mm² component
+cost difference**. That is not a demonstrated optimization saving: factoring
+completion also needs muxing and correctly routed per-caller acknowledgements.
+Do not remove gates without proving write exclusivity and four-phase behavior.
+
+The remaining AND count difference locates controller/selection and expression
+structures. Balsa arithmetic uses state-holding minterms; FlaxC DR uses AND/OR
+AIG data rails with a documented settling assumption. The rows are not a claim
+of equal indication properties. See [counter completion analysis](../../docs/COUNTER-WRITE-COMPLETION.md)
+for reproduction and the distinction between method choices and correctness bugs.

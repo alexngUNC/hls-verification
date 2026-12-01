@@ -335,3 +335,18 @@ remain until a qualified replacement satisfies their actual constraints.
 Curated [tables, plots and reproduction commands](../published-results/methodology-2026-12-01/README.md)
 cover ten controlled accepted cases. The older eleven-circuit table is preserved
 as a historical implementation study, not an intrinsic compiler ranking.
+
+
+## Counter completion ownership follow-up
+
+The [all-drive counter audit](COUNTER-WRITE-COMPLETION.md) locates the AND costs:
+Balsa DR / FlaxC gated reads 72/68, write completion 40/72, operator/expression
+ANDs 12/30, other control/output 7/38, C-element ANDs 79/55. Total 210/263.
+Balsa's stored-bit AO22 acknowledgement is shared through its variable interface;
+FlaxC's `write(var,d)` emits equality/completion per write site. Those comparator
+ANDs alone contribute 0.01280 mm² more native area in this matched FlaxC example.
+Any sharing optimization needs caller-specific ack routing and exclusivity
+reasoning. This is an architectural method choice, not a functional defect or
+proof of an equally large achievable saving. The earlier ownership split had
+filtered X2RL and omitted six X1RL cells; only the role attribution changed,
+not the native family totals, areas or verification results.

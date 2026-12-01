@@ -139,11 +139,15 @@ when provenance and area-category checks were strengthened.
    to the 0.02144 difference: +59 AND2 and +56 NOR2 in FlaxC are partly offset by
    fewer INV/OAI/AOI/higher-arity gates. Initial inventory confirms the complete
    AND2 family is 263 versus 210 and NOR2 is 80 versus 24 **before constraints/APR**.
-   FlaxC has 73 extra ordinary AND2 but 20 fewer C-element AND2. NOR2 roles trace
+   FlaxC has 77 extra ordinary AND2 but 24 fewer C-element AND2 (all drive strengths included). NOR2 roles trace
    to 55 reset C-element outputs + 23 SRL feedback + two direct gates in FlaxC
    versus two reset C outputs + 22 direct gates in Balsa. The mapped-before-APR
-   CSV and gate-origin JSON record this evidence. Next trace the ordinary AND2
-   difference into expression/read/write/controller sites and compare sizing. Do not call the entire remaining gap intrinsic
+   CSV and gate-origin JSON record this evidence. The all-drive role audit now accounts for every AND2: write completion 72
+   versus 40, gated reads 68 versus 72, expression/operator 30 versus 12, other
+   control 38 versus 7, C-element decomposition 55 versus 79 (FlaxC versus Balsa).
+   Completion is per write site in FlaxC versus per shared variable interface in
+   Balsa. Any factoring optimization needs per-caller ack routing and exclusivity
+   proof, not gate deletion. See COUNTER-WRITE-COMPLETION.md. Do not call the entire remaining gap intrinsic
    to HLS: reset/C-element decomposition and drive choices remain confounders.
 2. **Promote explicit workload/coverage contracts.** Named balanced counter power
    is complete, but `scripts/demo` retains historical activity selection for
@@ -219,7 +223,7 @@ Primary area / power: bundled 0.15992 mm² / 72.65380 µW; Balsa DR 0.39688 /
 165.55987; FlaxC 0.31264 / 118.01890. These are not isolated loading-policy deltas.
 
 **The cohort runner is active:** `runs/reference-v2-20261201/` holds status.json,
-RESULTS.md and CSV. It has advanced to iir8; read current_action for live progress.
+RESULTS.md and CSV. Read current_action for live progress.
 Do not launch another native job or a second cohort. The cohort/native locks
 and watchdog lease protect against overlap. Source plan/infrastructure/activity
 contracts were committed and pushed as d5ceccb. All larger cases are already
@@ -249,3 +253,30 @@ All 4,737 full vectors already passed at all three routed corners. Six of 33
 rows are qualified; the live status has advanced to accumulator8. These are
 progress values, not a claim that the remaining circuits passed. The source
 runner/publication infrastructure was pushed through 8c76f81 before this update.
+
+
+A read-only all-drive counter role audit corrected an earlier attribution scope:
+Balsa's role split had filtered X2RL, omitting four X1 C-element ANDs and two X1
+operator ANDs. Total 210/263 family counts and areas were already correct.
+Correct roles are published with hashes; the new `and_gate_roles.py` regression
+includes both drive strengths and leaves unknown ownership explicit. This did
+not change a circuit or affect the running reference cohort.
+
+
+The independently collected [corrected-reference snapshot](../published-results/reference-v2-2026-12-01/README.md)
+now contains **18/33 qualified rows**: threshold, IIR, accumulator, original counter,
+pingpong and decision tree, in all three flows. ALU physical stages have finished
+and its explicit workloads are in progress; read live status before launching
+anything. The larger cases are already approved. The detached host driver
+PID/start identity is recorded in its driver JSON and was verified alive.
+Collection now freezes the exact status bytes used for selection, validates
+all prepared-file hashes, and preserves a status snapshot with the published
+evidence. Earlier qualified measurements and recorded hashes are unchanged.
+
+Read-only source audits confirm retained accumulator `b` storage and IIR field
+copies. The [completion analysis](COUNTER-WRITE-COMPLETION.md) traces per-write-site
+versus shared-interface comparators, plus binary versus higher-arity completion
+trees. No compiler or native flow was changed for these observations. Next: let
+the approved serial cohort finish, independently collect all rows, refresh plots,
+and distinguish rejected rows from qualified metrics. Then test source-normalized
+controls separately before assigning remaining gaps to HLS methods.

@@ -39,3 +39,9 @@ representative counting activity. Full functional verification still covers
 counting. The new balanced table also changes source/flow relative to the original
 reference study, so it must not be treated as an isolated workload delta from that
 older reference. Older tables remain intact.
+
+
+The [corrected-flow reference](reference-v2-2026-12-01/README.md) applies the
+qualified feedback/loading policies to all eleven presets. Its snapshot currently
+contains 18 qualified rows; remaining rows are explicitly pending. Historical
+results above remain preserved.

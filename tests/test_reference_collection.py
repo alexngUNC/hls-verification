@@ -9,7 +9,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'flow'))
 from execution import sha
-from reference_collect import collect
+from reference_collect import collect, verify_prepared_files
 
 
 class ReferenceCollectionTests(unittest.TestCase):
@@ -33,6 +33,39 @@ class ReferenceCollectionTests(unittest.TestCase):
             (root/'status.json').write_text(json.dumps({'plan_sha256':sha(plan),'frozen_inputs':{'x':'old'}}))
             with patch('reference_collect.freeze',return_value={'x':'changed'}),self.assertRaisesRegex(ValueError,'inputs changed'):
                 collect(plan,root)
+
+
+    def test_unrecorded_input_edit_or_target_repair_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);p=root/'input.v';p.write_text('compiled immutable source')
+            config={'hashes':{'input.v':sha(p)},'instance_specific_repair_lists':[]}
+            verify_prepared_files(root,config)
+            config['instance_specific_repair_lists']=['net-specific repair']
+            with self.assertRaisesRegex(ValueError,'target repair'):
+                verify_prepared_files(root,config)
+            config['instance_specific_repair_lists']=[];p.write_text('unrecorded edit')
+            with self.assertRaisesRegex(ValueError,'Prepared input changed'):
+                verify_prepared_files(root,config)
+
+
+
+    def test_live_collection_hashes_the_snapshot_it_actually_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);plan=root/'plan.json';plan.write_text('{"designs":[],"policies":{}}')
+            state={'plan_sha256':sha(plan),'frozen_inputs':{},'cases':[]}
+            status=root/'status.json';status.write_text(json.dumps(state)+'\n')
+            before=status.read_text();expected=sha(status)
+            lib=root/'std_cells/G3SC_T5_v1.0.1/liberty/G3SC_T5_typ_nom_1p50v_25c_nldm.lib'
+            lib.parent.mkdir(parents=True);lib.write_text('test model')
+            def advance(_):
+                status.write_text(json.dumps(dict(state,updated_at='later snapshot')))
+                return [({}, {})]
+            with patch.dict(os.environ,FLX_PDK=str(root)),patch('reference_collect.freeze',return_value={}),patch('reference_collect.libraries',side_effect=advance):
+                result=collect(plan,root)
+            self.assertEqual(result['status_sha256'],expected)
+            self.assertNotEqual(result['status_sha256'],sha(status))
+            self.assertEqual(result['_status_snapshot_text'],before)
+
 
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,69 @@
+{
+  "scope": "Matched self-update counter, all native AND2 drive strengths; area locations, not causal optimization savings",
+  "reports": {
+    "balsa-dual-rail": {
+      "scope": "All native AND2 drive variants; hierarchy/comment-based roles, not causal savings",
+      "backend": "balsa-dual-rail",
+      "total_gates": 210,
+      "groups": {
+        "gated data read": {
+          "count": 72,
+          "area_mm2": 0.028800000000000023
+        },
+        "C-element decomposition": {
+          "count": 79,
+          "area_mm2": 0.031920000000000025
+        },
+        "write completion": {
+          "count": 40,
+          "area_mm2": 0.01599999999999999
+        },
+        "other control/output": {
+          "count": 7,
+          "area_mm2": 0.0028000000000000004
+        },
+        "operator AND node": {
+          "count": 12,
+          "area_mm2": 0.004960000000000001
+        }
+      },
+      "hashes": {
+        "source": "e306a06c49f24cedaa6ebbf858bcb20114fbb320fed837f06fe8468f11bc48da",
+        "inventory": "d234b6645f4ee0a03ff88c06decd665df78b72a1aa3d30d553385fde0ffe0b6f",
+        "producer": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+      }
+    },
+    "flaxc": {
+      "scope": "All native AND2 drive variants; hierarchy/comment-based roles, not causal savings",
+      "backend": "flaxc",
+      "total_gates": 263,
+      "groups": {
+        "other control/output": {
+          "count": 38,
+          "area_mm2": 0.01519999999999999
+        },
+        "write completion": {
+          "count": 72,
+          "area_mm2": 0.028800000000000023
+        },
+        "C-element decomposition": {
+          "count": 55,
+          "area_mm2": 0.022000000000000006
+        },
+        "gated data read": {
+          "count": 68,
+          "area_mm2": 0.02720000000000002
+        },
+        "expression AND node": {
+          "count": 30,
+          "area_mm2": 0.011999999999999995
+        }
+      },
+      "hashes": {
+        "source": "ba5f753938914cccea36332b4d9eac8d7aab0249bf0a1be18a4c53d8ff8fdf01",
+        "inventory": "5b4af08a7e5d70ad28d6d287ac12fbf475520e3c81458da702c52aee9c285c26",
+        "producer": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+      }
+    }
+  }
+}

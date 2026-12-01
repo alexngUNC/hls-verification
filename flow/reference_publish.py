@@ -2,6 +2,7 @@
 """Package independently collected reference tables and per-circuit observations."""
 import argparse
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -16,8 +17,8 @@ SOURCE_NOTES={
  'dot4_stream':'Four streamed operand pairs feed one result. Balsa uses an explicit iterative multiplier helper; FlaxC uses native multiplication. Both reuse computation across pairs; different helper/control implementations remain source-architecture confounders.',
  'quadratic':'Balsa explicitly iterates its square helper; FlaxC uses native multiplication. Balsa is not inherently required to be bit serial. Match architecture before assigning the gap to HLS.',
  'threshold8':'Both compute the same runtime threshold/flag contract. Encoding, comparator templates, completion, storage and target mappings remain candidate causes; per-instance attribution has not been completed for this new case.',
- 'iir8':'Both implement clear/load/half-sum-update/hold. State, temporary storage, selection and handshake templates can differ; the explicit activity now exercises all four modes.',
- 'accumulator8':'Both implement modulo-256 clear/load/add/hold. The explicit activity includes add wraparound. Counts quantify implementation cost without isolating all controller/storage/mapping contributions.',
+ 'iir8':'Both implement clear/load/half-sum-update/hold, but FlaxC explicitly copies sample/mode out of cmd while Balsa directly reads request fields. The compiled logical counts are 41 FlaxC register bits versus 27 Balsa variable bits (plus distinct control structures). Source-copy and generated-selector contributions need separate controls. See the [source audit](../../docs/SOURCE-ARTIFACT-AUDIT.md); no isolated saving is claimed.',
+ 'accumulator8':'Both implement modulo-256 clear/load/add/hold. FlaxC copies a/b/op although b is never read after its write; Balsa directly accesses request fields. This authored-source difference needs a normalized control before treating the whole gap as a method cost. The activity includes add wraparound; see the [source audit](../../docs/SOURCE-ARTIFACT-AUDIT.md).' ,
  'alu8':'Both implement addition, absolute difference, XOR and minimum. The workload exercises every operation and both operand-order branches. Operator/completion and selection templates need separate attribution.',
  'gcd8':'Both use iterative Euclidean subtraction with zero/equal cases. Loop control, guard snapshots, read/write qualification and cell mapping can differ despite the same algorithm.',
  'decision_tree8':'Both implement the same eight-leaf decision tree with unequal logic-path depths. All leaves are exercised; this does not establish bending robustness or qualified path-delay comparisons.',
@@ -37,11 +38,19 @@ def main():
         if isinstance(value,dict):return {k:clean(v) for k,v in value.items()}
         return value
     data=clean(data);rows=data['rows'];a.output.mkdir(parents=True)
+    snapshot=a.collection/'status-snapshot.json'
+    if snapshot.exists():
+        if hashlib.sha256(snapshot.read_bytes()).hexdigest()!=data['status_sha256']:raise ValueError('Selection snapshot hash changed')
+        text=json.dumps(clean(json.loads(snapshot.read_text())),indent=2)+'\n'
+        (a.output/'status-snapshot.json').write_text(text)
+        data['curated_status_snapshot_sha256']=hashlib.sha256(text.encode()).hexdigest()
     (a.output/'results.json').write_text(json.dumps(data,indent=2)+'\n')
     fields=sorted({k for r in rows for k in r if k not in ('hashes','activity_coverage','run_relative','cell_histogram','dedicated_load_histogram')})
     with (a.output/'results.csv').open('w') as f:w=csv.DictWriter(f,fields,extrasaction='ignore');w.writeheader();w.writerows(rows)
     passed=sum(r['status']==GOOD for r in rows);names=list(dict.fromkeys(r['design'] for r in rows));by={(r['design'],r['backend']):r for r in rows}
-    text=['# Corrected-flow physical reference','',f'**{passed}/{len(rows)} rows qualified.** Historical reference tables remain unchanged.',
+    pending=sum(r['status'] not in (GOOD,'PHYSICAL_FAILED','POWER_WORKLOAD_FAILED') for r in rows)
+    progress=('Progress snapshot: '+str(pending)+' rows are still pending/unqualified; the live queue may be further ahead.' if pending else 'The run has completed; rejected rows, if any, remain excluded from primary metrics.')
+    text=['# Corrected-flow physical reference','',f'**{passed}/{len(rows)} rows qualified.** Historical reference tables remain unchanged.', '', progress,
         '', '[CSV](results.csv) · [Evidence/provenance JSON](results.json) · [Rollout protocol](../../docs/REFERENCE-V2-ROLLOUT.md)',
         '', 'PASS requires the full independent functional fixture at all three routed corners, native electrical/geometry checks, retained cut-input SDF arcs, checked explicit nominal activity/power, identical cross-flow stimuli and known dummy-load input states during measurement. Finite tests are not formal proof.',
         '', 'Policies: explicit feedback cuts, reconstructed final dummy loads, ungrouped placement. Preset sources are unchanged. Initial utilization is 50%, except 45% for all counter flows. Small physical jobs used two cores; larger jobs used four, sequentially at low priority.',
@@ -65,7 +74,8 @@ def main():
             r=by[n,b]
             if r['status']==GOOD:text.append(f"| {label} | {r['active_cells']:,} | {r['load_cells']:,} | {r['area_mm2']:.5f} | {r['power_uw']:.5f} | PASS |")
             else:text.append('| '+label+' | — | — | — | — | '+r['status']+' |')
-            if r.get('issue'):text+=['','- '+label+': '+r['issue']]
+        issues=[label+': '+by[n,b]['issue'] for b,label in zip(BACKENDS,LABELS) if by[n,b].get('issue')]
+        if issues:text+=['']+['- '+issue for issue in issues]
         qualified=[by[n,b] for b in BACKENDS if by[n,b]['status']==GOOD]
         if qualified:
             text+=['','Dedicated-load area shares: '+', '.join(LABELS[BACKENDS.index(r['backend'])]+f" {100*r['load_area_mm2']/r['area_mm2']:.1f}%" for r in qualified)+'. These are area shares, not power attribution.',

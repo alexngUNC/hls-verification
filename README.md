@@ -170,5 +170,4 @@ fixes the discovered load-only activity prefix and reuses the same layouts via
 The [full corrected-reference rollout](docs/REFERENCE-V2-ROLLOUT.md) runs all
 11 presets across three flows sequentially, with explicit covered activity,
 corrected feedback/loading and independent final collection. The approved plan
-is `docs/reference-v2-plan.json`; live results remain in ignored runs until
-qualified tables and plots are curated.
+is `docs/reference-v2-plan.json`. The [current qualified snapshot](published-results/reference-v2-2026-12-01/README.md) contains tables, plots and evidence; pending rows are explicit. Live run details remain in ignored runs.

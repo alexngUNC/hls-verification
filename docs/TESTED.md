@@ -121,7 +121,7 @@ invalid empty measurement rejection, and matching nominal characterization.
 
 ## Full corrected-reference rollout (active)
 
-The dependency-free suite now passes **66 checks** (48 public-flow, 18 common).
+The dependency-free suite now passes **70 checks** (52 public-flow, 18 common).
 New regressions check semantic coverage inside the measured window for every
 preset, reject a load-only counter prefix and a GCD workload missing one strict
 operand order, reject changed cohort inputs, and prevent failed rows from
@@ -132,3 +132,17 @@ flows, native checks, explicit coverage workloads, known dummy-load states and
 checked power. The independent reference collector revalidates those rows.
 The rest of the 33-row cohort is active, not claimed complete. Read the live
 rollout status and the investigation checkpoint before launching native jobs.
+
+
+The counter role audit now includes every AND2 drive class and explicitly leaves
+unknown source ownership unattributed. Its regression covers mixed X1/X2 cells;
+whole-family counts and physical metrics were already correct, while an earlier
+X2-only ownership split was corrected. Another regression rejects any unrecorded
+prepared-file edit or instance-specific target-repair configuration at collection.
+
+
+Live collection now hashes and preserves the exact status snapshot it read,
+preventing a concurrently advancing queue from changing the selection hash.
+The regression changes the live status during collection and verifies that the
+saved snapshot/hash remain consistent. Native measurements are not rerun by this
+accounting correction. Older checkpoint collections remain locally preserved.

@@ -22,5 +22,6 @@
         "c_out": 55
       }
     }
-  }
+  },
+  "correction": "The initial Balsa AND role split counted only X2RL cells. This version includes four X1RL c_and gates and two X1RL u gates; family totals and measured areas were already correct."
 }

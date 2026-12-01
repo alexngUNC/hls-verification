@@ -13,7 +13,7 @@ passes all three flows and rules out a large guide effect on pingpong.
 | Arithmetic architecture | For dot product, Balsa computes each product iteratively across bits; FlaxC uses a native multiplication expression. Both reuse the product computation across four input pairs. This changes arithmetic hardware, storage, and handshake work. Balsa does **not inherently require** this iterative implementation. |
 | Dual-rail synthesis methods | Same-source FlaxC `pingpong` measures 0.27944 mm² / 139.93 µW in DR mode versus 0.50984 mm² / 280.12 µW in DIMS mode. The compiler expands each AIG AND differently; this accounts for 432 extra mapped cells before APR. Balsa uses operator-specific/minterm templates. These are method/configuration differences, not a universal language ranking. |
 | Bundled versus dual rail | Balsa bundled data uses single-rail data with separate control and delay elements. Dual rail adds data encoding and completion detection. Actual templates determine the overhead; it is more than simply doubling wires. |
-| Counter structure before APR | Matched FlaxC/Balsa DR already differ by 53 AND2 and 56 NOR2 gates before timing constraints or APR. NOR2 roles expose reset/C-element/storage template differences; tracing the extra ordinary AND gates into controller/data sites remains in progress. These differences were not introduced by an APR repair. |
+| Counter structure before APR | Matched FlaxC/Balsa DR already differ by 53 AND2 and 56 NOR2 gates before timing constraints or APR. NOR2 roles expose reset/C-element/storage template differences; an all-drive AND audit traces write completion, gated reads, expressions and control separately. These differences were not introduced by an APR repair. |
 | Storage and compiler temporaries | Both compilers add eight temporary bits for the counter's self-updates. Source matching matters. A traced compiler difference remains: Balsa selectively buffers conflicting guards, while FlaxC captures every `if` guard (two versus four guard bits in the matched sequential example). |
 | Downstream synthesis overhead | Timing reporting recreated automatic loop buffers after cleanup. A qualified correction removes those buffers and associated loads: `pingpong` area falls 31.6% for FlaxC and 16.9% for Balsa DR, reversing their historical ordering. This was a shared-script artifact. |
 | Placement guides | Removing inherited hierarchy guides leaves both dual-rail pingpong areas unchanged and changes bundled area by less than 1%. They do not explain the larger gaps in this circuit. |
@@ -46,8 +46,8 @@ negative-delay clamping assumption and does not qualify analog or bending behavi
 
 ## Investigation priorities
 
-- Trace remaining counter non-load gates and sizing; extend explicit workload
-  coverage and final-loading qualification. Qualify the bundled target's 16-cell
+- Complete the eleven-circuit corrected reference and explicit workload
+  coverage; separate source-copy effects and remaining mapping/sizing costs. Qualify the bundled target's 16-cell
   write-ack margin; these are engineering policies, not intrinsic compiler costs.
 - Extend matched source/architecture controls to arithmetic circuits.
 - Evaluate template or compiler changes individually, preserving baseline evidence
@@ -55,3 +55,18 @@ negative-delay clamping assumption and does not qualify analog or bending behavi
 
 See the [detailed methodology audit](METHODOLOGY-AUDIT.md) for traced root causes,
 qualified results, unresolved assumptions and next experiments.
+
+
+The [source-artifact audit](SOURCE-ARTIFACT-AUDIT.md) identifies additional
+confounders outside APR: copied IIR command fields, an unused accumulator field
+write, generic-template state, and arithmetic widths. For IIR, ten copied source
+bits plus four generated selectors explain a logical-storage-count difference;
+their physical area contribution has not yet been isolated by a source control.
+
+
+The [counter completion analysis](COUNTER-WRITE-COMPLETION.md) traces a method
+choice: write-completion comparisons are built per write site in FlaxC and
+shared through the variable interface in Balsa. Their AND2 components occupy
+0.02880 versus 0.01600 mm² in the matched counter. This is a cost location, not
+an isolated optimization saving or a correctness bug. An earlier X2-only role
+split was corrected to include all drive strengths; measured totals were correct.

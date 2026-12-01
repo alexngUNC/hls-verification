@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+import hashlib
 import json
 import math
 import os
@@ -21,8 +22,15 @@ from methodology_report import command_hash
 ROOT=Path(__file__).resolve().parent.parent
 
 
+def verify_prepared_files(run,config):
+    if config.get('instance_specific_repair_lists') or config.get('drc_cleanup_passes',0):
+        raise ValueError('Uncontrolled target repair configuration')
+    for name,digest in config['hashes'].items():
+        if sha(run/name)!=digest:raise ValueError('Prepared input changed: '+name)
+
+
 def collect(plan_path,study):
-    plan=json.loads(plan_path.read_text());state=json.loads((study/'status.json').read_text())
+    plan=json.loads(plan_path.read_text());state_raw=(study/'status.json').read_bytes();state=json.loads(state_raw)
     if state['plan_sha256']!=sha(plan_path) or state['frozen_inputs']!=freeze(plan):raise ValueError('Study inputs changed')
     lib=Path(os.environ['FLX_PDK'])/'std_cells/G3SC_T5_v1.0.1/liberty/G3SC_T5_typ_nom_1p50v_25c_nldm.lib'
     _,areas=libraries([lib])[0];rows=[];views=None;workloads={};mappings={};constraints=None;environment=None;espresso=None
@@ -32,6 +40,7 @@ def collect(plan_path,study):
             row['issue']=original.get('issue','Not complete; no qualified primary metrics');rows.append(row);continue
         entry=next(e for e in plan['designs'] if e['design']==row['design']);run=ROOT/original['run_relative']
         config=json.loads((run/'configuration.json').read_text())
+        verify_prepared_files(run,config)
         for key,value in plan['policies'].items():
             if config.get(key)!=value:raise ValueError('Policy changed')
         if config['source_override'] or config['initial_utilization']!=entry['utilization']:raise ValueError('Source/density changed')
@@ -51,6 +60,7 @@ def collect(plan_path,study):
             if espresso is not None and espresso!=available:raise ValueError('Balsa expression optimization environment differs')
             espresso=available
         log=(run/'innovus-console.log').read_text()
+        if 'HLS_GLOBAL_DRC_CLEANUP' in log:raise ValueError('Diagnostic routing cleanup executed')
         if 'HLS_PLACEMENT_POLICY ungrouped' not in log or '-> guide column' in log:raise ValueError('Hierarchy guides executed')
         current=sorted((Path(k).name,v) for k,v in json.loads((run/'out/load-policy/import/load-plan.json').read_text())['hashes'].items() if k.endswith('.lib'))
         if len(current)!=3 or views is not None and current!=views:raise ValueError('PVT libraries differ')
@@ -105,12 +115,13 @@ def collect(plan_path,study):
                    modeled_energy_nj_per_operation=values['modeled_energy_j_per_operation']*1e9,
                    full_transactions_per_corner=len(json.loads((run/'vectors.json').read_text())),measured_activity_transactions=64,
                    source_sha256=config['source_sha256'],run_relative=original['run_relative'],activity_coverage=coverage,
-                   hashes={'power':sha(work/'evidence.json'),'area_inventory':sha(run/'power/physical-inventory.tsv'),
+                   hashes={'configuration':sha(run/'configuration.json'),'elaboration_inventory':sha(pre) if pre.exists() else None,
+                           'power':sha(work/'evidence.json'),'area_inventory':sha(run/'power/physical-inventory.tsv'),
                            'named_inventory':sha(work/'physical-inventory.tsv'),'source_fixture':sha(fixture),
                            'routed_netlist':measured['netlist_sha256'],'mapping':mapping,'full_vectors':pair[0],'activity_vectors':pair[1]})
         rows.append(row)
     return {'scope':'Original presets with corrected policies; finite verification and explicit synthetic covered workloads; clamping accepted; modeled power; not an isolated language ranking or physical signoff',
-            'producer_sha256':sha(Path(__file__)),'plan_sha256':sha(plan_path),'status_sha256':sha(study/'status.json'),
+            'producer_sha256':sha(Path(__file__)),'plan_sha256':sha(plan_path),'status_sha256':hashlib.sha256(state_raw).hexdigest(),'_status_snapshot_text':state_raw.decode(),
             'area_library_sha256':sha(lib),'policies':plan['policies'],'library_views':views,
             'active_constraints_sha256':constraints,'external_environment':environment,'optional_espresso_available':espresso,'rows':rows}
 
@@ -120,6 +131,8 @@ if __name__=='__main__':
     if a.output.exists():p.error('Preserve previous collections')
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))});os.nice(15)
     result=collect(a.plan,a.study);a.output.mkdir(parents=True)
+    snapshot=result.pop('_status_snapshot_text')
+    (a.output/'status-snapshot.json').write_text(snapshot)
     (a.output/'results.json').write_text(json.dumps(result,indent=2)+'\n')
     fields=sorted({k for r in result['rows'] for k in r if k not in ('hashes','activity_coverage','run_relative','cell_histogram','dedicated_load_histogram')})
     with (a.output/'results.csv').open('w') as f:w=csv.DictWriter(f,fields,extrasaction='ignore');w.writeheader();w.writerows(result['rows'])

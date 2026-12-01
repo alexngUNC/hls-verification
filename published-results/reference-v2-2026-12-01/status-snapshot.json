@@ -1,0 +1,1000 @@
+{
+  "status": "RUNNING",
+  "plan_sha256": "23890aa1aafbbee98df9c53e0724d917afef4c26cd8f715835c1ca7cd113b44c",
+  "producer_sha256": "829e3e9fbba6478d8986affb1c7a040f3f65d6881ca2527fa1914538844a94e5",
+  "frozen_inputs": {
+    "designs/accumulator8/accumulator8.balsa": "f8fcdef6801b812e4e027431e22c4cfb362bce3b713cc68f830a9c133d03ef8a",
+    "designs/accumulator8/accumulator8.flx": "6eed17a611e7704c9b2ad7727ea166eb38c9e43aa7f98582925a1fa00bfe1296",
+    "designs/accumulator8/activity-comparison-v2.contract.json": "e024d671bf3c5943e3a1102c2b302693af56408a535322f32fbf33f7ca348763",
+    "designs/accumulator8/activity-comparison-v2.json": "000cdaf1ada81b5bb59721500f5d237801dd0860655ca7d2f3ef0dc46f43555d",
+    "designs/accumulator8/design.json": "a7c9b9fd7051e6df102325de2847d10ff6e3b8cc5f09998066004cb7d894e6eb",
+    "designs/accumulator8/vectors.json": "1a0a6cdcd5290d81c6365a80cd74883ce3b6b956068d0eedb64b80db5cb459b5",
+    "designs/alu8/activity-comparison-v2.contract.json": "272d458ce31b5bec2c15a23f0f4d4ff09a6bab66c0fb85865c8128131093d68d",
+    "designs/alu8/activity-comparison-v2.json": "ec76fe217056900ff4547267ebae3fa2e76472cd5c267731c9154cba025a4919",
+    "designs/alu8/alu8.balsa": "4ca0c4efa2b94f5aa3fb03d181247450b28a82107952c436df44c1581883f050",
+    "designs/alu8/alu8.flx": "b03ca05175e1f3036455ac0d122d7714214d7dd9fb8f12c76d13c3be75606607",
+    "designs/alu8/design.json": "28e7cd976813c1cad91d6c7b6fcbe20fbf9233a2278056fed4052b98345f55e7",
+    "designs/alu8/vectors.json": "dfc723aea81cfd6e695cd96f55e91c9b23eae679e4459c1fcb0301c6b007ed02",
+    "designs/count10b/activity-comparison-v2.contract.json": "6762714f8de4d8acf94676f8311a3ff9ad9560fb4f5edaea4388013c7e3859d3",
+    "designs/count10b/activity-comparison-v2.json": "0acbcbb133fa9d7de3702ff82d65f69d8c0e17d230cf1a864575de031fa49908",
+    "designs/count10b/count10b.balsa": "c063bf06e6ae18147307728a36f63bd9eae4374700322208c70e1ec2e92a24bc",
+    "designs/count10b/count10b.flx": "84b8bfb808281932dfcd5cd9ba2fdea4aac2f99a5ae889bd113ef1e8e8fec02f",
+    "designs/count10b/design.json": "e4cdf7bed0928c53b01b7355ce8af389ec8a13d0b5288383eb1f58affe95e1bf",
+    "designs/count10b/vectors.json": "22371982ecd79394bc19cd180c463f5a435955a189a9f026376f479199f59240",
+    "designs/cubic/activity-comparison-v2.contract.json": "e9f2c5a31be83a1e509d016c4bee7ccc6ee51027b3179bee3a26d9458ee4162d",
+    "designs/cubic/activity-comparison-v2.json": "e9f30822e1ad447e80a106bca185f2eb7a97f77351a6e518146f4b5dcbff8073",
+    "designs/cubic/cubic.balsa": "d72b9a3bffcab1d571e030f39e9fb5f377cc36b9b3537e5b9baf12713cf9b1f1",
+    "designs/cubic/cubic.flx": "14377bf940289c4c6d4c884b66a816d3b36ec78999e82d8d431ac0b4dfc45894",
+    "designs/cubic/design.json": "21c8e067b4fe98b2319ad264ce263ccf7cf345b4af1e8da1ef8a168cbf28bef4",
+    "designs/cubic/vectors.json": "2f13cfc3fc20399026133a3f2252636b9b240125fb1a74d19afffe49930b04bb",
+    "designs/decision_tree8/activity-comparison-v2.contract.json": "383edb76312eb2988e84b9e6feccedb0bf65b8d680c4e79e40cccddd95a8b47e",
+    "designs/decision_tree8/activity-comparison-v2.json": "9e9ada2b532951213a0aaa6c30d7a0295994c7642dacb1c8a294434efd2e2d81",
+    "designs/decision_tree8/decision_tree8.balsa": "ee8aacb05703505ab5b0c30826fb3323bca18c90a388711e66526632f009df82",
+    "designs/decision_tree8/decision_tree8.flx": "603d6264203ffd590221d063c4487b95af146178b34094073da56823031c3164",
+    "designs/decision_tree8/design.json": "342689be4bde1f8ad92e7d5bbc577c7eb01682080d258abbb80a373330dcc5f3",
+    "designs/decision_tree8/vectors.json": "f6a4ad95768613059d0d1cf873f86a61ef787c5d65b2c7912bb24444050c0d33",
+    "designs/dot4_stream/activity-comparison-v2.contract.json": "d7e8a7e87d9a2c73b460fccc138ace3b1ecfa5150dc3bd877d209f02d27c9b2b",
+    "designs/dot4_stream/activity-comparison-v2.json": "32eca75b168f64d507e20869310123b614998b8fb06d1a1ce8555c5a5ba739b7",
+    "designs/dot4_stream/design.json": "b4e38b6355eecf4912d913aa4c5be5fd50335a797174b899838eb773835741fb",
+    "designs/dot4_stream/dot.flx": "0b50b099224f457476b3c12b46d80c3642c4d8b6b4cee756b270ef04ee93363f",
+    "designs/dot4_stream/dot_stream.balsa": "ae658c81807e589f507db59481e23ed4f686ddd0284e48f5eea03821748ef2e0",
+    "designs/dot4_stream/vectors.json": "1a5882f3c2de6823c2ac311d65ea710d9d772246090eadc757c0d60fb43f4c59",
+    "designs/gcd8/activity-comparison-v2.contract.json": "0b72e381fb7e13d4599540fd6ec85b7b802f383476da22f579463438954bae14",
+    "designs/gcd8/activity-comparison-v2.json": "c66414a56869d83f2c9821847af37b8b061475fd67c5fbd468a9c172907f9e20",
+    "designs/gcd8/design.json": "7a40365ac224d6a823f4524fd0d1cd1543a5fc3d95f7da7a21eceb2d1df8f3cf",
+    "designs/gcd8/gcd8.balsa": "52b7610bd940ae100e04ed809ad3da1800a9308f81a9d8c7715b6784a9f71037",
+    "designs/gcd8/gcd8.flx": "71769df9f696560d860007494592a3a85f12b697666340b60d7f6005795f72eb",
+    "designs/gcd8/vectors.json": "a0e6ec03989cba331a348ca156d52a31b83aaadf1d83f2bf40b54cbce1404fb6",
+    "designs/iir8/activity-comparison-v2.contract.json": "eaf5db3989902642bd408d3833a5dde988141574d22fbe3461bdc292e76444a2",
+    "designs/iir8/activity-comparison-v2.json": "5ba288a5e0f8d6abb8b74d0518eb747be6a2916c421565a8229a000f263b4e1f",
+    "designs/iir8/design.json": "b7894e6de597e47b9a43a4da8463f29df96c2b10945c47310feffc75ae5f3e7d",
+    "designs/iir8/iir8.balsa": "2c6bed88615358aacf30bd2e237b00b6dead94d1075a251ecab14c141e31b9b9",
+    "designs/iir8/iir8.flx": "39add4c70331cd1a594139bc9ca3b3967d203c33c08f72dc56f73c21e997c52a",
+    "designs/iir8/vectors.json": "12662996a0c46ea9b0ea1601d25c13d2fedb57e59dda318dc3f234782ff993e7",
+    "designs/pingpong/activity-comparison-v2.contract.json": "9826e76aec921cd1ed8e727564cee2dad0ca932229d41bd283185d164efb21e7",
+    "designs/pingpong/activity-comparison-v2.json": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+    "designs/pingpong/design.json": "7795a69ed00e078f2100357f695cfe14b8d7504e3b967453f811527f082a734d",
+    "designs/pingpong/pingpong.balsa": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+    "designs/pingpong/pingpong.flx": "c36f6c11c595627726a278980d206f0fe9157aa417e1277cb2c90ac2c19e6ef8",
+    "designs/pingpong/vectors.json": "c1449121fb85a3743a9d7f0fd4b60b2f020e7b7f619a586e0626e07794343d72",
+    "designs/quadratic/activity-comparison-v2.contract.json": "2f61f45f0470a4a378c50f2d60c5d78fb0f9a6f7b818f10cccfabb81be544c03",
+    "designs/quadratic/activity-comparison-v2.json": "b81b16fb66f5d93c3721b09950d4c12db733383f522d9ba721fe0d2b6d32b504",
+    "designs/quadratic/design.json": "894b49e06e49009eb2cd207481dbd8391e77fb2cb78b943030bc11acee7a5e0f",
+    "designs/quadratic/quadratic.balsa": "9a8c1c876ec8617d3670ba15a7f059aa2b5931c9759bc5f3a669d2d83cd72390",
+    "designs/quadratic/quadratic.flx": "b054e60a4b128fadf4bf84356c64f6b1099d8fb95044516b8addd1e11ab257c4",
+    "designs/quadratic/vectors.json": "85ec3010ba88229726802b2d4f09276629c484ade0ea20182ee2e8548d25b2ca",
+    "designs/threshold8/activity-comparison-v2.contract.json": "654723b2f818f3faf86e060419842d0f059a901ca7da2a3b728803250b5f9812",
+    "designs/threshold8/activity-comparison-v2.json": "81454d6e965f7c95d57c2a829acca25c4ecc119ce5389036d4841d7b5ed1e141",
+    "designs/threshold8/design.json": "7b2b98e845f2681f4b11c5f0b7df0c9a589fbdb887d86caf357fa7c2378df0e6",
+    "designs/threshold8/threshold8.balsa": "d79b011e8085baf351a2cd28eeb4ca0c9242d14ee6cd73dd7845d0210910844e",
+    "designs/threshold8/threshold8.flx": "4c5a4aa2a84d2edd17749a5cb0510cc90ea5146668c722489a79e5fe94463f53",
+    "designs/threshold8/vectors.json": "5c839b54c73702330895c5f7ef334b24d5719b2f441283c5a0a74411f7db95d3",
+    "flow/activity_contract.py": "a3048a8a73ab2847d37e6195260d89c1d4f3d8965d18f1279c3d9fc79ea9b4ca",
+    "flow/backends/balsa/cells_g3sc.v": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+    "flow/backends/balsa/target.py": "3d339c5ccc325716ab07deb5758da7236efb8984591dd75b4512585b8c67d0ea",
+    "flow/backends/flaxc/cells_g3sc.v": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+    "flow/common/constraints.sdc": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+    "flow/common/dump_physical_pins.tcl": "48b739c6225b13f17ccbe947d1e07c619834b35016f21fcdb8c2d37e61a9e287",
+    "flow/common/electrical_audit.tcl": "74dbacc25976468cc42a5157f9741004329f2d7d23432a4bed6162efcf2c785f",
+    "flow/common/feedback_handoff.tcl": "664a328a3cdce9f04c83f5da9752aa3ae569d00f2fad8e613ccb51dc76ff4bd8",
+    "flow/common/genus_flex_ic.tcl": "32561e9c231e457c488fa9e300ec0cda0c2fa801160e8b2a7a7903fad054d890",
+    "flow/common/innovus_pnr_new.tcl": "0ff26d99e982f3d6ef9d217281cc87e999ac62dd03a4a3f199f21593d7004ead",
+    "flow/common/minimum_load.tcl": "2a68906ff10e15e319b1e8554cd6e90de08723aa48f4aec3998cfacf7698c93e",
+    "flow/common/mmmc.tcl": "6b71074fb0705aa0a282552f487c86e359b1dc092fb0a40631365f22109a7127",
+    "flow/common/rebuild_loads.tcl": "5e59815aa9a68eb986d6d6e778293f4473bc499d2d39d37024f547ff0eb04906",
+    "flow/common/runtime.tcl": "98397c2eba0d81c768021bf23e855408b76f6d8ef82455c1cd256b798d668e36",
+    "flow/common/scripts/check_electrical.py": "545665ecd48070160fed7f8ccb8061af1e307690334458c699b2d6681384e173",
+    "flow/common/scripts/check_feedback_handoff.py": "21e832f150f517ec899095e8d6a3fe329a0681c0fa56696d825bb6a207c8caf3",
+    "flow/common/scripts/check_prerequisites.py": "ae1e465bfe5cca460bd2e1357061785ac78408b9fa60639d96b31d50ebeb6c38",
+    "flow/common/scripts/minimum_load.py": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+    "flow/common/scripts/normalize_constants.py": "b4b39d1dc3e7fdc3583661c483e2d88e54fcd131c4298ea3cc446a00f442b22b",
+    "flow/common/scripts/rebuild_loads.py": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279",
+    "flow/common/tests/test_check_electrical.py": "2b0373516908a7a01a0928f041e4975196364869701512224cf81928ad075775",
+    "flow/common/tests/test_feedback_handoff.py": "6f1fa9a1385c515d136fa5aea35db0873bc7e2e43715e7c7d4f8354307c10ae9",
+    "flow/common/tests/test_minimum_load.py": "76958dc04cd1a19a71ceeb9f150b39e78e9304042a13a259a3b5ee6d087f62f6",
+    "flow/common/tests/test_runtime.py": "64340908cd16c24f35c179a4daf97c4af4c636d4e002b28f20bce89672513836",
+    "flow/designs.json": "7bb42a48397073175e0b3b0219b7445ec0f897e1fa230a37d4b7e4fa14816c13",
+    "flow/execution.py": "7761beedb5f640f824f60994884351f38d66d1a1cc76145077e59dd8db501ec9",
+    "flow/feedback_audit.py": "12f1837d2509751be6403eef4ee06eb9607c21b839e0b5fef3915ddcd1aaad85",
+    "flow/load_power_audit.py": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8",
+    "flow/pipeline.py": "0d4f0e010480c8415b2a294a96fadcea267c513a83f4e6fd4380ebf51dfb9a7a",
+    "flow/power.py": "2e7876fc28c9edb1d0b4c06edfeb7f8843dd256620cf961a3632516befc87603",
+    "flow/prepare.py": "9db3cd2869822fc3c58cc78a9bc02d4bc7cb34e51cdccef0377214079ebdb526",
+    "flow/verify.py": "7f3d18dd2a75a8ca9b6351ae5b9f8c1c9c55fa4f0bdedec4811125e8d9c55bcb",
+    "flow/workload.py": "cfd9396ff271c72efdb4b7918236f9ffb7002f43d1785f81d6f843272a81583c",
+    "scripts/cli.py": "bc493c41259c717ad8c13442141a956476ee81fb968aa58037bad8901e1851a1",
+    "toolchains.lock.json": "2c468428dac69ce5fe9bc8958c30f851099969a551a31210ce6f470dc9421fe4"
+  },
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "rebuild-final"
+  },
+  "resource_approval": "User approved the larger cases sequentially at low priority on at most four logical cores on 2026-12-01",
+  "cases": [
+    {
+      "design": "threshold8",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-threshold8-20261201/threshold8/balsa-bundled-data",
+      "area_mm2": 0.15992,
+      "active_cells": 501,
+      "load_cells": 215,
+      "full_transactions_per_corner": 1664,
+      "baseline_activity_power_uw": 72.66399,
+      "physical_netlist_sha256": "8ac28297d32432c58a328886529630d3c8edd4e34887db04e3be4f70f0f4769d",
+      "power_uw": 72.65380000000002,
+      "dynamic_power_uw": 0.34593,
+      "leakage_power_uw": 72.30787000000001,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "81454d6e965f7c95d57c2a829acca25c4ecc119ce5389036d4841d7b5ed1e141",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "below",
+          "equal",
+          "above"
+        ],
+        "measured_features": {
+          "equal": 1,
+          "below": 22,
+          "above": 41
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/threshold8/balsa-bundled-data/invocation-c4c8934c60/results.json",
+      "workload_evidence_sha256": "f8a3926a19a827f2d8f405afc6d39fadd6ef0d0c3d664eb16a10574fcc9f7c6b",
+      "workload_hashes": {
+        "activity_evidence": "9d6fb84dfeb2acb8f880a4422c1d460c0d1516e2b757ecbb21f9992df35cae33",
+        "power_evidence": "e73748b73b8340a32dbc1bccfa0fbe4635b2018ea963f58b515ef1dd91cd5110",
+        "attribution": "ba061e76ae13ce50ea97983c330390bc2bbe4d25a61310c2c0e36648e53a7871",
+        "physical_netlist": "8ac28297d32432c58a328886529630d3c8edd4e34887db04e3be4f70f0f4769d"
+      }
+    },
+    {
+      "design": "threshold8",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-threshold8-20261201/threshold8/balsa-dual-rail",
+      "area_mm2": 0.39688,
+      "active_cells": 1399,
+      "load_cells": 536,
+      "full_transactions_per_corner": 1664,
+      "baseline_activity_power_uw": 165.55202,
+      "physical_netlist_sha256": "529cae29f05bce4d5ebcd43d166e91d47c64aefe6dff2e32e84e8e20f5513da9",
+      "power_uw": 165.55987000000002,
+      "dynamic_power_uw": 0.39411999999999997,
+      "leakage_power_uw": 165.16576,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "81454d6e965f7c95d57c2a829acca25c4ecc119ce5389036d4841d7b5ed1e141",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "below",
+          "equal",
+          "above"
+        ],
+        "measured_features": {
+          "equal": 1,
+          "below": 22,
+          "above": 41
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/threshold8/balsa-dual-rail/invocation-9036fbb63e/results.json",
+      "workload_evidence_sha256": "da270fd0174810db8ed5f0f0a3d626cea32f509f095c0cc9e82cb8d63f9744e6",
+      "workload_hashes": {
+        "activity_evidence": "2b11128580618aea799acc75ef26a008de16bdf1a4260040607dae89d53f05fa",
+        "power_evidence": "84667c2f6c7cb68d5c34e12a2f128ddc19c9fd36981d38c8e53d6e85e280e314",
+        "attribution": "95874bb5dd6e2dbc8ac6ccdde765549befc6ece17420b3b9399454ba9f4c0f66",
+        "physical_netlist": "529cae29f05bce4d5ebcd43d166e91d47c64aefe6dff2e32e84e8e20f5513da9"
+      }
+    },
+    {
+      "design": "threshold8",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-threshold8-20261201/threshold8/flaxc",
+      "area_mm2": 0.31264,
+      "active_cells": 1070,
+      "load_cells": 410,
+      "full_transactions_per_corner": 1664,
+      "baseline_activity_power_uw": 117.80559,
+      "physical_netlist_sha256": "18b71bfbb15836baab83b36afac303881485a7d4c7ed3531d8a95090e52edfbb",
+      "power_uw": 118.0189,
+      "dynamic_power_uw": 0.30186999999999997,
+      "leakage_power_uw": 117.71703,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "81454d6e965f7c95d57c2a829acca25c4ecc119ce5389036d4841d7b5ed1e141",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "below",
+          "equal",
+          "above"
+        ],
+        "measured_features": {
+          "equal": 1,
+          "below": 22,
+          "above": 41
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/threshold8/flaxc/invocation-9b6b757de8/results.json",
+      "workload_evidence_sha256": "9e42bb808d6f3d1bca6620cecac232020c2c4380cb5439f5c680e6ea9f0774ba",
+      "workload_hashes": {
+        "activity_evidence": "3d1315d58ea98d2738022ae78104e3b2ae040e29c74379fdfa50e5bebd120349",
+        "power_evidence": "d1887d263f008d7d3648246b71c8f5080279faca7ef33c48291c6eea5956c9ca",
+        "attribution": "0701efc02ee06dc1b94e0706d67ef52e9b39f234bc48168bda1922d0612fb115",
+        "physical_netlist": "18b71bfbb15836baab83b36afac303881485a7d4c7ed3531d8a95090e52edfbb"
+      }
+    },
+    {
+      "design": "iir8",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-iir8-20261201/iir8/balsa-bundled-data",
+      "area_mm2": 0.15928,
+      "active_cells": 496,
+      "load_cells": 190,
+      "full_transactions_per_corner": 4737,
+      "baseline_activity_power_uw": 88.23113000000001,
+      "physical_netlist_sha256": "44353e700e7881e05119c7a42fb3368da41e6da9f306fb2cc0c1b9d922372495",
+      "power_uw": 88.08802,
+      "dynamic_power_uw": 0.22583,
+      "leakage_power_uw": 87.86218000000001,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "5ba288a5e0f8d6abb8b74d0518eb747be6a2916c421565a8229a000f263b4e1f",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "clear",
+          "load",
+          "update",
+          "hold"
+        ],
+        "measured_features": {
+          "clear": 16,
+          "load": 16,
+          "update": 16,
+          "hold": 16
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/iir8/balsa-bundled-data/invocation-87e4b1ce6f/results.json",
+      "workload_evidence_sha256": "45047e51a3357746629d666f888bc3fef91781ed18a755622e407d258caf3973",
+      "workload_hashes": {
+        "activity_evidence": "88da838fb22bf250d88e2073cc7d3d9483dd74ff1daae4aa436babf18231bfbe",
+        "power_evidence": "d689d4f26acde54317b565ace27325193e089e7f8ef22b69e7888f4baef16af2",
+        "attribution": "5d708941e1817f19d768d7ffb54733e9c7c1d19ce835f8fb694736cee177e4e8",
+        "physical_netlist": "44353e700e7881e05119c7a42fb3368da41e6da9f306fb2cc0c1b9d922372495"
+      }
+    },
+    {
+      "design": "iir8",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-iir8-20261201/iir8/balsa-dual-rail",
+      "area_mm2": 0.4044,
+      "active_cells": 1443,
+      "load_cells": 549,
+      "full_transactions_per_corner": 4737,
+      "baseline_activity_power_uw": 179.75405,
+      "physical_netlist_sha256": "a5a9a76c34ae8952f2379d39f180f3634c9a05c9345652f2d81be8471a603e84",
+      "power_uw": 179.78526,
+      "dynamic_power_uw": 0.19523000000000001,
+      "leakage_power_uw": 179.59003,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "5ba288a5e0f8d6abb8b74d0518eb747be6a2916c421565a8229a000f263b4e1f",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "clear",
+          "load",
+          "update",
+          "hold"
+        ],
+        "measured_features": {
+          "clear": 16,
+          "load": 16,
+          "update": 16,
+          "hold": 16
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/iir8/balsa-dual-rail/invocation-27ac85f492/results.json",
+      "workload_evidence_sha256": "c88568d11a75c9fae22c3353f9d09c13ee6d13e750de997f39afd0673be23dad",
+      "workload_hashes": {
+        "activity_evidence": "a65144d4a4d1c1f12b4b76b349da4ba8af97dc7d661020421be1fc481bacb9e7",
+        "power_evidence": "3bb0392841bc7c8ccf1d5965dcab518ef0f387074c3bf4d594b06800214ddb9c",
+        "attribution": "78a84baa16e3742cb45dd6d108682655ea5cef6d06e377506eb489a84bda9b8e",
+        "physical_netlist": "a5a9a76c34ae8952f2379d39f180f3634c9a05c9345652f2d81be8471a603e84"
+      }
+    },
+    {
+      "design": "iir8",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-iir8-20261201/iir8/flaxc",
+      "area_mm2": 0.47152,
+      "active_cells": 1608,
+      "load_cells": 601,
+      "full_transactions_per_corner": 4737,
+      "baseline_activity_power_uw": 186.42982999999998,
+      "physical_netlist_sha256": "7ae3533d678914d01d98a08bfd62ebb1c2838f28bacda51d491aed3c0363c016",
+      "power_uw": 184.52947999999998,
+      "dynamic_power_uw": 0.25366,
+      "leakage_power_uw": 184.27582,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "5ba288a5e0f8d6abb8b74d0518eb747be6a2916c421565a8229a000f263b4e1f",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "clear",
+          "load",
+          "update",
+          "hold"
+        ],
+        "measured_features": {
+          "clear": 16,
+          "load": 16,
+          "update": 16,
+          "hold": 16
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/iir8/flaxc/invocation-803e8a0e5d/results.json",
+      "workload_evidence_sha256": "2b9f0d9ea4802156c18c4a183a912500e879416291059d0278111bd87af74fc6",
+      "workload_hashes": {
+        "activity_evidence": "77ed1b3ea8a8e97154d17e13f10c173d8d458162db6a276bd424592db2f215c6",
+        "power_evidence": "968ae6006e101e9115e88efdeff15ef6c971874d45878b96f00b585b4112d182",
+        "attribution": "ae3510f3636cf86ebb0187ff3ff77e0be63f56923adcfed7760cdde42b30b836",
+        "physical_netlist": "7ae3533d678914d01d98a08bfd62ebb1c2838f28bacda51d491aed3c0363c016"
+      }
+    },
+    {
+      "design": "accumulator8",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-accumulator8-20261201/accumulator8/balsa-bundled-data",
+      "area_mm2": 0.20344,
+      "active_cells": 595,
+      "load_cells": 225,
+      "full_transactions_per_corner": 1153,
+      "baseline_activity_power_uw": 128.16563,
+      "physical_netlist_sha256": "887daf5c761eb67711bcb05b351b3278174b3ecb28d453f09beaed4dc2c11215",
+      "power_uw": 128.57492000000002,
+      "dynamic_power_uw": 0.29897999999999997,
+      "leakage_power_uw": 128.27594,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "000cdaf1ada81b5bb59721500f5d237801dd0860655ca7d2f3ef0dc46f43555d",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "clear",
+          "load",
+          "add",
+          "hold",
+          "add-wrap"
+        ],
+        "measured_features": {
+          "clear": 16,
+          "load": 16,
+          "add": 16,
+          "hold": 16,
+          "add-wrap": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/accumulator8/balsa-bundled-data/invocation-ddf66d358d/results.json",
+      "workload_evidence_sha256": "558642161f3e1f04c35c196c9ba05e6d33e694cb12eb0145ebc1cdcb6e64f16a",
+      "workload_hashes": {
+        "activity_evidence": "d51ac2eabca8d41a6ee6f7e77a849800788ca79958f94ed383453058075de4b7",
+        "power_evidence": "57a132bbea048771df7cd500888ce09b9b506b94d4b5d4ddd1d2944175a7a0b4",
+        "attribution": "69c5916df8855503759c8ba3af250d56c89b4548a9a3ef2a150998afe61b9407",
+        "physical_netlist": "887daf5c761eb67711bcb05b351b3278174b3ecb28d453f09beaed4dc2c11215"
+      }
+    },
+    {
+      "design": "accumulator8",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-accumulator8-20261201/accumulator8/balsa-dual-rail",
+      "area_mm2": 0.48424,
+      "active_cells": 1758,
+      "load_cells": 663,
+      "full_transactions_per_corner": 1153,
+      "baseline_activity_power_uw": 216.39001,
+      "physical_netlist_sha256": "4cdf1c64f2c9953b6d1aa8d148f5547f5fcc9435511b3b61ece6fb984834005c",
+      "power_uw": 216.44385,
+      "dynamic_power_uw": 0.28697,
+      "leakage_power_uw": 216.15688,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "000cdaf1ada81b5bb59721500f5d237801dd0860655ca7d2f3ef0dc46f43555d",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "clear",
+          "load",
+          "add",
+          "hold",
+          "add-wrap"
+        ],
+        "measured_features": {
+          "clear": 16,
+          "load": 16,
+          "add": 16,
+          "hold": 16,
+          "add-wrap": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/accumulator8/balsa-dual-rail/invocation-ff2c6c04a3/results.json",
+      "workload_evidence_sha256": "1112b930f118cc980ae97daba51be26683fc340af431a2e268b8dca41779fa99",
+      "workload_hashes": {
+        "activity_evidence": "fbd3ee70eb5c5f87d9f6068c6a9b3ff5a8ad8dfd745efa4c14e0c06297b114ac",
+        "power_evidence": "e439ed1baedb5656fb0887f120dc4a96e34c65e7c15615190b0df8c5249ef18e",
+        "attribution": "e9354bc24731f55c16549c01610a7567347e0a3faf605675bd17749ff18c892b",
+        "physical_netlist": "4cdf1c64f2c9953b6d1aa8d148f5547f5fcc9435511b3b61ece6fb984834005c"
+      }
+    },
+    {
+      "design": "accumulator8",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-accumulator8-20261201/accumulator8/flaxc",
+      "area_mm2": 0.66016,
+      "active_cells": 2296,
+      "load_cells": 848,
+      "full_transactions_per_corner": 1153,
+      "baseline_activity_power_uw": 261.22810000000004,
+      "physical_netlist_sha256": "13fa4cb356fe0f6c786c63917072f57e76a70416b8e270c969a55b8f5096e3fc",
+      "power_uw": 266.18036,
+      "dynamic_power_uw": 0.39068,
+      "leakage_power_uw": 265.78968,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "000cdaf1ada81b5bb59721500f5d237801dd0860655ca7d2f3ef0dc46f43555d",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "clear",
+          "load",
+          "add",
+          "hold",
+          "add-wrap"
+        ],
+        "measured_features": {
+          "clear": 16,
+          "load": 16,
+          "add": 16,
+          "hold": 16,
+          "add-wrap": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/accumulator8/flaxc/invocation-2ce6e11ca7/results.json",
+      "workload_evidence_sha256": "80bbfbfad3bcddb638459fc27eb07a3d793a92905a463bb429faf2972d052708",
+      "workload_hashes": {
+        "activity_evidence": "5b86e5b8802eab375814bd3dc4f5d3925cb483a3789d97fbe34abcfa4d5529d3",
+        "power_evidence": "95854552040ae7c3ecc027d1830310ddb3413cb8ab9f9627e647eebb39e0bb20",
+        "attribution": "0ea23f694b46ef62422beea79c17aee05e96ae0eb4972871600c459f32f5d9ea",
+        "physical_netlist": "13fa4cb356fe0f6c786c63917072f57e76a70416b8e270c969a55b8f5096e3fc"
+      }
+    },
+    {
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.45,
+      "run_relative": "runs/demos/reference-v2-count10b-20261201/count10b/balsa-bundled-data",
+      "area_mm2": 0.13592,
+      "active_cells": 479,
+      "load_cells": 190,
+      "full_transactions_per_corner": 1181,
+      "baseline_activity_power_uw": 51.67915,
+      "physical_netlist_sha256": "d35de61e26a9e1599ae936c64834a35bffb8dc86cdcc860df54aae677c929092",
+      "power_uw": 51.721419999999995,
+      "dynamic_power_uw": 0.2891,
+      "leakage_power_uw": 51.43232,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "0acbcbb133fa9d7de3702ff82d65f69d8c0e17d230cf1a864575de031fa49908",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "load",
+          "up",
+          "down",
+          "up-wrap",
+          "down-wrap"
+        ],
+        "measured_features": {
+          "load": 16,
+          "up": 24,
+          "up-wrap": 8,
+          "down": 24,
+          "down-wrap": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/count10b/balsa-bundled-data/invocation-dffb206e22/results.json",
+      "workload_evidence_sha256": "8301df291210a8171cdc83315f7a7d4bf56188ebeb46fdcd8546f85afd5c4288",
+      "workload_hashes": {
+        "activity_evidence": "7cd216242ef2423015c732cb883c37a5b11843537e261901889b314873431327",
+        "power_evidence": "5fcc97590e932f8d8ac3d1a389636d8525bb35bd1d4efa0576d791fd4302773f",
+        "attribution": "30386f9393ba3eed9b2137729d5a8c0a51da950bb4f5057cb4c61e107c96cebe",
+        "physical_netlist": "d35de61e26a9e1599ae936c64834a35bffb8dc86cdcc860df54aae677c929092"
+      }
+    },
+    {
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.45,
+      "run_relative": "runs/demos/reference-v2-count10b-20261201/count10b/balsa-dual-rail",
+      "area_mm2": 0.23744,
+      "active_cells": 856,
+      "load_cells": 328,
+      "full_transactions_per_corner": 1181,
+      "baseline_activity_power_uw": 95.50308,
+      "physical_netlist_sha256": "613a3facb95df1151c1c5ee3c86b264ee7f134227073ebda397ff26afbf544bd",
+      "power_uw": 95.50806000000001,
+      "dynamic_power_uw": 0.15302,
+      "leakage_power_uw": 95.35504,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "0acbcbb133fa9d7de3702ff82d65f69d8c0e17d230cf1a864575de031fa49908",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "load",
+          "up",
+          "down",
+          "up-wrap",
+          "down-wrap"
+        ],
+        "measured_features": {
+          "load": 16,
+          "up": 24,
+          "up-wrap": 8,
+          "down": 24,
+          "down-wrap": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/count10b/balsa-dual-rail/invocation-576777ac2c/results.json",
+      "workload_evidence_sha256": "8b2c29ce0c231f4e073e2869d3420d5106ef6b8d877effc8e03c6ac17e7fcbdc",
+      "workload_hashes": {
+        "activity_evidence": "bde816e3800b767ec7716535f39abd493d9f742b361a4049256788554ef7d145",
+        "power_evidence": "87df4d421e81bf937234435787e2168c16b3903b31a0fa5e32ab9ee6ae852755",
+        "attribution": "792e19986bbd17ef7c22189dab45517435122a7611215f0c09215b6330a15ca9",
+        "physical_netlist": "613a3facb95df1151c1c5ee3c86b264ee7f134227073ebda397ff26afbf544bd"
+      }
+    },
+    {
+      "design": "count10b",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.45,
+      "run_relative": "runs/demos/reference-v2-count10b-20261201/count10b/flaxc",
+      "area_mm2": 0.30664,
+      "active_cells": 1059,
+      "load_cells": 396,
+      "full_transactions_per_corner": 1181,
+      "baseline_activity_power_uw": 120.2027,
+      "physical_netlist_sha256": "592c7303a5e90524bb1720e04817f92c0568c8d5da18c11a2a990328204a66c8",
+      "power_uw": 117.85167000000001,
+      "dynamic_power_uw": 0.15348,
+      "leakage_power_uw": 117.69819,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "0acbcbb133fa9d7de3702ff82d65f69d8c0e17d230cf1a864575de031fa49908",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "load",
+          "up",
+          "down",
+          "up-wrap",
+          "down-wrap"
+        ],
+        "measured_features": {
+          "load": 16,
+          "up": 24,
+          "up-wrap": 8,
+          "down": 24,
+          "down-wrap": 8
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/count10b/flaxc/invocation-d0d6f1033b/results.json",
+      "workload_evidence_sha256": "8050627e4c9e4147faede499e7dba4590888e6d9efda348607c5fb0516ee55a6",
+      "workload_hashes": {
+        "activity_evidence": "431aff2ccfbe4fbc1132a252014f84b7c2adc282e121c5b8989a64a96cbef55f",
+        "power_evidence": "6ca9a34193d9a00deb4efa271465ae1931982bcbebbaedd0f39acea176607e0a",
+        "attribution": "f0131aab0acb79ee92619f986465be8f34fcd6430b904b535dbb939167e3a287",
+        "physical_netlist": "592c7303a5e90524bb1720e04817f92c0568c8d5da18c11a2a990328204a66c8"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/pingpong-load-rebuild-20261201/pingpong/balsa-bundled-data",
+      "area_mm2": 0.15832,
+      "active_cells": 441,
+      "load_cells": 172,
+      "full_transactions_per_corner": 288,
+      "baseline_activity_power_uw": 107.24686,
+      "physical_netlist_sha256": "0e5c14300451e6198cdb45fcf591847b84f7e01214d55d1698cf81db147bd698",
+      "power_uw": 107.72226,
+      "dynamic_power_uw": 0.32191000000000003,
+      "leakage_power_uw": 107.40035,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/pingpong/balsa-bundled-data/invocation-e610d58259/results.json",
+      "workload_evidence_sha256": "5c154d39c0940f741e4937f39eedbf9456a501ef799c470b7b05dfe8d78945cd",
+      "workload_hashes": {
+        "activity_evidence": "05bc6c0f6ff37a21b2a3bc31266f1c04bcecdf7492913a16654088b5ee04d4b2",
+        "power_evidence": "744583b1168dd4bbeb7cd5f06656edf5e0d6a8e31b66f7874f72396efed1ca8d",
+        "attribution": "7d434839fca46b04376d60c5d5e664b26f5c0c8cf5590bcc572859372b0dbe94",
+        "physical_netlist": "0e5c14300451e6198cdb45fcf591847b84f7e01214d55d1698cf81db147bd698"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/pingpong-load-rebuild-20261201/pingpong/balsa-dual-rail",
+      "area_mm2": 0.28784,
+      "active_cells": 1035,
+      "load_cells": 401,
+      "full_transactions_per_corner": 288,
+      "baseline_activity_power_uw": 118.09411999999999,
+      "physical_netlist_sha256": "161943e871f744e95c91d53bf0196996fcf0be9bd27e00b4f59accc2ffacdc34",
+      "power_uw": 118.09643000000001,
+      "dynamic_power_uw": 0.33746,
+      "leakage_power_uw": 117.75897,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/pingpong/balsa-dual-rail/invocation-358d3f81d0/results.json",
+      "workload_evidence_sha256": "4c7bb873df2a7e611a979bcfb7c43f0a9dc107163b8336ad8d47088ff9f60a32",
+      "workload_hashes": {
+        "activity_evidence": "0a678fe3433370c46dd65a9d98160d73b119dc0c07dd69ab2e6c8ef7f6d0c9c9",
+        "power_evidence": "c287705cea4ffde6fdcd98caf6db0d9a50702334101f15225de15b4353aeb474",
+        "attribution": "05c7827ff5d9ee353baac955d66675dad204dcaf5bcbef9edffb99d66bcb2a8b",
+        "physical_netlist": "161943e871f744e95c91d53bf0196996fcf0be9bd27e00b4f59accc2ffacdc34"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/pingpong-load-rebuild-20261201/pingpong/flaxc",
+      "area_mm2": 0.27944,
+      "active_cells": 980,
+      "load_cells": 366,
+      "full_transactions_per_corner": 288,
+      "baseline_activity_power_uw": 103.51332000000001,
+      "physical_netlist_sha256": "574109f03038490a91d3cd6cc0180ef4af77e43dc6161fc9a9fe94169404f686",
+      "power_uw": 103.82329999999999,
+      "dynamic_power_uw": 0.29412,
+      "leakage_power_uw": 103.52918,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/pingpong/flaxc/invocation-530918b9ae/results.json",
+      "workload_evidence_sha256": "613b0fc71cb07f9c8f3fbd081f98fe3e050efe46b39726605ef32727eb26e880",
+      "workload_hashes": {
+        "activity_evidence": "11094a5e4cc44289abe5bc27a4d80775e2a89dea0b5badc0263be3c9bd8ff15b",
+        "power_evidence": "e3de23a2f47dfb820ab0f95428047b711a97006941c3901f195e0edcdcff1c25",
+        "attribution": "698a370dcc8529446d302af05050f36cd5d34619f938c4053abefb6e46c1b58b",
+        "physical_netlist": "574109f03038490a91d3cd6cc0180ef4af77e43dc6161fc9a9fe94169404f686"
+      }
+    },
+    {
+      "design": "decision_tree8",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-decision_tree8-20261201/decision_tree8/balsa-bundled-data",
+      "area_mm2": 0.38872,
+      "active_cells": 1280,
+      "load_cells": 428,
+      "full_transactions_per_corner": 1984,
+      "baseline_activity_power_uw": 155.29144,
+      "physical_netlist_sha256": "6eed33cb38709fbe47cb4ff26d15f562df66b04fa4ad0df9ee0cf30b84f75390",
+      "power_uw": 155.48896000000002,
+      "dynamic_power_uw": 0.40939,
+      "leakage_power_uw": 155.07956000000001,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "9e9ada2b532951213a0aaa6c30d7a0295994c7642dacb1c8a294434efd2e2d81",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 8,
+        "measured_transactions": 64,
+        "required_features": [
+          "leaf-1",
+          "leaf-2",
+          "leaf-3",
+          "leaf-4",
+          "leaf-5",
+          "leaf-6",
+          "leaf-7",
+          "leaf-8"
+        ],
+        "measured_features": {
+          "leaf-1": 13,
+          "leaf-2": 6,
+          "leaf-3": 13,
+          "leaf-8": 6,
+          "leaf-5": 5,
+          "leaf-7": 8,
+          "leaf-4": 8,
+          "leaf-6": 5
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/decision_tree8/balsa-bundled-data/invocation-8ab33f7853/results.json",
+      "workload_evidence_sha256": "fd5eef9a3c37c9f6f3c81e0a837e3e2ae3306e65e0c18df564919060571037fb",
+      "workload_hashes": {
+        "activity_evidence": "1be239ac9342e56e0d42c4a9adb25671a893c63bae0d384e72bafff7ce576b26",
+        "power_evidence": "124271a3b44961d539ce7ebeec3f1380a073c9a4942ddae9ab9bc8397998b82a",
+        "attribution": "9ad67899a47ec6af58e90942286d45b1cfb77303dcb383a34d1791a084ceaf78",
+        "physical_netlist": "6eed33cb38709fbe47cb4ff26d15f562df66b04fa4ad0df9ee0cf30b84f75390"
+      }
+    },
+    {
+      "design": "decision_tree8",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-decision_tree8-20261201/decision_tree8/balsa-dual-rail",
+      "area_mm2": 1.35584,
+      "active_cells": 4692,
+      "load_cells": 1680,
+      "full_transactions_per_corner": 1984,
+      "baseline_activity_power_uw": 582.6327600000001,
+      "physical_netlist_sha256": "e4e9dee2666400d064aa94866f77f2bbf65e99a77f4ebfba641080200f1c0e31",
+      "power_uw": 582.95896,
+      "dynamic_power_uw": 0.67144,
+      "leakage_power_uw": 582.28752,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "9e9ada2b532951213a0aaa6c30d7a0295994c7642dacb1c8a294434efd2e2d81",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 8,
+        "measured_transactions": 64,
+        "required_features": [
+          "leaf-1",
+          "leaf-2",
+          "leaf-3",
+          "leaf-4",
+          "leaf-5",
+          "leaf-6",
+          "leaf-7",
+          "leaf-8"
+        ],
+        "measured_features": {
+          "leaf-1": 13,
+          "leaf-2": 6,
+          "leaf-3": 13,
+          "leaf-8": 6,
+          "leaf-5": 5,
+          "leaf-7": 8,
+          "leaf-4": 8,
+          "leaf-6": 5
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/decision_tree8/balsa-dual-rail/invocation-927e7aa2ad/results.json",
+      "workload_evidence_sha256": "92a902b2f52061910066f9359ccbd450aac4fa823fcdd3e252dac80da755fe34",
+      "workload_hashes": {
+        "activity_evidence": "e5a12178f5db4f1bcb8b8e99e8f27f1d9654af838fb6cefbd4e00db8df286ad9",
+        "power_evidence": "514fdc2da3e185fc169d56c698c202b389bc253e0ed3b5f1069dce66162d699f",
+        "attribution": "36b89e178b4ca31c70b23a859cadafda8f8b9bfe43d599ea28c1db895cafe086",
+        "physical_netlist": "e4e9dee2666400d064aa94866f77f2bbf65e99a77f4ebfba641080200f1c0e31"
+      }
+    },
+    {
+      "design": "decision_tree8",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-decision_tree8-20261201/decision_tree8/flaxc",
+      "area_mm2": 0.42304,
+      "active_cells": 1495,
+      "load_cells": 586,
+      "full_transactions_per_corner": 1984,
+      "baseline_activity_power_uw": 163.14767,
+      "physical_netlist_sha256": "a9ca9a4ec6fc8b403b49ebe5d392f11b2360519c3cff9b58cf8d851d537e56ea",
+      "power_uw": 163.73583,
+      "dynamic_power_uw": 0.31609,
+      "leakage_power_uw": 163.41974000000002,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "9e9ada2b532951213a0aaa6c30d7a0295994c7642dacb1c8a294434efd2e2d81",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 8,
+        "measured_transactions": 64,
+        "required_features": [
+          "leaf-1",
+          "leaf-2",
+          "leaf-3",
+          "leaf-4",
+          "leaf-5",
+          "leaf-6",
+          "leaf-7",
+          "leaf-8"
+        ],
+        "measured_features": {
+          "leaf-1": 13,
+          "leaf-2": 6,
+          "leaf-3": 13,
+          "leaf-8": 6,
+          "leaf-5": 5,
+          "leaf-7": 8,
+          "leaf-4": 8,
+          "leaf-6": 5
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/decision_tree8/flaxc/invocation-f6a5ab1f30/results.json",
+      "workload_evidence_sha256": "942f7272c1a41f158b4c7195515cdbc501b24a346e19b9f7beba37f4d8f877da",
+      "workload_hashes": {
+        "activity_evidence": "792b47b45609396d140b45ce7292aecf2f0dadd93120be840092db123261fee0",
+        "power_evidence": "2bdb3a38087d3a59b5150d3c9566e6c1f8804cb4d11c18d004466bdc78b533de",
+        "attribution": "e379f77909cff9a4375c8fb924a7dfba8faecbdfea97479f8233ee9e6c6da4e6",
+        "physical_netlist": "a9ca9a4ec6fc8b403b49ebe5d392f11b2360519c3cff9b58cf8d851d537e56ea"
+      }
+    },
+    {
+      "design": "alu8",
+      "backend": "balsa-bundled-data",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "alu8",
+      "backend": "balsa-dual-rail",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "alu8",
+      "backend": "flaxc",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-bundled-data",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-dual-rail",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "gcd8",
+      "backend": "flaxc",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "quadratic",
+      "backend": "balsa-bundled-data",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "quadratic",
+      "backend": "balsa-dual-rail",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "quadratic",
+      "backend": "flaxc",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-bundled-data",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-dual-rail",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "flaxc",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "cubic",
+      "backend": "balsa-bundled-data",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "cubic",
+      "backend": "balsa-dual-rail",
+      "status": "PENDING",
+      "utilization": 0.5
+    },
+    {
+      "design": "cubic",
+      "backend": "flaxc",
+      "status": "PENDING",
+      "utilization": 0.5
+    }
+  ],
+  "updated_at": "2026-12-01T19:13:33.915545+00:00",
+  "current_action": "alu8 physical/full replay"
+}
