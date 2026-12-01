@@ -1,0 +1,11 @@
+id,group,design,backend,profile,eval_style,utilization,source_variable_bits,initial_mapped_cells,active_cells,area_mm2,total_power_uw,modeled_energy_nj_per_operation,load_cells,delay_cells,status
+pingpong-balsa-bundled-data,pingpong-corrected,pingpong,balsa-bundled-data,preset,,0.5,24,199,467,0.16264,108.47368999999999,13.013419590790132,196,48,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+pingpong-balsa-dual-rail,pingpong-corrected,pingpong,balsa-dual-rail,preset,,0.5,24,607,1122,0.30128,143.16131000000004,17.12758129590113,488,0,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+pingpong-flaxc,pingpong-corrected,pingpong,flaxc,preset,dr,0.5,24,578,1055,0.27944,139.93292,19.54743331004773,441,0,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+counter-sequential-balsa-bundled-data,counter-source,count10b,balsa-bundled-data,sequential-self-update,,0.45,20,330,669,0.1944,83.71808,9.447947585584204,289,96,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+counter-scratch-balsa-bundled-data,counter-source,count10b,balsa-bundled-data,scratch-parallel,,0.45,10,260,508,0.14352,54.0088,6.31436831476498,207,48,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+counter-sequential-balsa-dual-rail,counter-source,count10b,balsa-dual-rail,sequential-self-update,,0.45,20,622,1127,0.29928,139.83611000000002,15.995649432010488,483,0,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+counter-scratch-balsa-dual-rail,counter-source,count10b,balsa-dual-rail,scratch-parallel,,0.45,10,530,985,0.26208,124.03786999999998,14.848258061418576,430,0,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+counter-sequential-flaxc,counter-source,count10b,flaxc,sequential-self-update,dr,0.45,22,636,1114,0.30664,147.04402000000002,19.555019882665285,451,0,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+counter-scratch-flaxc,counter-source,count10b,flaxc,scratch-parallel,dr,0.45,14,564,1005,0.28032,133.56071,17.4014921207038,417,0,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED
+pingpong-flaxc-dims,indication-style,pingpong,flaxc,same-source-dims,dims,0.5,24,1010,1957,0.50984,280.12026000000003,43.662696838571804,872,0,VERIFIED_WITH_CLAMPING_POWER_ESTIMATED

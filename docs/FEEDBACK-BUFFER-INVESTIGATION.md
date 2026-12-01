@@ -1,5 +1,10 @@
 # Feedback-buffer investigation — December 1, 2026
 
+This records the initial diagnostic phase. The subsequent
+[physical qualification](FEEDBACK-CUTS-QUALIFICATION.md) and
+[controlled methodology study](../published-results/methodology-2026-12-01/README.md)
+complete the small-circuit experiments below without changing the historical data.
+
 **Confirmed root cause:** the shared Genus script removes automatic timing-loop
 breakers **before** generating timing reports. The next `report_timing` command
 recreates loop breakers, which are subsequently exported as mapped library

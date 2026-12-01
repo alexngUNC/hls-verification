@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from execution import execute, checked_tool_log, assert_no_native_job, verified_utilization, lock_directory
+from execution import execute, checked_tool_log, assert_no_native_job, verified_utilization, verified_feedback_handoff, lock_directory
 from power import validate_evidence
 from recover_completion import validate_recovery
 from timing import StageTimings, invocation_id
@@ -79,6 +79,7 @@ def main():
             if exitfile.exists():
                 if exitfile.read_text().strip()!='0':raise ValueError('Previous tool attempt failed; preserve it and prepare a fresh run')
                 checked_tool_log(log)
+                if tool=='genus':verified_feedback_handoff(run)
                 if tool=='innovus':check_apr()
                 print('REUSE physical stage',tool,flush=True);continue
             if recovered:
@@ -96,6 +97,7 @@ def main():
             exitfile.write_text(str(result['exit_code'])+'\n')
             if result['exit_code']:raise SystemExit(result['exit_code'])
             checked_tool_log(log)
+            if tool=='genus':verified_feedback_handoff(run)
             if tool=='innovus':check_apr()
     if a.through=='apr':return
     for corner in ('typical','slow','fast'):verify('route',corner)

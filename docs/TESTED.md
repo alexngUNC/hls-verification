@@ -65,3 +65,23 @@ native execution durations where available. Unknown older generation durations
 remained blank. Reports preserve separate invocation history; no old timing was
 silently relabeled as new work. The unit/checker suite now has 40 passing tests,
 including failed/interrupted stages, missing timings, and resume history.
+# December 1 controlled methodology follow-up
+
+The [controlled study](../published-results/methodology-2026-12-01/README.md)
+adds ten accepted cases: corrected pingpong in all three flows, six counter
+source controls at 45% utilization with matched explicit initialization, and
+same-source FlaxC DIMS pingpong. Each passes native checks, full three-corner
+routed replay, checked activity and modeled power gates. Sources, maps, all
+three library views, constraints and result evidence are revalidated by the
+methodology collector. Negative-delay clamping remains accepted, with physical
+input arcs at new timing cuts explicitly checked in routed SDF.
+
+The original 50% FlaxC counter and one generic-cleanup retry failed geometry;
+both remain failed. No power was accepted from them. The successful 45% retry
+is separately labeled. Default `legacy` remains available; the new candidate
+has not been rerun across all eleven presets. No compiler repository changed.
+
+The dependency-free checks now total 50 passing tests (32 public-flow tests and
+18 common tests). A completed DIMS case also resumed successfully with every
+stage labeled REUSED and no new EDA execution. Curated plots are generated with
+the installed matplotlib 3.7.1 using one numerical-library thread.

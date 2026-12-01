@@ -109,6 +109,7 @@ def read_json(file):
 
 
 def summarize(run,backend,code):
+    config=read_json(run/'configuration.json') or {}
     structural=read_json(run/'verification/abstract/evidence.json')
     audit=read_json(run/'out/electrical.json')
     corners={c:read_json(run/'verification'/('route-'+c)/'evidence.json') for c in ('typical','slow','fast')}
@@ -117,6 +118,9 @@ def summarize(run,backend,code):
     log=run/'verification/abstract/console.log'
     events=re.findall(r'^EVENT (\d+) ([\d.]+) ([\d.]+) ([\d.]+)$',log.read_text(),re.M)[:3] if log.exists() else []
     return {'backend':backend,'exit_code':code,'source_generated':(run/'configuration.json').exists(),
+            'source_variant':Path(config['source_override']).name if config.get('source_override') else 'preset',
+            'source_sha256':config.get('source_sha256'),'initial_utilization':config.get('initial_utilization'),
+            'flaxc_eval_style':config.get('flaxc_eval_style','dr') if backend=='flaxc' else None,
             'structural':'PASS' if structural and structural['status']=='PASS' else 'FAIL' if structural else 'NOT RUN',
             'transactions':structural['transactions'] if structural else None,
             'native_physical':'PASS' if audit and audit['accepted_for_requested_purpose'] else 'FAIL' if audit else 'NOT RUN',
@@ -137,12 +141,14 @@ def write_summary(batch,summary):
         (history/(summary['timing']['invocation_id']+'.json')).write_text(json.dumps(summary,indent=2)+'\n')
     lines=['# Demo result','',summary['status'],'',
            'Design: '+summary['design']+'; requested stage: '+summary['through']+'.',
-           'Timing policy: '+summary['timing_model']+'. Power is modeled; this is not analog/timing/bending signoff.','',
+           'Timing policy: '+summary['timing_model']+'. Power is modeled; this is not analog/timing/bending signoff.',
+           'Feedback handoff policy: '+summary.get('feedback_policy','legacy')+'. Placement: '+summary.get('placement_policy','hierarchy-guides')+'.','',
            '| Flow | Structural | Native physical | Typical /slow /fast routed | Power |',
            '| --- | --- | --- | --- | --- |']
     for r in summary['results']:
         lines.append('| '+' | '.join([r['backend'],r['structural'],r['native_physical'],' / '.join(r['routed'].values()),r['power']+(f" ({r['power_uw']:.3f} µW)" if r['power_uw'] is not None else '')])+' |')
-    lines+=['','Structural PASS means exact expected values/count/order plus protocol, stability, illegal/unknown rail and timeout checks. Routed PASS additionally requires complete SDF/available timing-check annotation and no detected timing violations. Finite tests are not formal proof.','',
+    lines+=['','Sources and initial utilization: '+', '.join(r['backend']+' = '+r.get('source_variant','preset')+' / '+str(r.get('initial_utilization','unknown'))+(' / eval '+r['flaxc_eval_style'] if r.get('flaxc_eval_style') else '') for r in summary['results'])+'.',
+            '', 'Structural PASS means exact expected values/count/order plus protocol, stability, illegal/unknown rail and timeout checks. Routed PASS additionally requires complete SDF/available timing-check annotation and no detected timing violations. Finite tests are not formal proof.','',
             'NOT RUN is not a pass. Compile/netlist generation alone is not a functional result.']
     if summary.get('timing'):
         t=summary['timing']
@@ -173,9 +179,15 @@ def demo(a):
     start=time.perf_counter();started_at=utc_now();timing_id=invocation_id()
     terminal=Terminal(a.color)
     backends=flows(a.flows);data=registry()
+    if a.flaxc_source and 'flaxc' not in backends:raise ValueError('--flaxc-source requires the flaxc flow')
+    if a.balsa_source and not any(b!='flaxc' for b in backends):raise ValueError('--balsa-source requires a Balsa flow')
+    if a.flaxc_eval_style!='dr' and 'flaxc' not in backends:raise ValueError('--flaxc-eval-style requires the flaxc flow')
     if a.design not in data:raise ValueError('Unknown preset; run scripts/demo --list')
     terminal.heading('HLS verification demo')
     terminal.line(f"  Design  {a.design}    Stage  {a.through}    Flows  {len(backends)}    Core limit  {a.cpus}")
+    terminal.line('  Feedback handoff policy  '+a.feedback_policy)
+    terminal.line('  Placement policy         '+a.placement_policy)
+    if 'flaxc' in backends:terminal.line('  FlaxC evaluation style   '+a.flaxc_eval_style)
     if not show_checks(requirements(backends,a.through,a.design),terminal,verbose=False):return 2
     run_id=a.run_id or datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6]
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*',run_id):raise ValueError('Invalid run ID')
@@ -187,6 +199,15 @@ def demo(a):
               'design_sha256':sha(ROOT/'designs'/a.design/'design.json'),
               'source_hashes':{d[k]:sha(ROOT/d[k]) for k in ('balsa_source','flaxc_source','vectors')},
               'compiler_pins':json.loads((ROOT/'toolchains.lock.json').read_text())}
+    if a.feedback_policy != 'legacy':contract['feedback_policy']=a.feedback_policy
+    if a.flaxc_eval_style!='dr':contract['flaxc_eval_style']=a.flaxc_eval_style
+    if a.placement_policy!='hierarchy-guides':contract['placement_policy']=a.placement_policy
+    if a.flaxc_source:
+        override=a.flaxc_source.resolve()
+        contract['flaxc_source_override']={'path':str(override),'sha256':sha(override)}
+    if a.balsa_source:
+        override=a.balsa_source.resolve()
+        contract['balsa_source_override']={'path':str(override),'sha256':sha(override)}
     if a.resume and read_json(batch/'manifest.json')!=contract:raise ValueError('Inputs/configuration changed; choose a fresh run')
     batch.mkdir(parents=True,exist_ok=True)
     (batch/'manifest.json').write_text(json.dumps(contract,indent=2)+'\n')
@@ -198,7 +219,7 @@ def demo(a):
     setup_seconds=time.perf_counter()-start
     report_seconds=None
     def timed_summary(status):
-        return {'design':a.design,'through':a.through,'timing_model':a.timing_model,'status':status,'results':results,
+        return {'design':a.design,'through':a.through,'timing_model':a.timing_model,'feedback_policy':a.feedback_policy,'placement_policy':a.placement_policy,'status':status,'results':results,
                 'timing':{'invocation_id':timing_id,'started_at':started_at,
                           'finished_at':utc_now() if status!='IN PROGRESS' else None,
                           'elapsed_wall_seconds':time.perf_counter()-start,'setup_wall_seconds':setup_seconds,
@@ -216,7 +237,10 @@ def demo(a):
         with generation.stage('generation',reused=reused,execution_record=run/'prepare.execution.json') as record:
             if not reused:
                 args=['--flaxc',os.environ.get('FLAXC',str(ROOT/'build/flaxc/flaxc'))] if backend=='flaxc' else ['--balsa-repo',str(ROOT/'third_party/balsa')]
-                cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization)]+args
+                if backend=='flaxc' and a.flaxc_source:args+=['--flaxc-source',str(a.flaxc_source.resolve())]
+                if backend=='flaxc':args+=['--flaxc-eval-style',a.flaxc_eval_style]
+                if backend!='flaxc' and a.balsa_source:args+=['--balsa-source',str(a.balsa_source.resolve())]
+                cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization),'--feedback-policy',a.feedback_policy,'--placement-policy',a.placement_policy]+args
                 run.parent.mkdir(parents=True,exist_ok=True)
                 # The preparer owns creation of its run directory; place its console
                 # log alongside it so partial compile failures remain reviewable.
@@ -275,6 +299,11 @@ def main():
             p.add_argument('--cpus',type=int,choices=[1,2,3,4],default=1)
             p.add_argument('--utilization',type=float,default=.50)
             p.add_argument('--timing-model',choices=['clamped','strict'],default='clamped')
+            p.add_argument('--feedback-policy',choices=['legacy','explicit-cuts'],default='legacy',help='Opt-in explicit timing cuts replacing automatic feedback buffers')
+            p.add_argument('--flaxc-source',type=Path,help='Explicit source variant; retains the preset contract and oracle')
+            p.add_argument('--balsa-source',type=Path,help='Explicit Balsa source variant; retains the preset contract and oracle')
+            p.add_argument('--flaxc-eval-style',choices=['dr','dims'],default='dr',help='FlaxC datapath indication style; independent of physical feedback policy')
+            p.add_argument('--placement-policy',choices=['hierarchy-guides','ungrouped'],default='hierarchy-guides',help='Keep historical visual hierarchy columns or remove placement-guide constraints')
             p.add_argument('--waves',action='store_true');p.add_argument('--run-id');p.add_argument('--resume',action='store_true')
     a=parser.parse_args()
     try:

@@ -1,9 +1,10 @@
 # ============================================================================
 # constraints.sdc  -- shared by Genus (synthesis) and Innovus (P&R via MMMC)
 #
-# Target: flaxc output (quasi-delay-insensitive, dual-rail, 4-phase). The
-# design has NO clock: every channel carries its own completion (x_t/x_f rails
-# + x_a acknowledge). Timing assumptions TA1/TA2/TA4/TA5 in spec section 13
+# Shared target: clockless four-phase circuits, using dual-rail completion or
+# bundled data/control according to the backend. The selected indication style
+# still matters: FlaxC DR carries an internal-settling assumption. Rails alone
+# do not establish whole-circuit delay insensitivity. TA1/TA2/TA4/TA5 in spec 13
 # still apply, especially after state-cell decomposition. There is no global
 # clock period to constrain, and the
 # old create_clock / set_input_delay / set_output_delay are gone. What the

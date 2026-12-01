@@ -95,6 +95,20 @@ Real connected loading, slew, capacitance, geometry and unknown classifications
 are still checked. `--through apr` stops before routed simulation and power.
 See [verification and metric meanings](docs/VALIDATION.md).
 
+An opt-in synthesis candidate replaces automatic timing-loop buffers with
+explicit analysis cuts at their surviving sink pins:
+
+```bash
+./scripts/demo pingpong --flows all --through power --cpus 2 \
+  --feedback-policy explicit-cuts --run-id pingpong-explicit-cuts
+```
+
+The default `legacy` policy preserves the reference flow. Policies are recorded
+in reports and frozen into the run configuration; changing policy requires a
+fresh run. Explicit cuts do not remove functional feedback, and do not qualify
+asynchronous timing assumptions. See the [candidate qualification record](docs/FEEDBACK-CUTS-QUALIFICATION.md)
+for the tested circuits, limitations and comparison results.
+
 ## Presets and adding designs
 
 `designs/<name>/` contains both language sources, deterministic expected vectors,
@@ -119,6 +133,11 @@ differ in several presets; this is not an intrinsic language-efficiency ranking.
 For a short overview, see [why the physical results differ](docs/PHYSICAL-DIFFERENCES-SUMMARY.md).
 The [feedback-buffer investigation](docs/FEEDBACK-BUFFER-INVESTIGATION.md)
 tracks the follow-up on synthesis overhead separately from the reference results.
+The [December 1 controlled study](published-results/methodology-2026-12-01/README.md)
+adds ten accepted cases separating flow artifacts, counter source profiles and
+FlaxC DR/DIMS indication methods, with reproduction commands and plots.
+The [investigation checkpoint](docs/INVESTIGATION-CHECKPOINT.md) records unresolved
+assumptions and the next controlled experiments for a future agent.
 
 Fresh runs live under ignored `runs/demos/<id>/`. Choose `--run-id my-demo` for
 a memorable name; `--resume` reuses a compatible existing run with the same ID.

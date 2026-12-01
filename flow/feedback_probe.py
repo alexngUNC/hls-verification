@@ -39,6 +39,8 @@ def main():
     parser.add_argument('circuit')
     parser.add_argument('backend', choices=['flaxc', 'balsa-dual-rail', 'balsa-bundled-data'])
     parser.add_argument('--run', type=Path, required=True)
+    parser.add_argument('--explicit-cuts', action='store_true',
+                        help='Experiment with explicit timing cuts instead of physical loop breakers')
     args = parser.parse_args()
     run = args.run.resolve()
     if run.exists():
@@ -70,7 +72,9 @@ def main():
         changes = [
             ('syn_opt\n', 'syn_opt\n' + PROBE + '\nhls_feedback_probe before_cleanup\n'),
             ('catch { remove_cdn_loop_breaker }',
-             'remove_cdn_loop_breaker\nhls_feedback_probe after_cleanup'),
+             ('source [file join $FLX_FLOW_DIR feedback_handoff.tcl]\nhls_stabilize_feedback'
+              if args.explicit_cuts else 'remove_cdn_loop_breaker') +
+             '\nhls_feedback_probe after_cleanup'),
             ('report_timing -nworst 10 > $OUT/${TOP}_syn_timing.rpt',
              'report_timing -nworst 10 > $OUT/${TOP}_syn_timing.rpt\n'
              'hls_feedback_probe after_report_timing'),
@@ -101,6 +105,7 @@ def main():
             'probe_script_sha256': sha(Path(__file__)),
             'configuration_sha256': sha(run / 'configuration.json'),
             'cpus': 1,
+            'explicit_feedback_cuts': args.explicit_cuts,
         }, indent=2) + '\n')
         os.environ['FLX_CPUS'] = '1'
         result = execute(['genus', '-batch', '-files', 'genus-entry.tcl'], run,

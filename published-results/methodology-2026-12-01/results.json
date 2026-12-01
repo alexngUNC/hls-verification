@@ -1,0 +1,530 @@
+{
+  "scope": "Controlled finite verification with clamping; modeled power; not formal/timing/analog signoff",
+  "producer_sha256": "70e13a92b0c98fbf20ca4a07b3e33e6bc3786128ba8cee3b69675b83f3ed09ee",
+  "cases_manifest_sha256": "20de1612ba9c7663a99cb0664ca3f258071afecb2543287417ebd326407994a2",
+  "area_library_sha256": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+  "preserved_failures": [
+    {
+      "run": "runs/demos/count10b-explicit-cuts-20261201/count10b/flaxc",
+      "status": "FAIL",
+      "reason": "one MT1 short at 50% utilization; no routed/power pass"
+    },
+    {
+      "run": "runs/demos/count10b-explicit-cuts-drc-20261201/count10b/flaxc",
+      "status": "FAIL",
+      "reason": "same short after one generic global cleanup; no routed/power pass"
+    }
+  ],
+  "cases": [
+    {
+      "id": "pingpong-balsa-bundled-data",
+      "group": "pingpong-corrected",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "profile": "preset",
+      "eval_style": null,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 199,
+      "active_cells": 467,
+      "area_mm2": 0.16264,
+      "total_power_uw": 108.47368999999999,
+      "modeled_energy_nj_per_operation": 13.013419590790132,
+      "load_cells": 196,
+      "delay_cells": 48,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 30,
+          "area_mm2": 0.008480000000000003
+        },
+        "Ordinary drive buffers": {
+          "cells": 39,
+          "area_mm2": 0.012480000000000012
+        },
+        "Dedicated loads": {
+          "cells": 196,
+          "area_mm2": 0.04352000000000009
+        },
+        "Protected delays": {
+          "cells": 48,
+          "area_mm2": 0.0192
+        },
+        "Remaining active": {
+          "cells": 154,
+          "area_mm2": 0.07895999999999995
+        }
+      },
+      "run_relative": "runs/demos/pingpong-explicit-cuts-20261201/pingpong/balsa-bundled-data",
+      "hashes": {
+        "configuration": "3ce1efb689ecc19ee66f4eebadbcfb7fdb812e3314cd56c897ce372610b62378",
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "ba39a0cd13efeafa4e5900f45f1d4154a75f8cbf977b9a8a7b6080bf54fbb12b",
+        "routed_netlist": "46e1dde15fb74a0bdaeb8fa3fd2de2fad5b174800c4b8ce8c2ebff9fe8c51aca",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11"
+      }
+    },
+    {
+      "id": "pingpong-balsa-dual-rail",
+      "group": "pingpong-corrected",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "profile": "preset",
+      "eval_style": null,
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 607,
+      "active_cells": 1122,
+      "area_mm2": 0.30128,
+      "total_power_uw": 143.16131000000004,
+      "modeled_energy_nj_per_operation": 17.12758129590113,
+      "load_cells": 488,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 350,
+          "area_mm2": 0.09823999999999934
+        },
+        "Ordinary drive buffers": {
+          "cells": 22,
+          "area_mm2": 0.00704
+        },
+        "Dedicated loads": {
+          "cells": 488,
+          "area_mm2": 0.10783999999999913
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 262,
+          "area_mm2": 0.08815999999999968
+        }
+      },
+      "run_relative": "runs/demos/pingpong-explicit-cuts-20261201/pingpong/balsa-dual-rail",
+      "hashes": {
+        "configuration": "905c7fdc2ce7d442a319348af994241402c703f60d874b610515ff5fc9c48509",
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "a87bb218f68664f3a4f448ab2ad34e2bed1ba8af6c31ea9da074b9be3b381de8",
+        "routed_netlist": "edb56d20e4ba69b0ab632a1822b345cfb3cae6a5a2ad07564536bc65637523c7",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11"
+      }
+    },
+    {
+      "id": "pingpong-flaxc",
+      "group": "pingpong-corrected",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "profile": "preset",
+      "eval_style": "dr",
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 578,
+      "active_cells": 1055,
+      "area_mm2": 0.27944,
+      "total_power_uw": 139.93292,
+      "modeled_energy_nj_per_operation": 19.54743331004773,
+      "load_cells": 441,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 300,
+          "area_mm2": 0.08999999999999969
+        },
+        "Ordinary drive buffers": {
+          "cells": 36,
+          "area_mm2": 0.01152000000000001
+        },
+        "Dedicated loads": {
+          "cells": 441,
+          "area_mm2": 0.08479999999999946
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 278,
+          "area_mm2": 0.09311999999999969
+        }
+      },
+      "run_relative": "runs/demos/pingpong-explicit-cuts-20261201/pingpong/flaxc",
+      "hashes": {
+        "configuration": "51a555e1a855ce2a8fa342c27b369a7fbfc15e1f667cf2febe58d5f940bd5121",
+        "source": "c36f6c11c595627726a278980d206f0fe9157aa417e1277cb2c90ac2c19e6ef8",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "55ebafefc371b27e795946f00df9aad325b6c8c65c425a26c584169f24c99a4f",
+        "routed_netlist": "8fef7b447e2b0d33b375a67f767ea647370e9fc67bbd6353830359c86553f929",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11"
+      }
+    },
+    {
+      "id": "counter-sequential-balsa-bundled-data",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "profile": "sequential-self-update",
+      "eval_style": null,
+      "utilization": 0.45,
+      "source_variable_bits": 20,
+      "initial_mapped_cells": 330,
+      "active_cells": 669,
+      "area_mm2": 0.1944,
+      "total_power_uw": 83.71808,
+      "modeled_energy_nj_per_operation": 9.447947585584204,
+      "load_cells": 289,
+      "delay_cells": 96,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 46,
+          "area_mm2": 0.012240000000000004
+        },
+        "Ordinary drive buffers": {
+          "cells": 17,
+          "area_mm2": 0.00544
+        },
+        "Dedicated loads": {
+          "cells": 289,
+          "area_mm2": 0.05872000000000013
+        },
+        "Protected delays": {
+          "cells": 96,
+          "area_mm2": 0.03839999999999999
+        },
+        "Remaining active": {
+          "cells": 221,
+          "area_mm2": 0.07959999999999992
+        }
+      },
+      "run_relative": "runs/demos/count10b-balsa-self-update-u45-20261201/count10b/balsa-bundled-data",
+      "hashes": {
+        "configuration": "e1994abeef4e0ab452f03fdd67964e2896197e08d29a16b33a953e5eda24be74",
+        "source": "d3d723844227bb1c7d3ebdc74089815495adcb27ad64b177ef55a36031172ba5",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "d8cc3d128c39b10ab825ff36d9798c005153c1dfc4525d427bd9238b75ef4f68",
+        "routed_netlist": "08caadacdf831a1171a7daa9212302017ec0d38c33074c6b96a4691e6cdb20c1",
+        "full_vectors": "699cffbf2c2300775b93e0974ebc5adb3acf9e4babc2e5d4053f6c92b6d652fb",
+        "activity_vectors": "b7de12139f88cdc9323fdea1450263a741080e5620ad69dc146a842ce9c275d8"
+      }
+    },
+    {
+      "id": "counter-scratch-balsa-bundled-data",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "profile": "scratch-parallel",
+      "eval_style": null,
+      "utilization": 0.45,
+      "source_variable_bits": 10,
+      "initial_mapped_cells": 260,
+      "active_cells": 508,
+      "area_mm2": 0.14352,
+      "total_power_uw": 54.0088,
+      "modeled_energy_nj_per_operation": 6.31436831476498,
+      "load_cells": 207,
+      "delay_cells": 48,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 42,
+          "area_mm2": 0.010960000000000004
+        },
+        "Ordinary drive buffers": {
+          "cells": 4,
+          "area_mm2": 0.00128
+        },
+        "Dedicated loads": {
+          "cells": 207,
+          "area_mm2": 0.04240000000000009
+        },
+        "Protected delays": {
+          "cells": 48,
+          "area_mm2": 0.0192
+        },
+        "Remaining active": {
+          "cells": 207,
+          "area_mm2": 0.06967999999999991
+        }
+      },
+      "run_relative": "runs/demos/count10b-balsa-shared-init-u45-20261201/count10b/balsa-bundled-data",
+      "hashes": {
+        "configuration": "ce50b792507b8b29088b7385361e4ddf9cd8fc63a5d57997a00404ca01505651",
+        "source": "e0fb2f4c476d6d0a7ede5a2068464189f635c63aed11a044e7ae43ee4c299e6b",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "53bc9ceadfa302fe32190958b34dc9ea304877908a3b798a00993278359f2274",
+        "routed_netlist": "a149fbc2d35ea47cdf1cea52090406ea5bbdecd133386332ef1f7993ba88c228",
+        "full_vectors": "699cffbf2c2300775b93e0974ebc5adb3acf9e4babc2e5d4053f6c92b6d652fb",
+        "activity_vectors": "b7de12139f88cdc9323fdea1450263a741080e5620ad69dc146a842ce9c275d8"
+      }
+    },
+    {
+      "id": "counter-sequential-balsa-dual-rail",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "profile": "sequential-self-update",
+      "eval_style": null,
+      "utilization": 0.45,
+      "source_variable_bits": 20,
+      "initial_mapped_cells": 622,
+      "active_cells": 1127,
+      "area_mm2": 0.29928,
+      "total_power_uw": 139.83611000000002,
+      "modeled_energy_nj_per_operation": 15.995649432010488,
+      "load_cells": 483,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 334,
+          "area_mm2": 0.09319999999999945
+        },
+        "Ordinary drive buffers": {
+          "cells": 11,
+          "area_mm2": 0.00352
+        },
+        "Dedicated loads": {
+          "cells": 483,
+          "area_mm2": 0.10367999999999909
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 299,
+          "area_mm2": 0.09887999999999963
+        }
+      },
+      "run_relative": "runs/demos/count10b-balsa-self-update-u45-20261201/count10b/balsa-dual-rail",
+      "hashes": {
+        "configuration": "9097dccbcbe4fb7fbd91d76ed9d08b2bf7d7b757653c9fc400ce944f823dbf7e",
+        "source": "d3d723844227bb1c7d3ebdc74089815495adcb27ad64b177ef55a36031172ba5",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "161583a0f9f97af710f6b21b55e03031f80fb09e8cb3fd2deb483fd8d339570a",
+        "routed_netlist": "07b7b508a528ea2655afdc3f36cac81b38a9025505b018f2a76ee80b60c93b4e",
+        "full_vectors": "699cffbf2c2300775b93e0974ebc5adb3acf9e4babc2e5d4053f6c92b6d652fb",
+        "activity_vectors": "b7de12139f88cdc9323fdea1450263a741080e5620ad69dc146a842ce9c275d8"
+      }
+    },
+    {
+      "id": "counter-scratch-balsa-dual-rail",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "profile": "scratch-parallel",
+      "eval_style": null,
+      "utilization": 0.45,
+      "source_variable_bits": 10,
+      "initial_mapped_cells": 530,
+      "active_cells": 985,
+      "area_mm2": 0.26208,
+      "total_power_uw": 124.03786999999998,
+      "modeled_energy_nj_per_operation": 14.848258061418576,
+      "load_cells": 430,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 318,
+          "area_mm2": 0.08855999999999951
+        },
+        "Ordinary drive buffers": {
+          "cells": 9,
+          "area_mm2": 0.00288
+        },
+        "Dedicated loads": {
+          "cells": 430,
+          "area_mm2": 0.09583999999999933
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 228,
+          "area_mm2": 0.0747999999999997
+        }
+      },
+      "run_relative": "runs/demos/count10b-balsa-shared-init-u45-20261201/count10b/balsa-dual-rail",
+      "hashes": {
+        "configuration": "3357f4d7d130db9cf6af2f83f45cb1f76b10c2d676c000b2b16ed432f4fe0e00",
+        "source": "e0fb2f4c476d6d0a7ede5a2068464189f635c63aed11a044e7ae43ee4c299e6b",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "661b9bbad0bce5300fd453bac1e05def127bc49bd502802b97995902c6959ba9",
+        "routed_netlist": "498860b3ac1b9756a6dbeb1694abf522ea666a6fa0d00ac8878a7400c8b1f75d",
+        "full_vectors": "699cffbf2c2300775b93e0974ebc5adb3acf9e4babc2e5d4053f6c92b6d652fb",
+        "activity_vectors": "b7de12139f88cdc9323fdea1450263a741080e5620ad69dc146a842ce9c275d8"
+      }
+    },
+    {
+      "id": "counter-sequential-flaxc",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "flaxc",
+      "profile": "sequential-self-update",
+      "eval_style": "dr",
+      "utilization": 0.45,
+      "source_variable_bits": 22,
+      "initial_mapped_cells": 636,
+      "active_cells": 1114,
+      "area_mm2": 0.30664,
+      "total_power_uw": 147.04402000000002,
+      "modeled_energy_nj_per_operation": 19.555019882665285,
+      "load_cells": 451,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 220,
+          "area_mm2": 0.06599999999999984
+        },
+        "Ordinary drive buffers": {
+          "cells": 27,
+          "area_mm2": 0.008640000000000002
+        },
+        "Dedicated loads": {
+          "cells": 451,
+          "area_mm2": 0.08959999999999936
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 416,
+          "area_mm2": 0.14239999999999928
+        }
+      },
+      "run_relative": "runs/demos/count10b-explicit-cuts-u45-20261201/count10b/flaxc",
+      "hashes": {
+        "configuration": "9c7f51e989c4ceebec41c9a1d5cbbd63a0173c8ddae47b57eef80a097b539646",
+        "source": "84b8bfb808281932dfcd5cd9ba2fdea4aac2f99a5ae889bd113ef1e8e8fec02f",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "06e1dbd887d1a3b8d356ffd6569c60c2953af3aa30e47a2f56bc852a5afdc1d2",
+        "routed_netlist": "cd5f6e45b524dd467a2de1700a9d7ce5b1b59bbf080e7658b7bfa42c63caa749",
+        "full_vectors": "699cffbf2c2300775b93e0974ebc5adb3acf9e4babc2e5d4053f6c92b6d652fb",
+        "activity_vectors": "b7de12139f88cdc9323fdea1450263a741080e5620ad69dc146a842ce9c275d8"
+      }
+    },
+    {
+      "id": "counter-scratch-flaxc",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "flaxc",
+      "profile": "scratch-parallel",
+      "eval_style": "dr",
+      "utilization": 0.45,
+      "source_variable_bits": 14,
+      "initial_mapped_cells": 564,
+      "active_cells": 1005,
+      "area_mm2": 0.28032,
+      "total_power_uw": 133.56071,
+      "modeled_energy_nj_per_operation": 17.4014921207038,
+      "load_cells": 417,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 216,
+          "area_mm2": 0.06479999999999984
+        },
+        "Ordinary drive buffers": {
+          "cells": 24,
+          "area_mm2": 0.00768
+        },
+        "Dedicated loads": {
+          "cells": 417,
+          "area_mm2": 0.08527999999999956
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 348,
+          "area_mm2": 0.12255999999999956
+        }
+      },
+      "run_relative": "runs/demos/count10b-shared-command-20261201/count10b/flaxc",
+      "hashes": {
+        "configuration": "56eadeba0e81eaaed29a3fca5eda3b1acc16d80d7ff7bb5bd1c6f1da0be3d36f",
+        "source": "fddc0340269eddad510c2a15d89cdc48cdc938196c7e6affd7f0bb23798fdd58",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "e3aa001115bc61685b9e4e591e6c228cada9986905424c233fdf806cd0889435",
+        "routed_netlist": "1f3793fba416b87856c9268b67aeb4ccb675765de45ff295ee525cc2feae86be",
+        "full_vectors": "699cffbf2c2300775b93e0974ebc5adb3acf9e4babc2e5d4053f6c92b6d652fb",
+        "activity_vectors": "b7de12139f88cdc9323fdea1450263a741080e5620ad69dc146a842ce9c275d8"
+      }
+    },
+    {
+      "id": "pingpong-flaxc-dims",
+      "group": "indication-style",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "profile": "same-source-dims",
+      "eval_style": "dims",
+      "utilization": 0.5,
+      "source_variable_bits": 24,
+      "initial_mapped_cells": 1010,
+      "active_cells": 1957,
+      "area_mm2": 0.50984,
+      "total_power_uw": 280.12026000000003,
+      "modeled_energy_nj_per_operation": 43.662696838571804,
+      "load_cells": 872,
+      "delay_cells": 0,
+      "status": "VERIFIED_WITH_CLAMPING_POWER_ESTIMATED",
+      "area_categories": {
+        "C-element mapped gates": {
+          "cells": 732,
+          "area_mm2": 0.2196
+        },
+        "Ordinary drive buffers": {
+          "cells": 75,
+          "area_mm2": 0.024000000000000042
+        },
+        "Dedicated loads": {
+          "cells": 872,
+          "area_mm2": 0.173119999999997
+        },
+        "Protected delays": {
+          "cells": 0,
+          "area_mm2": 0.0
+        },
+        "Remaining active": {
+          "cells": 278,
+          "area_mm2": 0.09311999999999969
+        }
+      },
+      "run_relative": "runs/demos/pingpong-flaxc-dims-20261201/pingpong/flaxc",
+      "hashes": {
+        "configuration": "27b0832e4376aa9d9ebd5bb774fdf1a090a6925a76101e95da571f4a52339f3e",
+        "source": "c36f6c11c595627726a278980d206f0fe9157aa417e1277cb2c90ac2c19e6ef8",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "common_constraints": "e8eb23f91ebff86821aef0bbfa9ad6d2888f1968ce0e169b639108db109635cd",
+        "power_evidence": "a70c59a43f9313f932f0a73d28c1aa8068c738faf7a366616ef2d44562b3c103",
+        "routed_netlist": "9c1d8867841ff4581661538c85f57544b7eab372177bc52f850bd17136a8d28e",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "1b7d21a6ea9370f541570e64db870c03d5792457cd39a95ec4ba29eefe9a5e11"
+      }
+    }
+  ]
+}

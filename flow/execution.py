@@ -26,6 +26,27 @@ def sha(path):
     return h.hexdigest()
 
 
+def verified_feedback_handoff(run):
+    """Require the candidate's export certificate, including on cached resumes."""
+    run = Path(run)
+    config = json.loads((run / 'configuration.json').read_text())
+    if config.get('feedback_policy', 'legacy') == 'legacy':
+        return
+    if config['feedback_policy'] != 'explicit-cuts':
+        raise ValueError('Unknown feedback handoff policy')
+    receipt = json.loads((run / 'out/feedback-handoff.json').read_text())
+    if receipt['status'] != 'PASS' or receipt['scope'] != 'SYNTHESIS_HANDOFF_NAME_TYPE_AND_EXPORT_STABILITY_ONLY':
+        raise ValueError('Feedback export consistency was not established')
+    top = config['top']
+    required = {'feedback-handoff-instances.tsv', 'feedback-handoff-stages.tsv',
+                top + '_syn.v', top + '_syn.sdf', top + '_syn.sdc'}
+    if set(receipt['hashes']) != required:
+        raise ValueError('Incomplete feedback handoff certificate')
+    for name, digest in receipt['hashes'].items():
+        if sha(run / 'out' / name) != digest:
+            raise ValueError('Feedback handoff artifact changed: ' + name)
+
+
 def process_identity(pid):
     try:
         fields=Path('/proc/'+str(pid)+'/stat').read_text().rsplit(')',1)[1].split()

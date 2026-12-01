@@ -11,6 +11,7 @@ import re
 import subprocess
 import tempfile
 from execution import execute, sha
+from feedback_audit import check_routed_cut_arcs
 
 HERE = Path(__file__).resolve().parent
 VERIFY = HERE.parent
@@ -233,6 +234,7 @@ def main():
         netlist=run/'out'/(top+'_gen3_pnr.v'); sdf=run/'out/corners'/(a.corner+'.sdf')
         files=[Path(os.environ['FLX_PDK'])/PDK_MODELS, netlist]
         if a.no_sdf:sdf=None
+    cut_arc_audit=check_routed_cut_arcs(run,sdf) if sdf else None
     (work/'adapter.sv').write_text(adapter(design,backend,top))
     vcd=work/'activity.vcd' if a.activity else None
     selection='MINIMUM' if a.corner=='fast' else 'MAXIMUM'
@@ -279,6 +281,9 @@ def main():
               'physical_input_sha256':sha(run/'input'/(top+'.v')),
               'hashes':{str(f):sha(f) for f in files+[work/'adapter.sv',work/'bench.sv',work/'vectors.hex',run/'design.json',run/'vectors.json']}}
     if sdf:evidence['hashes'][str(sdf)]=sha(sdf)
+    if cut_arc_audit:
+        evidence['feedback_cut_arc_audit']=cut_arc_audit
+        evidence['hashes'][str(run/'out/feedback-cuts.tsv')]=sha(run/'out/feedback-cuts.tsv')
     if vcd and vcd.exists():evidence['activity_sha256']=sha(vcd);evidence['activity_bytes']=vcd.stat().st_size
     (work/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
     print(config['circuit'],backend,label,evidence['status'],len(actual),'/',len(expected),flush=True)

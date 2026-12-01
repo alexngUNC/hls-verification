@@ -74,6 +74,13 @@ def main():
                  'leakage_power_uw':None,'dynamic_power_uw':None,'modeled_energy_nj_per_operation':None}
             try:
                 config=json.loads((run/'configuration.json').read_text())
+                row['feedback_policy']=config.get('feedback_policy','legacy')
+                row['source_variant']=Path(config['source_override']).name if config.get('source_override') else 'preset'
+                row['source_sha256']=config['source_sha256']
+                row['flaxc_eval_style']=config.get('flaxc_eval_style','dr') if backend=='flaxc' else None
+                row['placement_policy']=config.get('placement_policy','hierarchy-guides')
+                if row['feedback_policy']=='explicit-cuts':
+                    row['feedback_handoff_certificate_sha256']=sha(run/'out/feedback-handoff.json')
                 power_file=run/'power/evidence.json'
                 activity_label=json.loads(power_file.read_text()).get('activity_label','route-typical-activity') if power_file.exists() else 'route-typical-activity'
                 activity,vcd=prerequisites(run,activity_label)
@@ -127,15 +134,15 @@ def main():
             'selection_manifest_sha256':sha(selected_path) if selected_path.exists() else None,
             'failed_attempts':failed_attempts,'rows':rows}
     (out/'comparison.json').write_text(json.dumps(result,indent=2)+'\n')
-    fields=['design','backend','status','area_mm2','active_cells','dedicated_load_cells','preserved_delay_cells',
+    fields=['design','backend','feedback_policy','placement_policy','source_variant','source_sha256','flaxc_eval_style','status','area_mm2','active_cells','dedicated_load_cells','preserved_delay_cells',
             'total_power_uw','leakage_power_uw','dynamic_power_uw','modeled_energy_nj_per_operation','core_area_mm2','die_area_mm2','initial_utilization']
     with (out/'comparison.csv').open('w') as f:
         writer=csv.DictWriter(f,fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)
     lines=['# Physical implementation comparison','',result['scope']+'.','',
-           '| Circuit | Flow | Active cells | Load cells | Area (mm²) | Total power (µW) | Leakage (µW) | Dynamic (µW) | Status |',
-           '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |']
+           '| Circuit | Flow | Source | Eval style | Feedback policy | Active cells | Load cells | Area (mm²) | Total power (µW) | Leakage (µW) | Dynamic (µW) | Status |',
+           '| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |']
     for row in rows:
-        values=[row['design'],row['backend']]+[('—' if row[k] is None else format(row[k],'.6g')) for k in ('active_cells','dedicated_load_cells','area_mm2','total_power_uw','leakage_power_uw','dynamic_power_uw')]+[row['status']]
+        values=[row['design'],row['backend'],row.get('source_variant','unknown'),row.get('flaxc_eval_style') or '—',row.get('feedback_policy','unknown')]+[('—' if row[k] is None else format(row[k],'.6g')) for k in ('active_cells','dedicated_load_cells','area_mm2','total_power_uw','leakage_power_uw','dynamic_power_uw')]+[row['status']]
         lines.append('| '+' | '.join(values)+' |')
     lines+=['','Area includes actual logic/load/reset/delay/buffer/tie cells and excludes physical fillers.',
             'Power uses the same nominal 1.50 V / 25 C Liberty/RC target, serial closed-loop stimulus, 1,750 ns supplier response and 100,000 ns receiver wait.',

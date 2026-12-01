@@ -11,10 +11,24 @@ from power import parse_power
 from verify import fixtures
 spec=importlib.util.spec_from_file_location('prerequisites',ROOT/'common/scripts/check_prerequisites.py')
 gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
-from execution import sha, checked_tool_log
+from execution import sha, checked_tool_log, verified_feedback_handoff
 
 
 class FlowTests(unittest.TestCase):
+
+    def test_candidate_resume_rejects_changed_sdf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run=Path(tmp);out=run/'out';out.mkdir()
+            (run/'configuration.json').write_text('{"top":"Top","feedback_policy":"explicit-cuts"}')
+            names=['feedback-handoff-instances.tsv','feedback-handoff-stages.tsv','Top_syn.v','Top_syn.sdf','Top_syn.sdc']
+            for name in names:(out/name).write_text('frozen')
+            receipt={'status':'PASS','scope':'SYNTHESIS_HANDOFF_NAME_TYPE_AND_EXPORT_STABILITY_ONLY',
+                     'hashes':{name:sha(out/name) for name in names}}
+            (out/'feedback-handoff.json').write_text(json.dumps(receipt))
+            verified_feedback_handoff(run)
+            (out/'Top_syn.sdf').write_text('changed')
+            with self.assertRaisesRegex(ValueError,'artifact changed'):
+                verified_feedback_handoff(run)
 
 
 

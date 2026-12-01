@@ -1,0 +1,77 @@
+{
+  "scope": "Historical pingpong comparison controls; regenerated Balsa Created comment ignored only for textual comparison",
+  "cases": [
+    {
+      "backend": "balsa-bundled-data",
+      "checks": {
+        "route-typical_vectors_equal": true,
+        "route-typical-activity_vectors_equal": true,
+        "cells_g3sc.v_equal": true,
+        "constraints.sdc_equal": true,
+        "innovus_pnr_new.tcl_equal": true,
+        "mmmc.tcl_equal": true,
+        "minimum_load.tcl_equal": true,
+        "compiled_input_equal_ignoring_created_timestamp": true,
+        "utilization_both_50_percent": true,
+        "three_library_views_equal": true
+      },
+      "baseline_configuration_sha256": "f23ed7d0de365b8bfcb9c1e41a361c347b04bea4c8f58b324345092a1b48dce3",
+      "candidate_configuration_sha256": "3ce1efb689ecc19ee66f4eebadbcfb7fdb812e3314cd56c897ce372610b62378",
+      "library_view_hashes": {
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd"
+      },
+      "baseline_load_plan_sha256": "5cd44c34a92ef6596fb51557cec7ba7289f0bccbf5522ab825a4e4092c2621b8",
+      "candidate_load_plan_sha256": "ed63fa31a51a5c1e87266989f2e760403f8261a0b46b67a3b5b9b15bf3c9a8ad"
+    },
+    {
+      "backend": "balsa-dual-rail",
+      "checks": {
+        "route-typical_vectors_equal": true,
+        "route-typical-activity_vectors_equal": true,
+        "cells_g3sc.v_equal": true,
+        "constraints.sdc_equal": true,
+        "innovus_pnr_new.tcl_equal": true,
+        "mmmc.tcl_equal": true,
+        "minimum_load.tcl_equal": true,
+        "compiled_input_equal_ignoring_created_timestamp": true,
+        "utilization_both_50_percent": true,
+        "three_library_views_equal": true
+      },
+      "baseline_configuration_sha256": "7a73f472ea86fa0f43631df2dfb4fe98b15ec3096bd5530d87b98d4bdae96a9e",
+      "candidate_configuration_sha256": "905c7fdc2ce7d442a319348af994241402c703f60d874b610515ff5fc9c48509",
+      "library_view_hashes": {
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd"
+      },
+      "baseline_load_plan_sha256": "581bf7fae0f706e16d927fa1b958a49ff2b48a055deb2b2f9e4b695eeb545ccb",
+      "candidate_load_plan_sha256": "1805ce37b6dafe76ae902bf344d65f1131d4d5d5d89e3a3ac53eb384b109c348"
+    },
+    {
+      "backend": "flaxc",
+      "checks": {
+        "route-typical_vectors_equal": true,
+        "route-typical-activity_vectors_equal": true,
+        "cells_g3sc.v_equal": true,
+        "constraints.sdc_equal": true,
+        "innovus_pnr_new.tcl_equal": true,
+        "mmmc.tcl_equal": true,
+        "minimum_load.tcl_equal": true,
+        "compiled_input_equal_ignoring_created_timestamp": true,
+        "utilization_both_50_percent": true,
+        "three_library_views_equal": true
+      },
+      "baseline_configuration_sha256": "a9652cd69fefcddb6ca95585bf601af6f95f26f88046a3713a2af21f69364577",
+      "candidate_configuration_sha256": "51a555e1a855ce2a8fa342c27b369a7fbfc15e1f667cf2febe58d5f940bd5121",
+      "library_view_hashes": {
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd"
+      },
+      "baseline_load_plan_sha256": "4542f61d5d1c13eab1a7e96f831622003e0aefcb4affa8a717bf22eae7dd65a0",
+      "candidate_load_plan_sha256": "a8927cf1d35ea949e9cac7a8d361fde4d269e55b8f26892dea5f0161c19d6eeb"
+    }
+  ]
+}

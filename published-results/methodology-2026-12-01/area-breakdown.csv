@@ -1,0 +1,51 @@
+id,category,cells,area_mm2
+pingpong-balsa-bundled-data,C-element mapped gates,30,0.008480000000000003
+pingpong-balsa-bundled-data,Ordinary drive buffers,39,0.012480000000000012
+pingpong-balsa-bundled-data,Dedicated loads,196,0.04352000000000009
+pingpong-balsa-bundled-data,Protected delays,48,0.0192
+pingpong-balsa-bundled-data,Remaining active,154,0.07895999999999995
+pingpong-balsa-dual-rail,C-element mapped gates,350,0.09823999999999934
+pingpong-balsa-dual-rail,Ordinary drive buffers,22,0.00704
+pingpong-balsa-dual-rail,Dedicated loads,488,0.10783999999999913
+pingpong-balsa-dual-rail,Protected delays,0,0.0
+pingpong-balsa-dual-rail,Remaining active,262,0.08815999999999968
+pingpong-flaxc,C-element mapped gates,300,0.08999999999999969
+pingpong-flaxc,Ordinary drive buffers,36,0.01152000000000001
+pingpong-flaxc,Dedicated loads,441,0.08479999999999946
+pingpong-flaxc,Protected delays,0,0.0
+pingpong-flaxc,Remaining active,278,0.09311999999999969
+counter-sequential-balsa-bundled-data,C-element mapped gates,46,0.012240000000000004
+counter-sequential-balsa-bundled-data,Ordinary drive buffers,17,0.00544
+counter-sequential-balsa-bundled-data,Dedicated loads,289,0.05872000000000013
+counter-sequential-balsa-bundled-data,Protected delays,96,0.03839999999999999
+counter-sequential-balsa-bundled-data,Remaining active,221,0.07959999999999992
+counter-scratch-balsa-bundled-data,C-element mapped gates,42,0.010960000000000004
+counter-scratch-balsa-bundled-data,Ordinary drive buffers,4,0.00128
+counter-scratch-balsa-bundled-data,Dedicated loads,207,0.04240000000000009
+counter-scratch-balsa-bundled-data,Protected delays,48,0.0192
+counter-scratch-balsa-bundled-data,Remaining active,207,0.06967999999999991
+counter-sequential-balsa-dual-rail,C-element mapped gates,334,0.09319999999999945
+counter-sequential-balsa-dual-rail,Ordinary drive buffers,11,0.00352
+counter-sequential-balsa-dual-rail,Dedicated loads,483,0.10367999999999909
+counter-sequential-balsa-dual-rail,Protected delays,0,0.0
+counter-sequential-balsa-dual-rail,Remaining active,299,0.09887999999999963
+counter-scratch-balsa-dual-rail,C-element mapped gates,318,0.08855999999999951
+counter-scratch-balsa-dual-rail,Ordinary drive buffers,9,0.00288
+counter-scratch-balsa-dual-rail,Dedicated loads,430,0.09583999999999933
+counter-scratch-balsa-dual-rail,Protected delays,0,0.0
+counter-scratch-balsa-dual-rail,Remaining active,228,0.0747999999999997
+counter-sequential-flaxc,C-element mapped gates,220,0.06599999999999984
+counter-sequential-flaxc,Ordinary drive buffers,27,0.008640000000000002
+counter-sequential-flaxc,Dedicated loads,451,0.08959999999999936
+counter-sequential-flaxc,Protected delays,0,0.0
+counter-sequential-flaxc,Remaining active,416,0.14239999999999928
+counter-scratch-flaxc,C-element mapped gates,216,0.06479999999999984
+counter-scratch-flaxc,Ordinary drive buffers,24,0.00768
+counter-scratch-flaxc,Dedicated loads,417,0.08527999999999956
+counter-scratch-flaxc,Protected delays,0,0.0
+counter-scratch-flaxc,Remaining active,348,0.12255999999999956
+pingpong-flaxc-dims,C-element mapped gates,732,0.2196
+pingpong-flaxc-dims,Ordinary drive buffers,75,0.024000000000000042
+pingpong-flaxc-dims,Dedicated loads,872,0.173119999999997
+pingpong-flaxc-dims,Protected delays,0,0.0
+pingpong-flaxc-dims,Remaining active,278,0.09311999999999969

@@ -13,7 +13,8 @@
 # cells (spec 14.3). This script swaps the behavioural al_cells.v for
 # al_cells_g3sc.v, which builds each AL cell from G3SC_T5 gates, and then
 # keeps every one of those gates (preserve size_ok). The circuit is
-# quasi-delay-insensitive and has no clock: Genus is only allowed to size
+# asynchronous and has no clock (indication/timing assumptions depend on the
+# selected backend/style): Genus is only allowed to size
 # cells and buffer nets, never to restructure logic -- removing an "useless"
 # inverter pair or folding a C-element's feedback would break the handshake.
 #
@@ -110,7 +111,8 @@ puts "INFO: using $NCPU CPUs for synthesis"
 set_db init_lib_search_path $LIB_PATH
 set_db init_hdl_search_path $RTL
 
-# Timing library used to DRIVE optimization (worst-case / setup corner).
+# Nominal 1.5 V library drives Genus optimization. APR separately loads its
+# typical/slow/fast MMMC views; this is not worst-corner-only synthesis.
 read_libs $LIB_FILES                              ;# -> timing_initialized
 
 # Physical LEF -> enables physically-aware synthesis (better corr. with P&R).
@@ -146,10 +148,17 @@ if {![string match "*No unresolved references*" $unres_rpt]} {
 }
 
 # ---------------- freeze the asynchronous structure ----------------
-# Every leaf instance at this point is a G3SC_T5 gate that came out of an AL
-# cell wrapper. size_ok lets Genus up/down-size them (same function, so the
-# handshake is unaffected) but forbids deleting, merging or restructuring.
+# Every leaf instance is a G3SC_T5 gate from a backend wrapper. size_ok permits
+# equivalent-function sizing but forbids deleting, merging or restructuring.
+# Topology preservation does not qualify relative timing: corner checks and
+# protocol replay remain required, and full timing-model qualification is separate.
 set leaf [get_db insts]
+set inventory [open $OUT/elaboration-instances.tsv w]
+puts $inventory "instance\tcell"
+foreach instance $leaf {
+    puts $inventory "[get_db $instance .name]\t[get_db $instance .base_cell.name]"
+}
+close $inventory
 set_db $leaf .preserve size_ok
 puts "INFO: preserved [llength $leaf] G3SC_T5 instances (size_ok)"
 set locked_delays [get_db insts -if {.base_cell.name == DLY4_X1RL_T5}]
@@ -159,8 +168,9 @@ if {[llength $locked_delays]} {set_db $locked_delays .preserve true}
 # ---------------- constraints ----------------
 read_sdc [file join $FLX_FLOW_DIR constraints.sdc]
 
-# Checkpoint: re-runs iterating on effort/constraints can start from here
-# with `read_db $OUT/${TOP}_elab.db` instead of re-reading libs + elaborating.
+# Native debug snapshot. It records staged library/LEF paths, so it is not a
+# self-contained restart after tmpfs cleanup. The text elaboration inventory
+# above remains available for accounting without restoring those licensed views.
 write_db $OUT/${TOP}_elab.db
 
 # ---------------- effort knobs ----------------
@@ -179,7 +189,13 @@ syn_opt
 # Handshake rings are combinational loops; Genus breaks the ones the SDC has
 # not already broken with cdn_loop_breaker pseudo-cells. Those must not end
 # up in the netlist Innovus reads (nor in the count below).
-catch { remove_cdn_loop_breaker }
+if {$HLS_FEEDBACK_POLICY eq "explicit-cuts"} {
+    source [file join $FLX_FLOW_DIR feedback_handoff.tcl]
+    hls_stabilize_feedback
+    hls_assert_clean_feedback after_cleanup
+} else {
+    catch { remove_cdn_loop_breaker }
+}
 
 # ---------------- structure sanity check ----------------
 # The cell count must be at least the flaxc decomposition of the AL cells
@@ -204,13 +220,23 @@ check_design             > $OUT/${TOP}_syn_check.rpt
 check_timing_intent      > $OUT/${TOP}_syn_timing_intent.rpt
 
 # ---------------- handoff to Innovus ----------------
+if {$HLS_FEEDBACK_POLICY eq "explicit-cuts"} {hls_assert_clean_feedback after_reports}
 write_hdl                  > $OUT/${TOP}_syn.v        ;# gate netlist
+if {$HLS_FEEDBACK_POLICY eq "explicit-cuts"} {
+    hls_assert_clean_feedback after_verilog
+    hls_write_handoff_inventory
+}
 foreach cell $locked_delays {
     if {[get_db $cell .base_cell.name] ne "DLY4_X1RL_T5"} {error "Protected target delay changed"}
 }
 exec python3 $FLX_FLOW_DIR/scripts/normalize_constants.py $OUT/${TOP}_syn.v $OUT/${TOP}_syn_apr.v $OUT/constant-handoff.json
 write_sdc                  > $OUT/${TOP}_syn.sdc      ;# propagated constraints
+if {$HLS_FEEDBACK_POLICY eq "explicit-cuts"} {hls_assert_clean_feedback after_sdc}
 write_sdf -timescale ns    > $OUT/${TOP}_syn.sdf      ;# (optional) gate-level sim
+if {$HLS_FEEDBACK_POLICY eq "explicit-cuts"} {
+    hls_assert_clean_feedback after_sdf
+    puts [exec python3 $FLX_FLOW_DIR/scripts/check_feedback_handoff.py $OUT $TOP]
+}
 
 # ---------------- cleanup staged tmpfs copies ----------------
 # Comment this out if you want to reuse the staged files across runs

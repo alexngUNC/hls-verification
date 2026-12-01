@@ -160,7 +160,8 @@ sroute -connect corePin -nets {VDD VSS}
 # column of the core, left-to-right in instance order, sized in proportion to
 # its cell area, so the acc reads as a row of blocks in the layout and
 # the internal channels run between neighbouring columns.
-set DO_GROUPS 1
+set DO_GROUPS [expr {$HLS_PLACEMENT_POLICY eq "hierarchy-guides"}]
+puts "HLS_PLACEMENT_POLICY $HLS_PLACEMENT_POLICY"
 
 # How hard the placer is held to each column:
 #   fence     hard  -- nothing else may enter the box; clearest visual block

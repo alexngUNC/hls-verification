@@ -28,6 +28,12 @@ set HLS_MAPPING cells_g3sc.v
 set HLS_FEEDBACK_PINS {c_fb/A2 l_fb/A2}
 if {[info exists ::env(HLS_FEEDBACK_PINS)]} {set HLS_FEEDBACK_PINS $::env(HLS_FEEDBACK_PINS)}
 set HLS_REQUIRE_DELAYS 0
+set HLS_FEEDBACK_POLICY legacy
+if {[info exists ::env(HLS_FEEDBACK_POLICY)]} {set HLS_FEEDBACK_POLICY $::env(HLS_FEEDBACK_POLICY)}
+if {$HLS_FEEDBACK_POLICY ni {legacy explicit-cuts}} {error "Unsupported HLS_FEEDBACK_POLICY"}
+set HLS_PLACEMENT_POLICY hierarchy-guides
+if {[info exists ::env(HLS_PLACEMENT_POLICY)]} {set HLS_PLACEMENT_POLICY $::env(HLS_PLACEMENT_POLICY)}
+if {$HLS_PLACEMENT_POLICY ni {hierarchy-guides ungrouped}} {error "Unsupported HLS_PLACEMENT_POLICY"}
 set HLS_UTILIZATION 0.70
 if {[info exists ::env(HLS_UTILIZATION)]} {set HLS_UTILIZATION $::env(HLS_UTILIZATION)}
 if {![string is double -strict $HLS_UTILIZATION] || $HLS_UTILIZATION < 0.10 || $HLS_UTILIZATION > 0.85} {

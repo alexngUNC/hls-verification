@@ -5,6 +5,13 @@ Eleven circuits /33 selected implementations passed the declared native and
 finite structural/routed checks, with negative-delay clamping accepted.
 Power and energy are model estimates, not silicon measurements.
 
+The [December 1 methodology audit](../docs/METHODOLOGY-AUDIT.md) identifies
+feedback-loop buffers introduced by the shared flow and differences in example
+source architecture. These historical layouts remain records of the
+configurations tested; their ordering must not be presented as an isolated
+compiler or language ranking. New controlled results are recorded separately
+in the [feedback qualification](../docs/FEEDBACK-CUTS-QUALIFICATION.md).
+
 - [Comparison table](COMPARISON.md), [CSV](comparison.csv).
 - [Native/routed check matrix](PHYSICAL-CHECKS.md).
 - [Per-circuit explanation and future FlaxC improvements](../docs/REFERENCE-ANALYSIS.md).

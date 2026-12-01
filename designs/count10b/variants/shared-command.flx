@@ -1,0 +1,24 @@
+// Source-architecture experiment: match Balsa's existing command scratch and
+// parallel output/state-update schedule. Same port widths and arithmetic.
+process Counter(in C: chan<u6>, out R: chan<u4>) {
+  var command: u6;
+  var value: u4;
+  value = 0;
+  loop {
+    C ? command;
+    if ((command & u6(16)) != u6(0)) {
+      if ((command & u6(32)) != u6(0)) {
+        if (value == u4(9)) { command = u6(0); }
+        else { command = u6(u4(value + 1)); }
+      } else {
+        if (value == u4(0)) { command = u6(9); }
+        else { command = u6(u4(value - 1)); }
+      }
+    }
+    par {
+      R ! u4(command);
+      value = u4(command);
+    }
+  }
+}
+top CounterTop(in C: chan<u6>, out R: chan<u4>) { inst c = Counter(C, R); }

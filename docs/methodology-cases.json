@@ -1,0 +1,121 @@
+{
+  "scope": "December 1 controlled cases; all counter source profiles explicitly initialize value to zero; negative-delay clamping accepted",
+  "cases": [
+    {
+      "id": "pingpong-balsa-bundled-data",
+      "group": "pingpong-corrected",
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/pingpong-explicit-cuts-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "preset",
+      "utilization": 0.5
+    },
+    {
+      "id": "pingpong-balsa-dual-rail",
+      "group": "pingpong-corrected",
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/pingpong-explicit-cuts-20261201",
+      "source": "designs/pingpong/pingpong.balsa",
+      "profile": "preset",
+      "utilization": 0.5
+    },
+    {
+      "id": "pingpong-flaxc",
+      "group": "pingpong-corrected",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "batch": "runs/demos/pingpong-explicit-cuts-20261201",
+      "source": "designs/pingpong/pingpong.flx",
+      "profile": "preset",
+      "utilization": 0.5,
+      "eval_style": "dr"
+    },
+    {
+      "id": "counter-sequential-balsa-bundled-data",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/count10b-balsa-self-update-u45-20261201",
+      "source": "designs/count10b/variants/self-update.balsa",
+      "profile": "sequential-self-update",
+      "utilization": 0.45
+    },
+    {
+      "id": "counter-scratch-balsa-bundled-data",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-bundled-data",
+      "batch": "runs/demos/count10b-balsa-shared-init-u45-20261201",
+      "source": "designs/count10b/variants/shared-command-initialized.balsa",
+      "profile": "scratch-parallel",
+      "utilization": 0.45
+    },
+    {
+      "id": "counter-sequential-balsa-dual-rail",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/count10b-balsa-self-update-u45-20261201",
+      "source": "designs/count10b/variants/self-update.balsa",
+      "profile": "sequential-self-update",
+      "utilization": 0.45
+    },
+    {
+      "id": "counter-scratch-balsa-dual-rail",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "balsa-dual-rail",
+      "batch": "runs/demos/count10b-balsa-shared-init-u45-20261201",
+      "source": "designs/count10b/variants/shared-command-initialized.balsa",
+      "profile": "scratch-parallel",
+      "utilization": 0.45
+    },
+    {
+      "id": "counter-sequential-flaxc",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "flaxc",
+      "batch": "runs/demos/count10b-explicit-cuts-u45-20261201",
+      "source": "designs/count10b/count10b.flx",
+      "profile": "sequential-self-update",
+      "utilization": 0.45,
+      "eval_style": "dr"
+    },
+    {
+      "id": "counter-scratch-flaxc",
+      "group": "counter-source",
+      "design": "count10b",
+      "backend": "flaxc",
+      "batch": "runs/demos/count10b-shared-command-20261201",
+      "source": "designs/count10b/variants/shared-command.flx",
+      "profile": "scratch-parallel",
+      "utilization": 0.45,
+      "eval_style": "dr"
+    },
+    {
+      "id": "pingpong-flaxc-dims",
+      "group": "indication-style",
+      "design": "pingpong",
+      "backend": "flaxc",
+      "batch": "runs/demos/pingpong-flaxc-dims-20261201",
+      "source": "designs/pingpong/pingpong.flx",
+      "profile": "same-source-dims",
+      "utilization": 0.5,
+      "eval_style": "dims"
+    }
+  ],
+  "preserved_failures": [
+    {
+      "run": "runs/demos/count10b-explicit-cuts-20261201/count10b/flaxc",
+      "status": "FAIL",
+      "reason": "one MT1 short at 50% utilization; no routed/power pass"
+    },
+    {
+      "run": "runs/demos/count10b-explicit-cuts-drc-20261201/count10b/flaxc",
+      "status": "FAIL",
+      "reason": "same short after one generic global cleanup; no routed/power pass"
+    }
+  ]
+}

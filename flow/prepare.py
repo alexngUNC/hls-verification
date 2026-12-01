@@ -33,9 +33,16 @@ def main():
     p.add_argument('--flaxc', type=Path)
     p.add_argument('--utilization',type=float,default=.70,help='Recorded initial core utilization, 0.10 through 0.85')
     p.add_argument('--purpose', choices=['strict', 'metrics'], default='strict')
+    p.add_argument('--feedback-policy', choices=['legacy', 'explicit-cuts'], default='legacy')
+    p.add_argument('--flaxc-source', type=Path, help='Named source experiment with the same top/contract/oracle')
+    p.add_argument('--balsa-source', type=Path, help='Named Balsa source experiment with the same top/contract/oracle')
+    p.add_argument('--flaxc-eval-style', choices=['dr','dims'], default='dr')
+    p.add_argument('--placement-policy', choices=['hierarchy-guides','ungrouped'], default='hierarchy-guides')
     a = p.parse_args()
     if not .10 <= a.utilization <= .85:p.error('Utilization must be 0.10 through 0.85')
     if a.backend!='flaxc' and not a.balsa_repo:p.error('--balsa-repo is required for Balsa')
+    if a.flaxc_source and a.backend!='flaxc':p.error('--flaxc-source requires the flaxc backend')
+    if a.balsa_source and a.backend=='flaxc':p.error('--balsa-source requires a Balsa backend')
     design = registry[a.circuit]
     run = a.run.resolve()
     if run.exists():
@@ -48,14 +55,14 @@ def main():
     if a.backend == 'flaxc':
         if not a.flaxc:
             p.error('--flaxc must name the built compiler')
-        source = VERIFY / design['flaxc_source']
+        source = a.flaxc_source.resolve() if a.flaxc_source else VERIFY / design['flaxc_source']
         top = design['flaxc_top']
-        commands = [[str(a.flaxc.resolve()), str(inputs / source.name), '--eval-style', 'dr', '-o', str(inputs)]]
+        commands = [[str(a.flaxc.resolve()), str(inputs / source.name), '--eval-style', a.flaxc_eval_style, '-o', str(inputs)]]
         mapping = HERE / 'backends/flaxc/cells_g3sc.v'
         feedback = 'c_fb/A2 l_fb/A2'
     else:
         repo = a.balsa_repo.resolve()
-        source = (repo if design['balsa_source_root'] == 'balsa' else VERIFY) / design['balsa_source']
+        source = a.balsa_source.resolve() if a.balsa_source else (repo if design['balsa_source_root'] == 'balsa' else VERIFY) / design['balsa_source']
         name = source.stem
         tech = 'example/dual_b' if a.backend == 'balsa-dual-rail' else 'example/four_b_rb/mux=gates'
         for tool in ('balsa-c', 'balsa-netlist'):
@@ -111,6 +118,8 @@ def main():
         entry = ['set ::env(HLS_UTILIZATION) '+str(a.utilization), 'set ::env(FLX_TOP) {' + top + '}', 'set ::env(FLX_DIR) [file join [pwd] input]',
                  'set ::env(HLS_PURPOSE) {' + a.purpose + '}', 'set ::env(HLS_FEEDBACK_PINS) {' + feedback + '}',
                  'set ::env(HLS_REQUIRE_DELAYS) ' + str(need_delay),
+                 'set ::env(HLS_FEEDBACK_POLICY) {' + a.feedback_policy + '}',
+                 'set ::env(HLS_PLACEMENT_POLICY) {' + a.placement_policy + '}',
                  'set ::env(HLS_UNUSED_INPUTS) {' + ' '.join(unused) + '}',
                  'if {[catch {source [file join [pwd] flow ' + script + ']} detail]} {',
                  ' puts stderr "HLS_STAGE_FAILED: $detail"', ' exit 1', '}',
@@ -120,6 +129,10 @@ def main():
     config = {'status': 'PREPARED_NOT_VERIFIED', 'circuit': a.circuit, 'backend': a.backend, 'top': top,
               'purpose': a.purpose, 'initial_utilization':a.utilization, 'compile_commands': commands, 'source_sha256': sha(source), 'preparer_sha256': sha(Path(__file__)),
               'optional_espresso_available': shutil.which('espresso') is not None,
+              'feedback_policy': a.feedback_policy,
+              'source_override': str(source) if a.flaxc_source or a.balsa_source else None,
+              'flaxc_eval_style': a.flaxc_eval_style if a.backend=='flaxc' else None,
+              'placement_policy': a.placement_policy,
               'target_changes': changes, 'source_proven_unused_wrapper_inputs': unused,
               'instance_specific_repair_lists': [],
               'hashes': {str(x.relative_to(run)): sha(x) for x in files}}

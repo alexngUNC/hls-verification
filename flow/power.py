@@ -6,8 +6,9 @@ import math
 import os
 from pathlib import Path
 import re
-from execution import execute, sha, checked_tool_log, verified_utilization, lock_directory
+from execution import execute, sha, checked_tool_log, verified_utilization, verified_feedback_handoff, lock_directory
 from verify import fixtures
+from feedback_audit import check_routed_cut_arcs
 
 
 def validate_evidence(path, run, expected_count=None):
@@ -35,6 +36,7 @@ def effective_activity(detail):
 
 
 def prerequisites(run, activity_label):
+    verified_feedback_handoff(run)
     verified_utilization(run)
     for tool in ('genus','innovus'):checked_tool_log(run/(tool+'-console.log'))
     design=json.loads((run/'design.json').read_text());rows=json.loads((run/'vectors.json').read_text())
@@ -45,6 +47,7 @@ def prerequisites(run, activity_label):
     for name,digest in electrical['hashes'].items():
         if sha(name)!=digest:raise ValueError('Physical audit input changed: '+name)
     for corner in ('typical','slow','fast'):
+        check_routed_cut_arcs(run,run/'out/corners'/(corner+'.sdf'))
         validate_evidence(run/'verification'/('route-'+corner)/'evidence.json',run,len(rows))
     a=validate_evidence(run/'verification'/activity_label/'evidence.json',run)
     vcd=run/'verification'/activity_label/'activity.vcd'
