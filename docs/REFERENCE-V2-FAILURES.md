@@ -144,3 +144,45 @@ Reproduce the read-only audit (no EDA or PDK access):
 python3 flow/route_stage_audit.py runs/reference-v2-20261201 \
   --output runs/route-stage-audit-new
 ```
+
+
+### Prototype implemented; native repair is still unverified
+
+`flow/load_reconcile_plan.py` is deliberately outside the frozen physical
+helpers. It validates import ownership and unused outputs with the existing
+all-corner validator, removes owned loads **only from an in-memory pin graph**,
+computes the fresh desired plan with the existing library planner, and partitions
+old cells into keep/remove/add actions. It never invokes EDA or edits a database.
+
+[Six saved-data checks](../published-results/reference-v2-2026-12-01/load-reconciliation-prototype.json)
+reproduce the existing final load multiset exactly for the three rejected cases
+and all three passing pingpong controls. Hashes bind inputs, all three libraries,
+the prototype, planner and ownership validator. Two unit regressions also cover
+surplus duplicates, changed cell types, renamed nets and instance-name collisions.
+
+**This is a planner prototype result, not a physical or functional pass.**
+No live flow selects the prototype, and no native repair run has happened.
+
+Reproduce one saved-data check on the original configured host:
+
+```bash
+source scripts/_env.sh
+taskset -c 0 nice -n 15 python3 flow/load_reconcile_plan.py \
+  runs/demos/reference-v2-gcd8-20261201/gcd8/flaxc \
+  --output runs/reconciliation-prototype-new
+```
+
+Keep the per-instance `actions.json` in ignored runs. Its aggregate evidence is
+safe to curate separately. The existing settings and three library views must
+match; otherwise the command rejects the diagnostic rather than generating a
+substitute plan.
+
+Bulk deletion/recreation was **our shared infrastructure choice** for reconstructing
+loads; physical churn is not required by either HLS method. Retaining exact
+matches is a general way to avoid that churn. Cells whose required type changes
+still need replacement; keeping every old inverter would violate the intended
+all-corner plan. In FlaxC GCD, the load on the reported shorted signal itself
+requires a type change, so retaining other loads cannot be assumed to cure it.
+The Balsa GCD tie-low net has no dedicated load; neighborhood routing may matter.
+These observations strengthen the need for a controlled physical test, not a
+promise that the prototype fixes every short.

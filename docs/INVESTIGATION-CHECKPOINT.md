@@ -326,3 +326,12 @@ and primary ports. The new route_stage_audit.py and four regressions record
 that projection without claiming a verified repair or area/power saving. The
 [rejection document](REFERENCE-V2-FAILURES.md) specifies proof obligations and
 next controls. Finish the immutable cohort before changing physical helpers.
+
+
+The non-mutating `flow/load_reconcile_plan.py` prototype now computes the full
+fresh desired plan on a virtual graph and reuses exact type/net/pin matches.
+Its reproducible CLI exactly matches all six saved final load multisets (GCD DR
+pair, failed ALU DR, pingpong all flows), with two extra unit regressions.
+Aggregate proof is curated as `load-reconciliation-prototype.json`; full actions
+stay ignored. This is **not** native integration or a routing/functional pass.
+The active cohort remains unchanged; do not edit frozen common helpers yet.

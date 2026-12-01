@@ -162,3 +162,10 @@ flow tests total, plus the previously passing 18 common checks). Tests cover
 missing/ambiguous markers, non-causal warning interpretation, obsolete import
 net labels, cell-type mismatch, changed functional wiring and connected dummy
 outputs. It does not execute EDA or qualify a future reuse policy.
+
+
+The load-reconciliation planning prototype adds two unit regressions; **59 public
+flow tests pass**, with the 18 common checks unchanged (77 total). Six saved-data
+CLI checks independently reproduce the bulk-rebuild desired load multiset using
+the real all-corner planner/ownership validator. No native integration or new
+physical qualification is claimed for this prototype.

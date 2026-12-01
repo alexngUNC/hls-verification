@@ -1,0 +1,173 @@
+{
+  "scope": "Six saved-data prototype checks only; not a native, routing or functional repair result",
+  "rows": [
+    {
+      "design": "gcd8",
+      "scope": "Virtual planning and exact saved final load multiset only; no EDA or native repair performed",
+      "backend": "balsa-dual-rail",
+      "status": "EXACT_SAVED_MULTISET_NOT_PHYSICAL_PASS",
+      "counts": {
+        "keep": 1736,
+        "remove": 530,
+        "add": 532,
+        "final_loads": 2268
+      },
+      "hashes": {
+        "manifest": "7af477e4bb80e2876194d420431d5237488be390d3b86edaf2e223a32b40df41",
+        "pins": "54af1506e9c1ba21b3fd722fabf9cc35e768f160f901fd131fb9cefb35d27ae1",
+        "ports": "d5dd14de4b824850130ba758aeea0ff0912dd0152943cad1b058424ed8e472b9",
+        "saved_desired": "e1a2dcbd7ac0ef9b3cfb095f794740d1a69aa3d5996a8d631aeff127e954c937",
+        "saved_plan": "eeef57ac4bddc643e210a108e5ec5f7893d0a5c4492af0d3472273da763b36a7",
+        "runtime": "98397c2eba0d81c768021bf23e855408b76f6d8ef82455c1cd256b798d668e36",
+        "prototype": "055360ce7213e1e38fd7773531030e0ff4a3677189bebd382f32fa24c6f26611",
+        "planner": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+        "ownership_validator": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279"
+      },
+      "library_hashes": {
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+      }
+    },
+    {
+      "design": "gcd8",
+      "scope": "Virtual planning and exact saved final load multiset only; no EDA or native repair performed",
+      "backend": "flaxc",
+      "status": "EXACT_SAVED_MULTISET_NOT_PHYSICAL_PASS",
+      "counts": {
+        "keep": 1380,
+        "remove": 149,
+        "add": 149,
+        "final_loads": 1529
+      },
+      "hashes": {
+        "manifest": "e9e7505ba78da8153d0a95769ef29e90c39632e8c492c3ebbde538e6c598834f",
+        "pins": "64e13d36d9e4e31005a029861b467a367399e92beddd143cd891461b6c0dd35d",
+        "ports": "4da646d2da73ee3f0e73c3da1e3534926d4df36f744197d4cc048bbc86fcfec7",
+        "saved_desired": "26378edd8ac15ead45e3e8cc9fa5f429279da5661804bd54d006bf0bd8f0cfba",
+        "saved_plan": "3ca4499c647e9522f9fb152650871264fa2e478d87fed9d3e8d0af08c1fea377",
+        "runtime": "98397c2eba0d81c768021bf23e855408b76f6d8ef82455c1cd256b798d668e36",
+        "prototype": "055360ce7213e1e38fd7773531030e0ff4a3677189bebd382f32fa24c6f26611",
+        "planner": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+        "ownership_validator": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279"
+      },
+      "library_hashes": {
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+      }
+    },
+    {
+      "design": "alu8",
+      "scope": "Virtual planning and exact saved final load multiset only; no EDA or native repair performed",
+      "backend": "balsa-dual-rail",
+      "status": "EXACT_SAVED_MULTISET_NOT_PHYSICAL_PASS",
+      "counts": {
+        "keep": 1791,
+        "remove": 599,
+        "add": 599,
+        "final_loads": 2390
+      },
+      "hashes": {
+        "manifest": "12df3e2819c3bea8be221e4334cfeca30923e11a6422a9e40876e3cdea656d6e",
+        "pins": "1ea0f440d6034084cf75f1d2c7a91f5aefac68c10cebbd01ea7f4393d37a6252",
+        "ports": "d5dd14de4b824850130ba758aeea0ff0912dd0152943cad1b058424ed8e472b9",
+        "saved_desired": "42be93c9dcd195d51140863b4fe0ecb5d9c69ad636b95bc5984f60ec53ead023",
+        "saved_plan": "bcdde6ce0d71af6647d0641d3132cabc4dcaf9f9f7b823c5b4eef0fa81331377",
+        "runtime": "98397c2eba0d81c768021bf23e855408b76f6d8ef82455c1cd256b798d668e36",
+        "prototype": "055360ce7213e1e38fd7773531030e0ff4a3677189bebd382f32fa24c6f26611",
+        "planner": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+        "ownership_validator": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279"
+      },
+      "library_hashes": {
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+      }
+    },
+    {
+      "design": "pingpong",
+      "scope": "Virtual planning and exact saved final load multiset only; no EDA or native repair performed",
+      "backend": "balsa-bundled-data",
+      "status": "EXACT_SAVED_MULTISET_NOT_PHYSICAL_PASS",
+      "counts": {
+        "keep": 139,
+        "remove": 24,
+        "add": 33,
+        "final_loads": 172
+      },
+      "hashes": {
+        "manifest": "d95b5928cb44fcb0aff1a97f0c4a55a2d5f8ba2bd4a707d20c09619433219326",
+        "pins": "aa13fecef89fbbd01e259a76737cbb1b6fa181970c7c9d4f001ab3586cb6bdc8",
+        "ports": "178411d86e4f5a22d6bee94cda87508a81d6df32b626ee3ae1ce6df364bb1870",
+        "saved_desired": "f5df8ca731414a17b4f6a503a9824fa6c864fecc01c617f81dc87abf43d8ef2e",
+        "saved_plan": "73b54a6fdc414f9ff9369c3d006f65dc0e89b6794787a2ec7df290805bb2662e",
+        "runtime": "e1319e1d8b8c19ac7434f3ce5df6f4c4bc897f5ad35e98e716fdaafd8f45aea4",
+        "prototype": "055360ce7213e1e38fd7773531030e0ff4a3677189bebd382f32fa24c6f26611",
+        "planner": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+        "ownership_validator": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279"
+      },
+      "library_hashes": {
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+      }
+    },
+    {
+      "design": "pingpong",
+      "scope": "Virtual planning and exact saved final load multiset only; no EDA or native repair performed",
+      "backend": "balsa-dual-rail",
+      "status": "EXACT_SAVED_MULTISET_NOT_PHYSICAL_PASS",
+      "counts": {
+        "keep": 314,
+        "remove": 87,
+        "add": 87,
+        "final_loads": 401
+      },
+      "hashes": {
+        "manifest": "dfb703e6ed7a93291d51d2db32e25ecb0b19a24f2dc63284d116a841a2f5f65b",
+        "pins": "15163786b35b7ed068b66c44f84a4d46b1638d4d51f6c4cfa49f19bb3fac441c",
+        "ports": "10f31765d892e8b4975f459775e1c127ec167597884b68007ca82bfbce316486",
+        "saved_desired": "92f9ce1b33eea23e71364f2e08639368f01583e0ce05f448ede3b6e76ad089f9",
+        "saved_plan": "5dbfefacf96ee8ead3cde8bfb7d8626f57ca8954b6e5866febf589f0b48fb12b",
+        "runtime": "98397c2eba0d81c768021bf23e855408b76f6d8ef82455c1cd256b798d668e36",
+        "prototype": "055360ce7213e1e38fd7773531030e0ff4a3677189bebd382f32fa24c6f26611",
+        "planner": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+        "ownership_validator": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279"
+      },
+      "library_hashes": {
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+      }
+    },
+    {
+      "design": "pingpong",
+      "scope": "Virtual planning and exact saved final load multiset only; no EDA or native repair performed",
+      "backend": "flaxc",
+      "status": "EXACT_SAVED_MULTISET_NOT_PHYSICAL_PASS",
+      "counts": {
+        "keep": 291,
+        "remove": 75,
+        "add": 75,
+        "final_loads": 366
+      },
+      "hashes": {
+        "manifest": "90ef077bcc535e0c04aa6a472f9adde50e4100fccc0d8541941e5441e9fd2e49",
+        "pins": "af8da4006237bda74521d318abbc7d4ba4b0440568ba347f39b856e06b00b9bf",
+        "ports": "ac06835d55f856164a7f2c0192c10ee9f75bec0cf2d2eaaccddcd0dcff4e984c",
+        "saved_desired": "3342bbf4ae6795da0621d2fdd11e7b8e96fd75a0ea3e798e0c876e59120bb444",
+        "saved_plan": "32d7e297dafa67cf7502231981d561f2175b3163839d74c4dcf302da9b46b219",
+        "runtime": "98397c2eba0d81c768021bf23e855408b76f6d8ef82455c1cd256b798d668e36",
+        "prototype": "055360ce7213e1e38fd7773531030e0ff4a3677189bebd382f32fa24c6f26611",
+        "planner": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+        "ownership_validator": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279"
+      },
+      "library_hashes": {
+        "G3SC_T5_typ_nom_1p50v_25c_nldm.lib": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+        "G3SC_T5_slo_max_1p35v_-10c_nldm.lib": "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4",
+        "G3SC_T5_fas_min_1p65v_55c_nldm.lib": "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+      }
+    }
+  ]
+}
