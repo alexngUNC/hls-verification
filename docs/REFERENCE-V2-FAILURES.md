@@ -83,3 +83,64 @@ whether the signal/tie wire reaches the wrong pin, whether the violation predate
 late load placement, and whether routing constraints or LEF access cause it.
 Use one low-priority native query job at a time; preserve original databases.
 Do not infer a PDK mismatch or fix the named nets from this incomplete diagnosis.
+
+
+## The late sequence is now localized; the exact cause remains open
+
+[Repeatable route-stage audit](../published-results/reference-v2-2026-12-01/route-stage-audit.json)
+([CSV](../published-results/reference-v2-2026-12-01/route-stage-audit.csv)) records
+native router summaries before/after load reconstruction, the final native
+geometry verdict, and hashes. Its current snapshot covers 27 terminal rows.
+
+| Rejected implementation | Last router DRC count before reconstruction | After late placement/routing | New unplaced-instance ratio |
+|---|---:|---:|---:|
+| Balsa DR ALU | 1 | 1 | 36.32% |
+| Balsa DR GCD | 0 | 1 | 37.92% |
+| FlaxC GCD | 0 | 1 | 37.88% |
+
+This localizes the first observed GCD violation to the late load-replacement /
+placement / routing sequence. It does not identify the specific offending command
+or prove the same checking scope at every router summary. ALU already had a
+violation; equal counts do not prove that the same short persisted throughout.
+
+Innovus warns (`IMPSP-2717`) that this much unplaced logic favors full placement
+rather than `ecoPlace`. The warning also occurs in accepted cases (all 24 accepted
+rows in this diagnostic snapshot), so it is not sufficient to establish a cause.
+Do not replace it with an unsupported claim that ECO placement always fails.
+
+### A concrete general improvement to test
+
+Reconstructing the final desired load multiset need not mean physically deleting
+and recreating every old load. Retain old cells where the **current native net,
+cell type and input pin** already match the desired plan; remove surplus cells
+and add only deficits. This is a hypothesis for reducing late placement/routing
+churn, not a completed repair or predicted area/power saving.
+
+| Rejected implementation | Existing loads | Desired final loads | Exact reuse candidates | New cells needed if reused |
+|---|---:|---:|---:|---:|
+| Balsa DR ALU | 2,390 | 2,390 | 1,791 | 599 |
+| Balsa DR GCD | 2,266 | 2,268 | 1,736 | 532 |
+| FlaxC GCD | 1,529 | 1,529 | 1,380 | 149 |
+
+- The pre/post snapshots have identical non-load native pin graphs and primary
+  ports. Matching uses actual native input-pin nets, not obsolete import-manifest
+  net labels. A regression specifically covers renaming.
+- The proposed final load **type/count/net multiset stays identical** to the
+  existing plan, retaining all library minimum-load requirements. No loads or
+  functional gates would be deleted just to improve a score.
+- Actual physical reuse also needs native placement/ownership/output checks.
+  The proposed policy must be implemented and verified separately after the
+  immutable cohort, with retained original failures and a distinct policy/run ID.
+- First compare the two GCD failures plus a previously passing control under the
+  same utilization, sources and final load plan. Check final native DRC, unchanged
+  non-load connectivity, all three routed replays and explicit covered power.
+- This may help GCD's late rejection; it cannot be assumed to fix the ALU's
+  pre-existing route failure. ALU still needs its own general pin-access/routing
+  diagnosis. No hand-written target-net repairs are proposed.
+
+Reproduce the read-only audit (no EDA or PDK access):
+
+```bash
+python3 flow/route_stage_audit.py runs/reference-v2-20261201 \
+  --output runs/route-stage-audit-new
+```

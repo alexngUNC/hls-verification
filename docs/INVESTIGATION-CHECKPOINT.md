@@ -308,3 +308,21 @@ passes; quadratic bundled full three-corner replay passes while its dual-rail
 APR is running. The custom read-only GDS/LEF pin-coordinate diagnostic remains
 inconclusive and stays ignored; native database querying is the next step after
 the serial cohort. Do not claim its guessed placement matching as a root cause.
+
+
+All quadratic variants qualify, so live totals are **24 accepted / 3 routing
+rejections / 6 pending**, with dot product then cubic running on approved four
+cores. Independent collection checkpoint-09 revalidates those 24 rows. The
+read-only route-stage audit localizes GCD’s first observed DRC count change to
+the late load replacement/placement/routing sequence (0 before, 1 afterward
+in each DR flow). ALU already reported a violation before that stage.
+Eco-place ratio warnings also occur in all 24 passing rows; they alone are not
+a root cause. No physical helper or compiler was changed.
+
+A generic candidate is to reconcile, rather than recreate, the exact final load
+multiset. Read-only matching on **current native nets** finds 1,380/1,529 FlaxC
+GCD and 1,736/2,268 Balsa GCD loads reusable, with identical non-load pin graphs
+and primary ports. The new route_stage_audit.py and four regressions record
+that projection without claiming a verified repair or area/power saving. The
+[rejection document](REFERENCE-V2-FAILURES.md) specifies proof obligations and
+next controls. Finish the immutable cohort before changing physical helpers.

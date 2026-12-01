@@ -155,3 +155,10 @@ geometry rejection reporting and all-drive AND ownership. Plot generation was
 smoke-tested from independently collected data, including the partial failure
 matrix and area composition. These software checks do not replace EDA/replay
 certificates; the live 33-row cohort remains separately reported.
+
+
+The read-only routing-stage/reuse audit adds four passing regressions (57 public
+flow tests total, plus the previously passing 18 common checks). Tests cover
+missing/ambiguous markers, non-causal warning interpretation, obsolete import
+net labels, cell-type mismatch, changed functional wiring and connected dummy
+outputs. It does not execute EDA or qualify a future reuse policy.

@@ -1081,20 +1081,125 @@
     {
       "design": "quadratic",
       "backend": "balsa-bundled-data",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-quadratic-20261201/quadratic/balsa-bundled-data",
+      "area_mm2": 0.82624,
+      "active_cells": 2450,
+      "load_cells": 808,
+      "full_transactions_per_corner": 256,
+      "baseline_activity_power_uw": 301.74991,
+      "physical_netlist_sha256": "0f31be9d2185667e9471e3be476d9651e077e41a42387f5b04c5025edb4cc591",
+      "power_uw": 301.66200999999995,
+      "dynamic_power_uw": 1.0260500000000001,
+      "leakage_power_uw": 300.63595,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "b81b16fb66f5d93c3721b09950d4c12db733383f522d9ba721fe0d2b6d32b504",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "maximum",
+          "interior"
+        ],
+        "measured_features": {
+          "zero": 1,
+          "interior": 62,
+          "maximum": 1
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/quadratic/balsa-bundled-data/invocation-ff3afd6948/results.json",
+      "workload_evidence_sha256": "fed07869d0ca7c49d124033870e7c18c55b398cf24a4b5c04409b0087a4110d0",
+      "workload_hashes": {
+        "activity_evidence": "82551b7f849dc6b7b90379c55a1d33d3424a6b41a1ef27e6536f01bf1ca9ea54",
+        "power_evidence": "e4861a17f72b293af75df2272271ee6a41941d850e5b6e5b3526f553a70ce9ac",
+        "attribution": "24c57cd2df5e66b9da52c31a3af7a53614632e5e89fbd5e0325d7371bceead99",
+        "physical_netlist": "0f31be9d2185667e9471e3be476d9651e077e41a42387f5b04c5025edb4cc591"
+      }
     },
     {
       "design": "quadratic",
       "backend": "balsa-dual-rail",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-quadratic-20261201/quadratic/balsa-dual-rail",
+      "area_mm2": 3.42536,
+      "active_cells": 11952,
+      "load_cells": 4395,
+      "full_transactions_per_corner": 256,
+      "baseline_activity_power_uw": 1909.0808800000002,
+      "physical_netlist_sha256": "5280edf306c3781e92c188806edba99f4c380ff330f06a040021ac2df7bdd039",
+      "power_uw": 1909.1657200000002,
+      "dynamic_power_uw": 1.9196899999999997,
+      "leakage_power_uw": 1907.24603,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "b81b16fb66f5d93c3721b09950d4c12db733383f522d9ba721fe0d2b6d32b504",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "maximum",
+          "interior"
+        ],
+        "measured_features": {
+          "zero": 1,
+          "interior": 62,
+          "maximum": 1
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/quadratic/balsa-dual-rail/invocation-632a89f236/results.json",
+      "workload_evidence_sha256": "5ab6c9019121eda9cb45664f06795acbdc5cd002646e0da0044ecd847cafaab6",
+      "workload_hashes": {
+        "activity_evidence": "4a502891217b011a446c65634bf66b9badb10fc1bd44f7ff0d100266334a4176",
+        "power_evidence": "4ccbb70e70e80bc064be7dd43be53fa5e0bdbec86ea83702a0cffd91788603ec",
+        "attribution": "8668d32415359b5d8ac0ca23e6e3f587731140b9fcf69d81d388ab05c16ca978",
+        "physical_netlist": "5280edf306c3781e92c188806edba99f4c380ff330f06a040021ac2df7bdd039"
+      }
     },
     {
       "design": "quadratic",
       "backend": "flaxc",
-      "status": "PENDING",
-      "utilization": 0.5
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reference-v2-quadratic-20261201/quadratic/flaxc",
+      "area_mm2": 0.89384,
+      "active_cells": 2689,
+      "load_cells": 1007,
+      "full_transactions_per_corner": 256,
+      "baseline_activity_power_uw": 307.59972000000005,
+      "physical_netlist_sha256": "484416af0047c72ebf461efe1c79239b46c2631eb25d06e49724da84c8979cea",
+      "power_uw": 306.83407,
+      "dynamic_power_uw": 0.77245,
+      "leakage_power_uw": 306.06162,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "b81b16fb66f5d93c3721b09950d4c12db733383f522d9ba721fe0d2b6d32b504",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "maximum",
+          "interior"
+        ],
+        "measured_features": {
+          "zero": 1,
+          "interior": 62,
+          "maximum": 1
+        }
+      },
+      "workload_report_relative": "runs/reference-v2-20261201/workloads/quadratic/flaxc/invocation-c31c1abe29/results.json",
+      "workload_evidence_sha256": "30f694b46ef44b705187c761c0eaef833b9cdd9c1e5e742df97ceb8eebf87cd0",
+      "workload_hashes": {
+        "activity_evidence": "c8d8bc26f7442d45f6ddae75e3443772100243ec8dc4359748e5e034be3a80da",
+        "power_evidence": "b8680cfd41d7ba80bd0b2336860b95f45a169e084cd07733e80c3882455dc96e",
+        "attribution": "cb92b2d889938d16524b215c5a5b7b5509173a90a84378670d006cf067018b48",
+        "physical_netlist": "484416af0047c72ebf461efe1c79239b46c2631eb25d06e49724da84c8979cea"
+      }
     },
     {
       "design": "dot4_stream",
@@ -1133,6 +1238,6 @@
       "utilization": 0.5
     }
   ],
-  "updated_at": "2026-12-01T19:41:45.337933+00:00",
-  "current_action": "quadratic physical/full replay"
+  "updated_at": "2026-12-01T20:02:57.876922+00:00",
+  "current_action": "dot4_stream physical/full replay"
 }
