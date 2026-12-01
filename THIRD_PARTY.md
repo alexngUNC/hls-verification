@@ -4,7 +4,8 @@ Compiler sources are Git submodules pinned by the parent commit and mirrored in
 toolchains.lock.json:
 
 - Balsa: alexngUNC/balsa, compatibility commit 6474291. Upstream notices and
-  COPYING remain in that repository.
+  COPYING remain in that repository. The explicit hash-pinned Guile helper-name
+  compatibility patch in patches/ is applied only to the local build copy.
 - async-hls/FlaxC: andrewaja/async-hls, commit 1cb63e5. Access to the upstream
   repository is required. Its compiler/CMake sources match the tested local
   55c6beb branch; that branch changed only physical-flow collateral.

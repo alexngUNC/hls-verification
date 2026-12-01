@@ -50,11 +50,19 @@ archive of the pinned submodule so configure/make do not dirty its checkout.
 FlaxC uses an out-of-source CMake build. Logs/receipts are in build/.
 
 Prerequisites must already be installed or supplied in a local dependency
-prefix. CMake/C++17 are needed for FlaxC. Balsa needs a C/C++ compiler, make,
+prefix. CMake/C++17 are needed for FlaxC. Balsa needs a C/C++ compiler, make, patch,
 pkg-config, GTK 2 development headers, GMP and Guile. Balsa's configure currently
 requires GTK 2 even for CLI use. PKG_CONFIG_PATH may point at private GTK headers
 and libraries. Compiler setup never installs system packages or invokes sudo.
 Balsa uses GNU C17 flags by default to handle its older C source.
+
+The Balsa build also applies the hash-pinned patch in patches/balsa-guile-while.patch.
+It renames a private Scheme helper from while to balsa-while to avoid Guile's
+syntax binding. This is the same compatibility fix used by the older tested
+installation; it changes no circuit algorithm or handshake methodology. It is
+applied to the ignored build copy, not the submodule, and recorded in its receipt.
+If the source pin or patch set changes, setup rejects a stale build copy rather
+than silently claiming a different compiler version.
 
 Espresso is optional in the existing Balsa wrapper, which falls back to cat.
 Its absence is recorded in generated run configuration; do not claim that this

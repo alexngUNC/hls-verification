@@ -51,6 +51,9 @@ def requirements(backends,through,design=None):
         try:actual=git_pin(ROOT/'third_party'/name)
         except subprocess.CalledProcessError:actual='missing; run git submodule update --init --recursive'
         check(name+' source pin',actual==pins[name]['commit'],actual)
+        for item in pins[name].get('patches',[]):
+            file=ROOT/item['path']
+            check(name+' build patch',file.is_file() and sha(file)==item['sha256'],item['path'])
     tools=['xrun']
     if any(b!='flaxc' for b in backends):tools+=['balsa-c','balsa-netlist','balsa-config']
     for tool in tools:

@@ -1,0 +1,49 @@
+--- a/share/scheme/misc.scm
++++ b/share/scheme/misc.scm
+@@ -700,20 +700,20 @@
+ 
+ ;;;;; Iteration operators (I can't get the hang of do ;)
+ 
+-;;; while: apply body to args while (apply pred args) remains true.  The return value
++;;; balsa-while: apply body to args while (apply pred args) remains true.  The return value
+ ;;;		of body is used as args for the next call to body. eg.
+-;;;		(while (lambda (count) (< count 10)) (lambda (count) (print count #\,) `(,(+ 1 count))) 0)) =>
++;;;		(balsa-while (lambda (count) (< count 10)) (lambda (count) (print count #\,) `(,(+ 1 count))) 0)) =>
+ ;;;		0,1,2,3,4,5,6,7,8,9, (return value '(10))
+-(define while (lambda (pred body . args)
++(define balsa-while (lambda (pred body . args)
+ 	(if (apply pred args)
+-		(apply while pred body (apply body args))
++		(apply balsa-while pred body (apply body args))
+ 		args
+ 	)
+ ))
+ 
+-;;; until: like while but execute until pred becomes true
++;;; until: like balsa-while but execute until pred becomes true
+ (define until (lambda (pred body . args)
+-	(apply while (lambda args (not (apply pred args))) body args)
++	(apply balsa-while (lambda args (not (apply pred args))) body args)
+ ))
+ 
+ ;;;;; String handling
+@@ -1339,7 +1339,7 @@
+ 			 (imported-blocks (map cadr (filter (lambda (e) (headed-list? e 'import)) top-decls)))
+ 			 ; iterate across the files to import, call get-block recursively
+ 			 (null/visited/imported-top-decls
+-				(while (lambda (blocks-to-visit visited-blocks top-decls) (not (null? blocks-to-visit)))
++				(balsa-while (lambda (blocks-to-visit visited-blocks top-decls) (not (null? blocks-to-visit)))
+ 					(lambda (blocks-to-visit visited-blocks top-decls)
+ 						(cons (cdr blocks-to-visit)
+ 							(if (member (car blocks-to-visit) visited-blocks) ; been here before
+--- a/share/scheme/gen.scm
++++ b/share/scheme/gen.scm
+@@ -343,7 +343,7 @@
+ ;;;		bit coming from the slice which lies across the given index.  Slice lists
+ ;;;		are little endian as always.
+ (define gen-extract-slices-bit-at-index (lambda (slices index)
+-	(caddr (while (lambda (current-index slices result) (not result))
++	(caddr (balsa-while (lambda (current-index slices result) (not result))
+ 		(lambda (current-index slices result)
+ 			; bit is in current slice
+ 			(let*

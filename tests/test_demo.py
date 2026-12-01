@@ -12,6 +12,11 @@ cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli)
 
 
 class DemoTests(unittest.TestCase):
+    def test_private_environment_is_ignored(self):
+        result=subprocess.run(['git','check-ignore','configs/local.env'],cwd=ROOT,text=True,capture_output=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(result.stdout.strip(),'configs/local.env')
+
     def test_registry_is_self_contained_and_index_matches(self):
         data=cli.registry()
         self.assertEqual(data,json.loads((ROOT/'flow/designs.json').read_text()))

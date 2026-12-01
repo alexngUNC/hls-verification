@@ -31,3 +31,8 @@
 **/.DS_Store
 **/.locks/
 **/xcelium.d/
+!/patches/
+!/patches/**
+/configs/*
+!/configs/example.env
+!/configs/server-modules.example.sh

@@ -1,7 +1,14 @@
 {
   "balsa": {
     "url": "https://github.com/alexngUNC/balsa.git",
-    "commit": "647429131fa592f996e222f319c526c2421bdb93"
+    "commit": "647429131fa592f996e222f319c526c2421bdb93",
+    "patches": [
+      {
+        "path": "patches/balsa-guile-while.patch",
+        "sha256": "a189a677a0e8891f428da837691731c1aaf42931a4a6333a1ff3fa98f0fc6f52",
+        "reason": "Rename private while procedure to avoid Guile syntax collision; matches previously tested installation."
+      }
+    ]
   },
   "async-hls": {
     "url": "git@github.com:andrewaja/async-hls.git",

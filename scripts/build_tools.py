@@ -9,6 +9,8 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'flow'))
+from execution import sha
 
 
 def run(command,cwd,log,env=None):
@@ -49,14 +51,23 @@ def main():
                 (work/'.source-commit').write_text(actual+'\n')
             if not (work/'.source-commit').exists() or (work/'.source-commit').read_text().strip()!=actual:
                 raise ValueError('Generated Balsa source does not match the pin; remove build/balsa-source before rebuilding')
+            patches=pins[name].get('patches',[])
+            marker=work/'.verification-patches.json'
+            if marker.exists() and json.loads(marker.read_text())!=patches:
+                raise ValueError('Balsa patch set changed; remove build/balsa-source before rebuilding')
+            if not marker.exists():
+                for item in patches:
+                    patch=ROOT/item['path']
+                    if sha(patch)!=item['sha256']:raise ValueError('Patch hash mismatch: '+item['path'])
+                    run(['patch','--batch','--forward','-p1','-i',patch],work,log)
+                marker.write_text(json.dumps(patches,indent=2)+'\n')
             env=dict(os.environ,CFLAGS=os.environ.get('CFLAGS','-O2 -g -std=gnu17'))
             run([work/'configure','--prefix='+str(build/'balsa')],work,log,env)
             run(['make','-j1'],work,log,env)
             run(['make','install'],work,log,env)
             executable=build/'balsa/bin/balsa-c'
-        sys.path.insert(0,str(ROOT/'flow'))
-        from execution import sha
         receipt={'compiler':compiler,'source_commit':actual,'executable_sha256':sha(executable),'jobs':1,
+                 'patches':pins[name].get('patches',[]),
                  'note':'Machine-local build receipt; generated paths/binaries are ignored.'}
         (build/(compiler+'-receipt.json')).write_text(json.dumps(receipt,indent=2)+'\n')
         print('Built '+compiler+'; log: '+str(log),flush=True)

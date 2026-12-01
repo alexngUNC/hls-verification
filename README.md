@@ -28,7 +28,7 @@ cp configs/example.env configs/local.env
 ./scripts/demo count10b --flows all --through verify --waves
 ```
 
-Setup needs CMake/C++17 for FlaxC and a C/C++ toolchain, make, pkg-config,
+Setup needs CMake/C++17 for FlaxC and a C/C++ toolchain, make, patch, pkg-config,
 GTK 2 development headers, GMP and Guile for Balsa. If matching compilers are
 already installed, configure BALSAHOME/FLAXC and skip setup.
 See [setup and site configuration](docs/SETUP.md), including example module names.
