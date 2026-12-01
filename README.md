@@ -116,6 +116,9 @@ circuits / 33 implementations. Its tables/plots are a historical reference,
 explains architecture, cells, loading, storage and flow overhead, plus potential
 FlaxC improvements. Power/energy are model estimates. Multiplier architectures
 differ in several presets; this is not an intrinsic language-efficiency ranking.
+For a short overview, see [why the physical results differ](docs/PHYSICAL-DIFFERENCES-SUMMARY.md).
+The [feedback-buffer investigation](docs/FEEDBACK-BUFFER-INVESTIGATION.md)
+tracks the follow-up on synthesis overhead separately from the reference results.
 
 Fresh runs live under ignored `runs/demos/<id>/`. Choose `--run-id my-demo` for
 a memorable name; `--resume` reuses a compatible existing run with the same ID.

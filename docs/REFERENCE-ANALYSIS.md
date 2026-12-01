@@ -1,5 +1,10 @@
 # Why the physical characteristics differ between HLS flows
 
+For the concise overview, see [physical differences summary](PHYSICAL-DIFFERENCES-SUMMARY.md).
+The [December 1 follow-up](FEEDBACK-BUFFER-INVESTIGATION.md) isolates feedback-buffer
+reinsertion during timing reporting in all three `pingpong` flows and during
+FlaxC SDF export. Reference measurements below remain unchanged.
+
 This explains the selected study of 11 circuits using source architecture, expanded primitive counts, the exact routed cell inventory and reported modeled-power components. It distinguishes direct accounting from causal hypotheses. It launches no new EDA jobs. Incomplete implementations have no inferred physical measurements.
 
 ## What these results establish
