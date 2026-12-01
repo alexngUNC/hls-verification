@@ -124,3 +124,15 @@ contain state-holding minterms. Applying unrestricted Genus optimization to both
 would not establish a fair or correct replacement: their internal indication
 requirements differ. A qualified constant-aware HLS/template transformation is
 a more defensible control than simply removing preservation.
+
+
+The FlaxC tree compiler statistics report **20 AIG AND nodes** across 13
+expression sites, versus Balsa's 49 eight-minterm `DRAO21` blocks. AIG nodes
+count expression evaluation only: they do not include every control, storage or
+completion gate (the full FlaxC tree has 191 abstract `AL_AND2`s). Its 37 stored
+register bits comprise the same 28 source bits (a/b/c/label) plus nine generated
+selector bits. Thus its smaller routed implementation is not explained by fewer
+source data registers. The published trace also binds the FlaxC statistics hash.
+The two sources use the same branch predicates and parallel input acquisition;
+this case is a stronger method/template comparison than IIR's unmatched copies,
+while indication assumptions and physical mapping still differ.

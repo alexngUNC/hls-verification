@@ -41,5 +41,15 @@
     "source": "d5cd8ffe2002cdaee6e95316465a5f4a3975819a60056dc21322dfd9fb29b4a4",
     "native_inventory": "5c87ff2940d63fa475db090868d3de981369995bc48afde952cbe02d6dee2050",
     "hierarchy_helper": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+  },
+  "flaxc_expression_comparison": {
+    "aig_and_nodes": 20,
+    "expression_sites": 13,
+    "register_bits": 37,
+    "AL_SRL_count": 37,
+    "source_declared_bits": 28,
+    "generated_selector_bits": 9,
+    "stats_sha256": "abc61b7af3c98dad4e7c940dc632036a738871c14559ccc00cec33a4c4ce8396",
+    "scope": "Logical expression nodes and storage, not all native gates or equivalent indication proof"
   }
 }
