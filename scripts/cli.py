@@ -17,6 +17,8 @@ FLOW = ROOT/'flow'
 sys.path.insert(0,str(FLOW))
 from execution import sha
 from verify import fixtures
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from terminal_ui import Terminal, LABELS
 
 BACKENDS = ('balsa-bundled-data','balsa-dual-rail','flaxc')
 
@@ -86,10 +88,18 @@ def requirements(backends,through,design=None):
     return checks
 
 
-def show_checks(checks):
-    for c in checks:print(('OK   ' if c['ok'] else 'FAIL ')+c['name']+': '+c['detail'])
-    print('Tool presence is checked here. Licenses are confirmed only by actual successful tool execution.')
-    return all(c['ok'] for c in checks)
+def show_checks(checks, terminal=None, verbose=True):
+    terminal=terminal or Terminal()
+    passed=all(c['ok'] for c in checks)
+    terminal.heading('Prerequisites')
+    if verbose or not passed:
+        terminal.table(['Check','Status','Details'],[
+            [c['name'],'READY' if c['ok'] else 'FAIL',c['detail']]
+            for c in checks if verbose or not c['ok']
+        ])
+    terminal.line(terminal.status('READY' if passed else 'FAIL')+f"  {sum(c['ok'] for c in checks)}/{len(checks)} checks satisfied")
+    terminal.line(terminal.paint('Tool availability checked; licenses are confirmed by actual execution.', '2'))
+    return passed
 
 
 def read_json(file):
@@ -140,9 +150,12 @@ def write_summary(batch,summary):
 
 
 def demo(a):
+    terminal=Terminal(a.color)
     backends=flows(a.flows);data=registry()
     if a.design not in data:raise ValueError('Unknown preset; run scripts/demo --list')
-    if not show_checks(requirements(backends,a.through,a.design)):return 2
+    terminal.heading('HLS verification demo')
+    terminal.line(f"  Design  {a.design}    Stage  {a.through}    Flows  {len(backends)}    Core limit  {a.cpus}")
+    if not show_checks(requirements(backends,a.through,a.design),terminal,verbose=False):return 2
     run_id=a.run_id or datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6]
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*',run_id):raise ValueError('Invalid run ID')
     batch=ROOT/'runs/demos'/run_id
@@ -162,19 +175,28 @@ def demo(a):
     if json.loads((FLOW/'designs.json').read_text())!=data:raise ValueError('Registry index is stale; run scripts/register')
     results=[];env=dict(os.environ,HLS_VERIFY_ROOT=str(ROOT))
     stage={'verify':'verify','apr':'apr','power':'measure'}[a.through]
-    for backend in backends:
+    terminal.heading('Running flows')
+    for index,backend in enumerate(backends,1):
         run=batch/a.design/backend;code=0
+        label=LABELS.get(backend,backend)
+        terminal.line(terminal.paint(f'[{index}/{len(backends)}] {label}', '1;36'))
+        terminal.line(terminal.paint('      Logs: '+str(run), '2'))
         if not run.exists():
             args=['--flaxc',os.environ.get('FLAXC',str(ROOT/'build/flaxc/flaxc'))] if backend=='flaxc' else ['--balsa-repo',str(ROOT/'third_party/balsa')]
             cmd=[sys.executable,str(FLOW/'prepare.py'),a.design,backend,'--run',str(run),'--purpose','metrics' if a.timing_model=='clamped' else 'strict','--utilization',str(a.utilization)]+args
-            code=subprocess.run(cmd,env=env).returncode
+            run.parent.mkdir(parents=True,exist_ok=True)
+            # The preparer owns creation of its run directory; place its console
+            # log alongside it so partial compile failures remain reviewable.
+            with (run.parent/(backend+'-prepare.log')).open('w') as log:
+                code=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
         if code==0:
             cmd=[sys.executable,str(FLOW/'pipeline.py'),str(run),'--through',stage,'--cpus',str(a.cpus)]
             if a.waves:cmd+=['--waves']
             with (run/'pipeline.log').open('a') as log:
                 code=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
         result=summarize(run,backend,code);results.append(result)
-        print(backend+': '+result['structural']+' structural; '+str(code)+' pipeline exit',flush=True)
+        detail=f"{result['transactions']:,} transactions checked" if result['structural']=='PASS' else 'verification did not complete'
+        terminal.line('      '+terminal.status('DONE' if code==0 else 'FAIL')+'  '+detail)
         current={'design':a.design,'through':a.through,'timing_model':a.timing_model,'status':'IN PROGRESS','results':results}
         write_summary(batch,current)
     passed=all(r['exit_code']==0 and r['structural']=='PASS' for r in results)
@@ -184,12 +206,13 @@ def demo(a):
         for script in ('report.py','physical_status.py'):
             cmd=[sys.executable,str(FLOW/script),str(batch),'--output',str(batch/'reports')]
             if script=='report.py':cmd+=['--design',a.design]
-            if subprocess.run(cmd,env=env).returncode:passed=False
+            with (batch/(script+'.log')).open('w') as log:
+                if subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode:passed=False
         published=read_json(batch/'reports/comparison.json')
         if not published or any(r['status']!='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION' for r in published['rows'] if r['backend'] in backends):passed=False
     status={'verify':'PASS: STRUCTURAL VERIFICATION','apr':'PASS: APR CHECKS ONLY; ROUTED/POWER NOT RUN','power':'PASS: ROUTED VERIFICATION; POWER ESTIMATED'}[a.through] if passed else 'FAIL: inspect retained logs/evidence'
     current.update(status=status);write_summary(batch,current)
-    print(status+'\nResults: '+str(batch/'SUMMARY.md'),flush=True)
+    terminal.results(current,batch)
     return 0 if passed else 1
 
 
@@ -199,6 +222,7 @@ def main():
         p=sub.add_parser(name)
         p.add_argument('--flows',nargs='+',choices=['all',*BACKENDS],default=['all'])
         p.add_argument('--through',choices=['verify','apr','power'],default='verify')
+        p.add_argument('--color',choices=['auto','always','never'],default='auto',help='ANSI colors (auto: terminals only; honors NO_COLOR)')
         if name=='doctor':p.add_argument('--design',choices=sorted(registry()))
         else:
             p.add_argument('design',nargs='?');p.add_argument('--list',action='store_true')
@@ -208,7 +232,7 @@ def main():
             p.add_argument('--waves',action='store_true');p.add_argument('--run-id');p.add_argument('--resume',action='store_true')
     a=parser.parse_args()
     try:
-        if a.command=='doctor':return 0 if show_checks(requirements(flows(a.flows),a.through,a.design)) else 2
+        if a.command=='doctor':return 0 if show_checks(requirements(flows(a.flows),a.through,a.design),Terminal(a.color)) else 2
         if a.list:
             for name,d in registry().items():print(name+': '+d['description'])
             return 0
@@ -216,7 +240,8 @@ def main():
         if not .1<=a.utilization<=.85:parser.error('Utilization must be 0.10 through 0.85')
         return demo(a)
     except (OSError,ValueError,subprocess.CalledProcessError) as exc:
-        print('ERROR: '+str(exc),file=sys.stderr);return 2
+        terminal=Terminal(a.color,sys.stderr)
+        terminal.line(terminal.status('ERROR')+': '+str(exc));return 2
 
 
 if __name__=='__main__':raise SystemExit(main())

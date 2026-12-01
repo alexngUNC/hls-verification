@@ -34,6 +34,11 @@ already installed, configure BALSAHOME/FLAXC and skip setup.
 See [setup and site configuration](docs/SETUP.md), including example module names.
 Tool discovery does not prove license availability; successful simulation does.
 
+Terminal output uses green PASS, red FAIL and clearly labeled stages. Colors
+are automatic for interactive terminals; redirected output and saved reports stay
+plain. Use `--color always`, `--color never`, or set `NO_COLOR` to disable
+automatic color.
+
 The command prints its results directory. Open `SUMMARY.md` or `index.html` there.
 The summary distinguishes structural PASS, physical checks, routed replays, and
 modeled power; **NOT RUN is never a pass**. Raw logs and hash-bound certificates
