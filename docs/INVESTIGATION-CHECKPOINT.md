@@ -1,5 +1,9 @@
 # Investigation checkpoint — December 1, 2026
 
+**Latest pause/resume state:** [1 December checkpoint](PAUSE-CHECKPOINT-2026-12-01.md).
+27 rows complete in the live runner; cubic continues as the final approved case.
+Experimental reconciliation is separate and has no native qualification.
+
 ## Objective and present conclusion
 
 Separate physical differences caused by HLS methods from shared script artifacts,

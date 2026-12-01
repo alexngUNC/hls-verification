@@ -171,3 +171,8 @@ The [full corrected-reference rollout](docs/REFERENCE-V2-ROLLOUT.md) runs all
 11 presets across three flows sequentially, with explicit covered activity,
 corrected feedback/loading and independent final collection. The approved plan
 is `docs/reference-v2-plan.json`. The [current qualified snapshot](published-results/reference-v2-2026-12-01/README.md) contains tables, plots and evidence; pending rows are explicit. Live run details remain in ignored runs.
+
+
+[Latest investigation pause/resume checkpoint](docs/PAUSE-CHECKPOINT-2026-12-01.md)
+records the bounded background batch, published-versus-live result counts and
+the separate unqualified flow experiment.
