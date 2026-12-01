@@ -131,6 +131,9 @@ def verified_load_rebuild(run, config=None):
     if config is None:config=json.loads((run/'configuration.json').read_text())
     policy=config.get('load_policy','incremental')
     if policy=='incremental':return None
+    if policy=='reconcile-final':
+        from common.scripts.reconcile_loads import check_receipt
+        return check_receipt(run)
     if policy!='rebuild-final':raise ValueError('Unknown loading policy')
     root=run/'out/load-policy/rebuild'
     receipt=json.loads((root/'removal.json').read_text())

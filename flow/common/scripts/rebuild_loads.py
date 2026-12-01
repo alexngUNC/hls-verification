@@ -10,7 +10,9 @@ from pathlib import Path
 from minimum_load import libraries
 
 
-def removable(manifest, physical_pins, ports, corners):
+def removable(manifest, physical_pins, ports, corners, prefixes=('FLX_MINLOAD_import_',)):
+    if not prefixes or any(not p.startswith('FLX_MINLOAD_') for p in prefixes):
+        raise ValueError('Invalid owned-load namespace')
     by_instance, by_net = defaultdict(list), defaultdict(list)
     for row in physical_pins:
         by_instance[row['instance']].append(row)
@@ -24,7 +26,7 @@ def removable(manifest, physical_pins, ports, corners):
         raise ValueError('Owned load set differs from import manifest')
     primary = {r['net'] for r in ports if r['net']}
     for name, load in planned.items():
-        if not name.startswith('FLX_MINLOAD_import_') or not load['cell'].startswith('INV_'):
+        if not any(name.startswith(p) for p in prefixes) or not load['cell'].startswith('INV_'):
             raise ValueError('Not an import-owned inverter: '+name)
         rows = by_instance[name]
         if {r['cell'] for r in rows} != {load['cell']}:

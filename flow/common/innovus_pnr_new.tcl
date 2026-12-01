@@ -450,12 +450,18 @@ if {$FLX_MINLOAD} {
     # Sizing/buffering can invalidate an import-time load plan. The optional
     # reconstruction removes only validated flow-owned dummy loads first.
     puts "HLS_LOAD_POLICY $HLS_LOAD_POLICY"
-    if {$HLS_LOAD_POLICY eq "rebuild-final"} {source $FLX_FLOW_DIR/rebuild_loads.tcl}
-    # Snapshot after the last sizing pass, then place/route only the new loads.
-    # No optimizer runs after this stage; final audits still gate acceptance.
-    set FLX_LOAD_STAGE postroute
-    source $FLX_FLOW_DIR/minimum_load.tcl
-    ecoPlace -fixPlacedInsts true
+    if {$HLS_LOAD_POLICY eq "reconcile-final"} {
+        source $FLX_FLOW_DIR/reconcile_loads.tcl
+    } else {
+        if {$HLS_LOAD_POLICY eq "rebuild-final"} {source $FLX_FLOW_DIR/rebuild_loads.tcl}
+        set FLX_LOAD_STAGE postroute
+        source $FLX_FLOW_DIR/minimum_load.tcl
+    }
+    # No optimizer runs after planning. Final graph/electrical/replay checks
+    # still gate acceptance; retained loads remain at their existing locations.
+    if {$HLS_LOAD_POLICY ne "reconcile-final" || $hls_reconcile_added > 0} {
+        ecoPlace -fixPlacedInsts true
+    }
 }
 connect_pg                        ;# and again after post-route opt inserts cells
 sroute -nets {VDD VSS} \
@@ -686,6 +692,12 @@ if {$DO_CHIPOUTLINE} {
 }
 
 source $FLX_FLOW_DIR/electrical_audit.tcl
+if {$HLS_LOAD_POLICY eq "reconcile-final"} {
+    set graph_dir $OUT/load-policy/reconcile/final
+    file mkdir $graph_dir
+    source $FLX_FLOW_DIR/dump_physical_pins.tcl
+    puts [exec python3 $FLX_FLOW_DIR/scripts/reconcile_loads.py --verify --root $OUT --top $TOP]
+}
 if {$FLX_MINLOAD} {
     # A completed export is not an accepted electrical implementation.
     puts [exec python3 $FLX_FLOW_DIR/scripts/check_electrical.py $OUT --purpose $HLS_PURPOSE --require-geometry --output $OUT/electrical.json]

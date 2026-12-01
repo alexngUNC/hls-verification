@@ -164,8 +164,8 @@ def collect(root, manifest, lib):
                       'normalized_exported_sdc':command_hash(run/'out'/(config['top']+'_syn.sdc'),'#'),
                       'power_evidence':sha(run/'power/evidence.json'),'routed_netlist':measured['netlist_sha256'],
                       'full_vectors':hashes[0],'activity_vectors':hashes[1],
-                      'pre_final_load_graph':sha(run/'out/load-policy'/('rebuild' if loading=='rebuild-final' else 'postroute')/'physical-pins.tsv'),
-                      'pre_final_load_ports':sha(run/'out/load-policy'/('rebuild' if loading=='rebuild-final' else 'postroute')/'primary-ports.tsv')},
+                      'pre_final_load_graph':sha(run/'out/load-policy'/{'rebuild-final':'rebuild','reconcile-final':'reconcile/before'}.get(loading,'postroute')/'physical-pins.tsv'),
+                      'pre_final_load_ports':sha(run/'out/load-policy'/{'rebuild-final':'rebuild','reconcile-final':'reconcile/before'}.get(loading,'postroute')/'primary-ports.tsv')},
         })
     validate_parent_controls(result)
     return result

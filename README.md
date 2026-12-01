@@ -1,3 +1,5 @@
+> Experimental branch checkpoint: `reconcile-final` native qualification is pending. See [work in progress and resume steps](docs/RECONCILIATION-WIP.md).
+
 # HLS verification demos
 
 Run the same circuit contracts through **Balsa bundled-data**, **Balsa dual-rail**

@@ -306,7 +306,7 @@ def main():
             p.add_argument('--balsa-source',type=Path,help='Explicit Balsa source variant; retains the preset contract and oracle')
             p.add_argument('--flaxc-eval-style',choices=['dr','dims'],default='dr',help='FlaxC datapath indication style; independent of physical feedback policy')
             p.add_argument('--placement-policy',choices=['hierarchy-guides','ungrouped'],default='hierarchy-guides',help='Keep historical visual hierarchy columns or remove placement-guide constraints')
-            p.add_argument('--load-policy',choices=['incremental','rebuild-final'],default='incremental',help='Keep early dummy loads or reconstruct only flow-owned unused-output loads after final sizing')
+            p.add_argument('--load-policy',choices=['incremental','rebuild-final','reconcile-final'],default='incremental',help='Keep early dummy loads or reconstruct only flow-owned unused-output loads after final sizing')
             p.add_argument('--waves',action='store_true');p.add_argument('--run-id');p.add_argument('--resume',action='store_true')
     a=parser.parse_args()
     try:

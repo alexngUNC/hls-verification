@@ -36,7 +36,7 @@ if {[info exists ::env(HLS_PLACEMENT_POLICY)]} {set HLS_PLACEMENT_POLICY $::env(
 if {$HLS_PLACEMENT_POLICY ni {hierarchy-guides ungrouped}} {error "Unsupported HLS_PLACEMENT_POLICY"}
 set HLS_LOAD_POLICY incremental
 if {[info exists ::env(HLS_LOAD_POLICY)]} {set HLS_LOAD_POLICY $::env(HLS_LOAD_POLICY)}
-if {$HLS_LOAD_POLICY ni {incremental rebuild-final}} {error "Unsupported HLS_LOAD_POLICY"}
+if {$HLS_LOAD_POLICY ni {incremental rebuild-final reconcile-final}} {error "Unsupported HLS_LOAD_POLICY"}
 set HLS_UTILIZATION 0.70
 if {[info exists ::env(HLS_UTILIZATION)]} {set HLS_UTILIZATION $::env(HLS_UTILIZATION)}
 if {![string is double -strict $HLS_UTILIZATION] || $HLS_UTILIZATION < 0.10 || $HLS_UTILIZATION > 0.85} {

@@ -38,7 +38,7 @@ def main():
     p.add_argument('--balsa-source', type=Path, help='Named Balsa source experiment with the same top/contract/oracle')
     p.add_argument('--flaxc-eval-style', choices=['dr','dims'], default='dr')
     p.add_argument('--placement-policy', choices=['hierarchy-guides','ungrouped'], default='hierarchy-guides')
-    p.add_argument('--load-policy', choices=['incremental','rebuild-final'], default='incremental')
+    p.add_argument('--load-policy', choices=['incremental','rebuild-final','reconcile-final'], default='incremental')
     a = p.parse_args()
     if not .10 <= a.utilization <= .85:p.error('Utilization must be 0.10 through 0.85')
     if a.backend!='flaxc' and not a.balsa_repo:p.error('--balsa-repo is required for Balsa')
