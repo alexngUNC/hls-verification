@@ -350,3 +350,16 @@ reasoning. This is an architectural method choice, not a functional defect or
 proof of an equally large achievable saving. The earlier ownership split had
 filtered X2RL and omitted six X1RL cells; only the role attribution changed,
 not the native family totals, areas or verification results.
+
+
+### Preserving structure is an inherited policy, not an SDF repair
+
+The pinned async-hls Genus script already sets every elaborated leaf to
+`preserve size_ok`; the shared flow applies the same rule to both targets.
+It protects feedback/handshake topology while permitting resizing. It is still
+an implementation policy: front-end simplifications before structural lowering
+are retained differently by different backends, and the downstream tool cannot
+freely minimize them. The [decision-tree trace](COMPLETION-ACROSS-CIRCUITS.md)
+shows a concrete cost location in Balsa's constant-comparator templates.
+Do not call the whole resulting gap intrinsic to a language, and do not remove
+preservation wholesale without qualifying the asynchronous transformation.

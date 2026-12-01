@@ -13,7 +13,7 @@ accounts for every AND2 across both drive strengths. [Provenance](../published-r
 - Balsa's dual-rail `DRLATCH` generates write acknowledgement with AO22:
   `(in_0 & out_0) | (in_1 & out_1)`. The generated variable shares that stored-bit
   acknowledgement across its write interface; call/mux control routes accesses.
-- FlaxC's pinned `build_netlist.cpp` `write(var,d)` adds each write to `r.wports`
+- FlaxC's pinned `build_netlist.cpp` `wport(var,d)` adds each write to `r.wports`
   and emits `OR(AND(d.t,q), AND(d.f,qn))` per bit **for each invocation**, followed
   by a C-element tree. The native instance comments mark those gates `wc`.
 - Thus both check that stored data matches the requested value. Their placement

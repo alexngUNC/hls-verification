@@ -289,3 +289,12 @@ passed, but geometry failed; no routed replay/power was launched for that row.
 continues to GCD without target repairs. Twenty rows now qualify. A separate
 [cross-circuit AND audit](COMPLETION-ACROSS-CIRCUITS.md) traces the first six
 qualified dual-rail circuit pairs; no extra EDA was needed.
+
+
+GCD native routing rejects both dual-rail flows at 50% (one MT1 short each);
+bundled passes physical/three-corner replay and is completing explicit workload.
+The Balsa short involves tie-low routing/storage pin; FlaxC involves a signal
+wire/C-element feedback pin. These are retained physical failures, not proven
+compiler functional bugs or one established shared cause. The larger approved
+queue continues to quadratic, dot product and cubic. No extra native diagnostic
+job or target repair was launched.

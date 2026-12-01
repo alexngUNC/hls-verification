@@ -97,3 +97,30 @@ match, but the generated computational structures do not.
   physical cost is not an intrinsic language constant or a measure of equivalent
   bending robustness. The source expressions and indication contracts require
   separate controls before comparing synthesis methods in isolation.
+
+
+A source-control candidate for this specific tree is to express its power-of-two
+thresholds as top-bit predicates (for example, byte `a < 64` equals its top two
+bits being zero, and `c >= 224` equals its top three bits being seven). This could
+separate front-end constant-comparison lowering from the rest of the flow. It is
+an unrun experiment, not a proposed gate deletion: the all-input validity/
+completion contract still has to be maintained. Do not assume a smaller Boolean
+expression is interchangeable with a strongly indicating dual-rail template.
+
+
+## Why ordinary Genus logic optimization is restricted
+
+The pinned teammate flow already uses `set_db $leaf .preserve size_ok` in
+`flaxc/flow/genus_flex_ic.tcl`, immediately after elaboration. Our shared flow
+retains that policy for both backends. This was inherited to protect asynchronous
+feedback/handshake topology; it was not added to make SDF tests pass. It allows
+cell resizing but blocks merging, deletion and Boolean restructuring of mapped
+leaf gates. It is nevertheless a physical-flow policy, not a language rule.
+
+Consequently, front-end simplification before structural lowering matters.
+The pinned FlaxC builder calls `buildAig()` and, in DR mode, maps an AIG AND to
+an ordinary true-rail AND and false-rail OR. Balsa's comparator templates above
+contain state-holding minterms. Applying unrestricted Genus optimization to both
+would not establish a fair or correct replacement: their internal indication
+requirements differ. A qualified constant-aware HLS/template transformation is
+a more defensible control than simply removing preservation.

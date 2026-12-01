@@ -23,6 +23,31 @@ publication excludes area/power values for failed rows.
   functional bug. The underlying route/placement cause has not been isolated.
   No density retry, per-net ECO or violation waiver was applied.
 
+## Balsa dual-rail GCD: one MT1 tie-net/storage-pin short at 50%
+
+- Structural replay passed all 369 transactions. All three electrical-limit
+  checks and connectivity passed under the accepted comparison assumptions.
+- Native geometry reports one MT1 short between a tie-low net and a storage-cell
+  pin. This differs from the ALU's wire-to-wire short; it is not evidence of one
+  shared root cause yet.
+- Retained run: `runs/demos/reference-v2-gcd8-20261201/gcd8/balsa-dual-rail/`.
+  The evidence is in the same DRC/electrical report locations as above.
+- No routed replay or power was run for the rejected row. No target repair or
+  density retry was attempted. Pin access, tie insertion/routing and placement
+  are candidates to investigate after the immutable queue finishes.
+
+## FlaxC GCD: one MT1 signal-wire/cell-pin short at 50%
+
+- Structural replay passed all 369 transactions. Native connectivity passed;
+  the electrical/geometry certificate rejects the layout for DRC.
+- The native DRC report identifies one MT1 short between a signal wire and a
+  C-element feedback gate pin. It differs from the Balsa GCD tie-net short.
+- Retained run: `runs/demos/reference-v2-gcd8-20261201/gcd8/flaxc/`.
+  No routed replay or power was run, and no density/net-specific repair was made.
+- Thus these routing rejections affect both toolchains in this cohort. They do
+  not demonstrate a functional HLS bug in either compiler. A general route/pin-
+  access/placement investigation is still needed before assigning root causes.
+
 ## Next investigation after the immutable cohort finishes
 
 - Collect every original row first; do not edit the frozen physical helpers or
