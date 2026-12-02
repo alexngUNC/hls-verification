@@ -1,5 +1,9 @@
 # Why the physical results differ
 
+[Current nine-circuit table, investigation checkmarks and plots](../published-results/current-comparison-2026-12-02/README.md)
+include the later qualified GCD cohort. Additional source/multiplier variants
+remain separate from the complete preset triples.
+
 **We found real synthesis-method differences, substantial shared-flow artifacts,
 and source-description differences. No single factor explains every circuit.**
 The latest six loading controls and nine source controls all independently qualify.

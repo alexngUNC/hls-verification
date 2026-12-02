@@ -1,5 +1,10 @@
 # Corrected-flow physical reference
 
+**Frozen cohort:** later qualified GCD controls are included in the
+[consolidated current comparison](../current-comparison-2026-12-02/README.md).
+Use that directory's plots for the latest complete-circuit view; this cohort's
+failed attempts and original metrics remain unchanged.
+
 **28/33 rows qualified.** Historical reference tables remain unchanged.
 
 The run has completed; rejected rows, if any, remain excluded from primary metrics.

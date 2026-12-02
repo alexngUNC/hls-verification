@@ -1,5 +1,10 @@
 # Reference study —27 November 2026
 
+**Historical snapshot.** For the latest consolidated list and plots, use
+[current completed comparisons](current-comparison-2026-12-02/README.md): nine
+circuits with all three flows qualified, including the newer GCD runs, plus
+investigation checkmarks and explicit cohort policies.
+
 These are curated reference results, not a run from your fresh checkout.
 Eleven circuits /33 selected implementations passed the declared native and
 finite structural/routed checks, with negative-delay clamping accepted.

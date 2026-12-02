@@ -1,5 +1,10 @@
 # Investigation checkpoint — 2 December 2026
 
+**Reporting update:** [current completed comparisons](../published-results/current-comparison-2026-12-02/README.md)
+consolidates nine qualified preset triples, including GCD, with investigation
+checkmarks, policy labels and new area/power plots. Generated only from saved
+evidence; no EDA runs. Historical 28/33 reference and failures remain unchanged.
+
 **Earlier completed checkpoint: six reconciliation controls and nine source
 controls independently qualify.**
 An additional two-case Balsa dot-product multiplier architecture study is now

@@ -1,5 +1,11 @@
 # HLS verification demos
 
+**Current physical results:** [nine complete three-flow comparisons](published-results/current-comparison-2026-12-02/README.md),
+including the newer qualified GCD runs, with area/power/cell counts and a
+checkmarked investigation column. [Current area plot](published-results/current-comparison-2026-12-02/figures/01_active_area.png) ·
+[Qualification and investigation table](published-results/current-comparison-2026-12-02/figures/03_qualification_status.png).
+Extra source/multiplier variants and incomplete circuit triples are listed separately.
+
 Run the same circuit contracts through **Balsa bundled-data**, **Balsa dual-rail**
 and **FlaxC dual-rail**, with self-checking Cadence Xcelium simulation. An optional
 FlexIC physical flow adds Genus synthesis, Innovus APR, three-corner routed
@@ -170,9 +176,12 @@ fixes the discovered load-only activity prefix and reuses the same layouts via
 The [full corrected-reference rollout](docs/REFERENCE-V2-ROLLOUT.md) runs all
 11 presets across three flows sequentially, with explicit covered activity,
 corrected feedback/loading and independent final collection. The approved plan
-is `docs/reference-v2-plan.json`. The [current qualified snapshot](published-results/reference-v2-2026-12-01/README.md) contains tables, plots and evidence; pending rows are explicit. Live run details remain in ignored runs.
+is `docs/reference-v2-plan.json`. The [frozen corrected-reference snapshot](published-results/reference-v2-2026-12-01/README.md)
+contains its completed 28/33 selection, tables, plots and evidence. Use the
+[consolidated current comparison](published-results/current-comparison-2026-12-02/README.md)
+for later qualified GCD and other explicitly selected follow-ups. Live run details remain in ignored runs.
 
 
 [Current investigation checkpoint](docs/INVESTIGATION-CHECKPOINT.md) records
 the completed 28/33 corrected reference, five preserved physical rejections, and
-the separate flow experiment awaiting native qualification.
+the completed follow-up controls, rejected expanded-DR dot layout and next steps.
