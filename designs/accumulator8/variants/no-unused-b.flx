@@ -1,0 +1,16 @@
+// Remove only the unread b copy; retain a/op copies and scheduling.
+process P(in C: chan<u18>, out R: chan<u16>) {
+  var cmd: u18; var a: u8; var op: u2;
+  var state: u8; var answer: u16;
+  state = 0;
+  loop {
+    C ? cmd;
+    a = u8(cmd); op = u2(cmd >> 16);
+    if (op == u2(0)) { state = 0; }
+    elif (op == u2(1)) { state = a; }
+    elif (op == u2(2)) { state = state + a; }
+    answer = u16(state);
+    R ! answer;
+  }
+}
+top Circuit(in C: chan<u18>, out R: chan<u16>) { inst p = P(C,R); }

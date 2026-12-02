@@ -1,0 +1,14 @@
+// Same contract and state schedule as the preset; remove command-field copies.
+process P(in C: chan<u18>, out R: chan<u16>) {
+  var cmd: u18; var state: u8; var answer: u16;
+  state = 0;
+  loop {
+    C ? cmd;
+    if (u2(cmd >> 16) == u2(0)) { state = 0; }
+    elif (u2(cmd >> 16) == u2(1)) { state = u8(cmd); }
+    elif (u2(cmd >> 16) == u2(2)) { state = state + u8(cmd); }
+    answer = u16(state);
+    R ! answer;
+  }
+}
+top Circuit(in C: chan<u18>, out R: chan<u16>) { inst p = P(C,R); }

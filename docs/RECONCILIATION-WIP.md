@@ -102,3 +102,19 @@ was made to work around the installation stall.
   `runs/reconciliation-controls-v2-20261201/status.json`.
 - Both pinned compiler checkouts and teammate async-hls sources are unchanged.
 - Negative-delay clamping remains accepted; no timing-model/analog/bending signoff.
+
+## Source-control progress and resource approval — 2 December
+
+- The native-library-path loader probe still times out at five seconds; an
+  Xcelium version query also timed out at ten seconds. No new EDA run was launched.
+- [Three named FlaxC source variants now compile](SOURCE-COPY-CONTROLS.md), using
+  the same binary as fresh baseline compiles. IIR register bits 41→31;
+  accumulator 72→64 (unused b only) and 72→54 (all copied fields removed).
+- The direct variants retain four generated selector bits. These are compiled
+  logical counts, **not new functional PASS or physical savings**.
+- The user approved the [nine-case matched physical batch](source-copy-physical-plan.json)
+  up to **eight logical cores**, one native job at a time. Plan two for these
+  small jobs; keep the earlier six-control plan at its own four-core limit.
+- First complete the six-case qualification when startup is responsive, then
+  verify the source variants and execute matched baselines/candidates. Do not
+  change the PDK, circuit timing or tool-installation files to mask AFS delays.

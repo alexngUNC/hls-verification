@@ -1,0 +1,29 @@
+{
+  "scope": "Source-copy controls only; compiled logical counts are not functional verification or physical measurements",
+  "cases": [
+    {
+      "design": "iir8",
+      "variant": "direct-fields",
+      "source": "designs/iir8/variants/direct-fields.flx",
+      "baseline_run": "runs/source-controls-20261202/iir8-preset",
+      "candidate_run": "runs/source-controls-20261202/iir8-direct-fields",
+      "change": "Remove sample/mode copies; retain nine-bit addition, state schedule and output"
+    },
+    {
+      "design": "accumulator8",
+      "variant": "no-unused-b",
+      "source": "designs/accumulator8/variants/no-unused-b.flx",
+      "baseline_run": "runs/source-controls-20261202/accumulator8-preset",
+      "candidate_run": "runs/source-controls-20261202/accumulator8-no-unused-b",
+      "change": "Remove only unread b register declaration/write; retain a/op copies"
+    },
+    {
+      "design": "accumulator8",
+      "variant": "direct-fields",
+      "source": "designs/accumulator8/variants/direct-fields.flx",
+      "baseline_run": "runs/source-controls-20261202/accumulator8-preset",
+      "candidate_run": "runs/source-controls-20261202/accumulator8-direct-fields",
+      "change": "Remove all a/b/op copies; retain self-update and answer storage"
+    }
+  ]
+}

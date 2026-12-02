@@ -1,0 +1,101 @@
+{
+  "scope": "Proposed nine physical controls after six-case reconciliation qualification and AFS recovery; not launched",
+  "resource_limit": {
+    "native_jobs_at_once": 1,
+    "authorized_max_logical_cores": 8,
+    "planned_logical_cores": 2,
+    "low_priority": true,
+    "additional_batch_approval": "User approved nine controls on 2026-12-02: You can run them up to 8 cores"
+  },
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "reconcile-final",
+    "timing_model": "clamped",
+    "utilization": 0.5
+  },
+  "activity_label": "source-copy-v1",
+  "cases": [
+    {
+      "design": "iir8",
+      "backend": "balsa-bundled-data",
+      "profile": "preset",
+      "run_id": "source-copy-iir8-preset-20261202",
+      "source_override": null,
+      "activity_vectors": "designs/iir8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "iir8",
+      "backend": "balsa-dual-rail",
+      "profile": "preset",
+      "run_id": "source-copy-iir8-preset-20261202",
+      "source_override": null,
+      "activity_vectors": "designs/iir8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "iir8",
+      "backend": "flaxc",
+      "profile": "preset",
+      "run_id": "source-copy-iir8-preset-20261202",
+      "source_override": null,
+      "activity_vectors": "designs/iir8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "iir8",
+      "backend": "flaxc",
+      "profile": "direct-fields",
+      "run_id": "source-copy-iir8-direct-fields-20261202",
+      "source_override": "designs/iir8/variants/direct-fields.flx",
+      "activity_vectors": "designs/iir8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "accumulator8",
+      "backend": "balsa-bundled-data",
+      "profile": "preset",
+      "run_id": "source-copy-accumulator8-preset-20261202",
+      "source_override": null,
+      "activity_vectors": "designs/accumulator8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "accumulator8",
+      "backend": "balsa-dual-rail",
+      "profile": "preset",
+      "run_id": "source-copy-accumulator8-preset-20261202",
+      "source_override": null,
+      "activity_vectors": "designs/accumulator8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "accumulator8",
+      "backend": "flaxc",
+      "profile": "preset",
+      "run_id": "source-copy-accumulator8-preset-20261202",
+      "source_override": null,
+      "activity_vectors": "designs/accumulator8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "accumulator8",
+      "backend": "flaxc",
+      "profile": "no-unused-b",
+      "run_id": "source-copy-accumulator8-no-unused-b-20261202",
+      "source_override": "designs/accumulator8/variants/no-unused-b.flx",
+      "activity_vectors": "designs/accumulator8/activity-comparison-v2.json",
+      "warmup": 4
+    },
+    {
+      "design": "accumulator8",
+      "backend": "flaxc",
+      "profile": "direct-fields",
+      "run_id": "source-copy-accumulator8-direct-fields-20261202",
+      "source_override": "designs/accumulator8/variants/direct-fields.flx",
+      "activity_vectors": "designs/accumulator8/activity-comparison-v2.json",
+      "warmup": 4
+    }
+  ]
+}
