@@ -34,8 +34,11 @@ Two qualifications prevent attributing every difference to the synthesis method:
   propagation followed by dead-code/dead-store elimination is an optimization
   opportunity, subject to value-stability and handshake/sequencing analysis.
 - **Arithmetic architectures remain unmatched:** iterative versus expanded
-  multiplication affects dot-product/calibration comparisons. This reflects our
-  supplied implementations, not a requirement that Balsa be bit serial.
+  multiplication affects the original dot-product/calibration comparisons. This
+  reflects our supplied implementations, not a requirement that Balsa be bit
+  serial. An additional expanded Balsa dot now qualifies in bundled data;
+  its dual-rail layout is rejected for shorts, so the architecture-matched DR/DR
+  physical comparison remains incomplete.
 
 The completion and selector differences are directly traced in generated
 circuits. Their current measured costs are not guaranteed removable savings or
@@ -74,7 +77,7 @@ Evidence: [source-control analysis](https://github.com/alexngUNC/hls-verificatio
 | Authored source copies | Controlled IIR cleanup saves 12.08% routed area / 12.22% modeled power; accumulator cleanup 15.10% / 15.73%. | Much of their original gap was how we wrote FlaxC, not an inevitable compiler/language cost or an APR change. |
 | Generated completion | After cleanup, completion ANDs are 94/54 in IIR and 132/100 in accumulator (FlaxC/Balsa DR); joins are 48/15 and 70/26. | Per-write-site versus shared-variable completion, selector state and tree arity remain real implementation differences before APR. |
 | Computational templates | Balsa DR decision-tree C3 gates occupy 0.47136 mm², versus 0.42304 mm² for the entire qualified FlaxC tree. | A substantial template cost is traced, but not proved irreducible; preservation, constant specialization and indication requirements matter. |
-| Arithmetic architecture | Dot product, quadratic and cubic use explicit Balsa iterative helpers versus FlaxC native multiplication. | These comparisons still mix source architecture with compiler/mapping methods. Balsa is not inherently required to be bit serial. |
+| Arithmetic architecture | Original dot/quad/cubic use Balsa iterative helpers versus FlaxC native multiply. New expanded bundled Balsa dot qualifies at 1.00712 mm² / 387.18163 µW, +20.56% area / +12.97% modeled power versus iterative bundled Balsa. Expanded DR fails final DRC. | Architecture changes have measured physical effects; the matched DR/DR comparison is still incomplete. Balsa is not inherently required to be bit serial. |
 
 ## Qualified source controls: what changed
 
@@ -119,7 +122,11 @@ Current power reductions are overwhelmingly leakage in this synthetic workload.
   They are not demonstrated correctness bugs or guaranteed savings.
 - Match multiplier architectures before attributing dot/quad/cubic gaps. The
   corrected dot triple qualifies at 0.83536 / 2.68208 / 1.29160 mm² (bundled /
-  Balsa DR / FlaxC DR), but the source-architecture confound remains.
+  Balsa DR / FlaxC DR). The additional expanded bundled control trades logical
+  variable bits 150→62 for more arithmetic/control area. Expanded DR passes
+  structural simulation but fails physical DRC (three shorts; two already
+  reported before final load rebuilding), with routed/power checks unperformed.
+  [Five-row dot study](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/published-results/dot-multiplier-architecture-2026-12-02/README.md).
 - Original Balsa DR ALU/cubic router violations and FlaxC cubic dangling-wire
   warnings remain outside these controls. Their rejected rows have no primary
   area/power comparison values.

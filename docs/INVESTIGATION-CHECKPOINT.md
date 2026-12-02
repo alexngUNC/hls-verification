@@ -1,7 +1,19 @@
 # Investigation checkpoint — 2 December 2026
 
-**Complete stopping point: six reconciliation controls and nine source controls
-independently qualify. No study/native EDA job remains running.**
+**Earlier completed checkpoint: six reconciliation controls and nine source
+controls independently qualify.**
+An additional two-case Balsa dot-product multiplier architecture study is now
+complete on `reconcile-final-loads`; its state is
+`runs/dot-multiplier-physical-20261202/status.json` in the experimental checkout.
+The user approved up to eight cores; the serial runner uses at most four.
+The expanded multiplier passed all 65,536 Breeze byte products and 816 full
+frames, plus both encodings' structural Xcelium tests. Expanded bundled Balsa
+independently qualifies at **1.00712 mm² / 387.18163 µW** (+20.56% area / +12.97%
+modeled power versus iterative bundled Balsa). Expanded DR is **physically
+rejected for three shorts**; no routed replay/power or qualified metrics for
+that row. Two shorts were reported before final load rebuilding. No retry or
+target repair. No study/native job remains running. Follow
+[the study protocol](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/DOT-MULTIPLIER-ARCHITECTURE.md).
 The objective is to separate HLS-method costs from shared-flow and source-authoring
 artifacts, not to select a universally best language from unnormalized examples.
 
@@ -105,9 +117,11 @@ artifacts, not to select a universally best language from unnormalized examples.
    guard capture or tree-arity experiments on isolated compiler branches. They
    are optimization strategies, not diagnosed correctness bugs. Selection/reset/
    acknowledgement and return-to-zero behavior must qualify after a change.
-5. Match dot/quad/cubic multiplier architecture before intrinsic compiler claims.
-   Their current Balsa iterative versus FlaxC native arithmetic remains a source
-   confound. Plan additional native resource use explicitly.
+5. Dot now has an expanded Balsa architecture control, but its DR layout is
+   rejected. Diagnose general routing controls before a matched DR/DR physical
+   comparison; do not waive shorts or apply target repairs. Quadratic/cubic
+   architectures remain unmatched. Further substantial runs need resource
+   approval. [Dot results and analysis](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/DOT-MULTIPLIER-ARCHITECTURE.md).
 6. Original Balsa DR ALU/cubic router failures predate final load replacement;
    FlaxC cubic has two dangling-wire warnings, not reported opens. They need
    separate general diagnosis, no density sweep/target ECO/waiver. Original GCD
