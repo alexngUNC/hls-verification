@@ -41,6 +41,29 @@ The completion and selector differences are directly traced in generated
 circuits. Their current measured costs are not guaranteed removable savings or
 a universal ranking of the languages.
 
+### Circuit evidence for each method difference
+
+Tracing the cost of existing circuitry is distinct from changing one compiler
+feature and measuring the resulting net savings.
+
+| Difference | Demonstrating circuit | Evidence and limits |
+|---|---|---|
+| Write-completion sharing | IIR, accumulator, matched counter | IIR state writes use 48 completion ANDs in FlaxC versus 16 shared ANDs in Balsa DR. The extra 32 mapped ANDs occupy 0.01280 mm². Ownership is traced; sharing has not been implemented in FlaxC to measure net savings. |
+| Completion-tree structure | Accumulator | Its 18-bit command completion uses 17 C2 elements in FlaxC versus nine mixed C2/C3 elements in Balsa, demonstrating arity without multiple write sites. Total completion-tree area is 0.08400 versus 0.02912 mm²; that total also includes sharing and selector differences. |
+| Branch-selection storage | IIR, accumulator | FlaxC retains four additional selector bits, including eight completion ANDs. Extra hardware is traced; its complete physical cost has not been isolated, nor a version without it verified. |
+| Datapath construction | Decision tree | Balsa DR's computational/completion C3 structures occupy 0.47136 mm²; the entire FlaxC circuit occupies 0.42304 mm². This locates substantial template cost. Different indication assumptions and preservation policies prevent calling it automatically removable overhead. |
+| Input protocol | IIR, accumulator | Different native request/acknowledgement responsibilities are confirmed. Their isolated area/power impact has not been measured; a matched-interface control is still needed. |
+
+The strongest controlled before/after evidence concerns source copies: removing
+them reduced FlaxC IIR area 12.08% and accumulator area 15.10%, with both versions
+independently verified. We can identify generated structures contributing
+physical cost, but cannot claim that changing a synthesis method saves exactly
+their current area: replacement control, routing and loading also matter.
+
+Evidence: [source-control analysis](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md),
+[matched-counter trace](COUNTER-WRITE-COMPLETION.md), and
+[cross-circuit method audit](COMPLETION-ACROSS-CIRCUITS.md).
+
 ## Strongest controlled results
 
 | Factor | Confirmed result | Interpretation |
