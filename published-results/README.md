@@ -42,6 +42,6 @@ older reference. Older tables remain intact.
 
 
 The [corrected-flow reference](reference-v2-2026-12-01/README.md) applies the
-qualified feedback/loading policies to all eleven presets. Its snapshot currently
-contains 24 qualified rows and three physical rejections; remaining rows are explicitly pending. Historical
+qualified feedback/loading policies to all eleven presets. The completed cohort
+contains 28 qualified rows and five physical rejections; no rows remain pending. Historical
 results above remain preserved.

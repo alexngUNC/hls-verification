@@ -186,3 +186,29 @@ requires a type change, so retaining other loads cannot be assumed to cure it.
 The Balsa GCD tie-low net has no dedicated load; neighborhood routing may matter.
 These observations strengthen the need for a controlled physical test, not a
 promise that the prototype fixes every short.
+
+
+## Final cubic outcomes
+
+The original immutable cohort is complete: **28 accepted and five rejected**.
+Cubic bundled passes; its DR pair adds two rejections:
+
+- **Balsa DR cubic:** one MT2 wire-to-wire short. All three electrical-limit
+  checks and connectivity pass. Router summaries report one DRC before and
+  after reconstruction; this is not localized as a newly introduced late short.
+  No routed replay/power was run for the rejected row.
+- **FlaxC cubic:** native DRC passes, but connectivity reports **two dangling-wire
+  warnings**. The report does not identify opens or missing endpoint connections.
+  The maintained strict clean-connectivity requirement rejects this case; no
+  warning was waived and no routed replay/power was launched. Whether load
+  replacement left the stubs has not been isolated.
+- Raw runs are `runs/demos/reference-v2-cubic-20261201/cubic/BACKEND/`.
+  Inspect `out/reports/drc_gen3.rpt`, `conn_gen3.rpt` and `out/electrical.json`.
+  Raw licensed reports remain ignored. The final route-stage audit covers all
+  33 terminal rows, replacing the earlier partial diagnostic snapshot.
+
+The original driver has exited and its native lease is absent. Final independent
+collection accepts 28 rows; failed rows have no primary area/power values.
+No compiler functional bug has been established by these physical rejections.
+The separate reconciliation candidate passes 83 software tests but still needs
+additional-batch resource approval and real Innovus/Xcelium qualification.

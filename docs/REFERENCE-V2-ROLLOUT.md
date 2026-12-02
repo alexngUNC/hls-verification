@@ -151,3 +151,13 @@ pingpong layout. Check live status rather than restarting completed jobs.
 After interruption, confirm that no native watchdog/lease is still active before
 using `--resume`. The original user approval covers the larger plan entries at
 up to four cores, sequentially and at low priority.
+
+
+## Completed outcome
+
+All 33 rows were attempted; independent final collection accepts 28 and rejects
+five, with no pending rows. [Final tables and figures](../published-results/reference-v2-2026-12-01/README.md).
+Rejections are Balsa DR ALU/GCD/cubic and FlaxC GCD/cubic: four shorts and two
+dangling-wire warnings in the fifth case. Those layouts have no qualified
+primary area/power measurements. [Failure evidence and next controls](REFERENCE-V2-FAILURES.md).
+The approved driver has stopped. No reconciliation experiment is queued.

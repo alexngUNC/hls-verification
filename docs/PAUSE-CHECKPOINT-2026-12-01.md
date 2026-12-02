@@ -1,5 +1,7 @@
 # Pause and resume checkpoint — 1 December 2026
 
+Historical snapshot. The [current investigation checkpoint](INVESTIGATION-CHECKPOINT.md) records the completed batch and subsequent work.
+
 The user requested a token-usage pause. No new reconciliation experiment was
 launched. The already-approved, finite reference batch continues cubic in the
 background and exits after its prescribed workloads; it is not a retry service.

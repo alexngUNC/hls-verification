@@ -169,3 +169,10 @@ flow tests pass**, with the 18 common checks unchanged (77 total). Six saved-dat
 CLI checks independently reproduce the bulk-rebuild desired load multiset using
 the real all-corner planner/ownership validator. No native integration or new
 physical qualification is claimed for this prototype.
+
+
+Original corrected-reference cohort completed: independent final collection
+accepts 28/33 rows and preserves five native geometry/connectivity rejections.
+The separate experimental branch has 65 public plus 18 common passing tests
+(83 total), including six new native-plan/receipt fixtures. Its Cadence
+qualification is still pending; software tests are not a native flow pass.

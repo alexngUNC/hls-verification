@@ -1,8 +1,8 @@
 # Corrected-flow physical reference
 
-**24/33 rows qualified.** Historical reference tables remain unchanged.
+**28/33 rows qualified.** Historical reference tables remain unchanged.
 
-Progress snapshot: 6 rows are still pending/unqualified; the live queue may be further ahead.
+The run has completed; rejected rows, if any, remain excluded from primary metrics.
 
 [CSV](results.csv) · [Evidence/provenance JSON](results.json) · [Rollout protocol](../../docs/REFERENCE-V2-ROLLOUT.md)
 
@@ -27,8 +27,8 @@ The historical reference mixed densities, hierarchy guides and older activity se
 | alu8 | 0.42176 / 171.58 / 1,426 | PHYSICAL_FAILED | 1.27736 / 508.15 / 4,205 |
 | gcd8 | 0.43208 / 189.32 / 1,258 | PHYSICAL_FAILED | PHYSICAL_FAILED |
 | quadratic | 0.82624 / 301.66 / 2,450 | 3.42536 / 1909.17 / 11,952 | 0.89384 / 306.83 / 2,689 |
-| dot4_stream | PENDING | PENDING | PENDING |
-| cubic | PENDING | PENDING | PENDING |
+| dot4_stream | 0.83536 / 342.74 / 2,418 | 2.68208 / 1199.82 / 9,539 | 1.29160 / 515.80 / 4,108 |
+| cubic | 1.20624 / 499.44 / 3,414 | PHYSICAL_FAILED | PHYSICAL_FAILED |
 
 Area is active standard-cell area in mm², excluding fillers; core/die outlines are separate fields in CSV/JSON.
 
@@ -205,13 +205,17 @@ Four streamed operand pairs feed one result. Balsa uses an explicit iterative mu
 
 | Flow | Active cells | Load cells | Area mm² | Modeled µW | Status |
 |---|---:|---:|---:|---:|---|
-| Balsa bundled | — | — | — | — | PENDING |
-| Balsa DR | — | — | — | — | PENDING |
-| FlaxC DR | — | — | — | — | PENDING |
+| Balsa bundled | 2,418 | 883 | 0.83536 | 342.73785 | PASS |
+| Balsa DR | 9,539 | 3,606 | 2.68208 | 1199.82239 | PASS |
+| FlaxC DR | 4,108 | 1,503 | 1.29160 | 515.79830 | PASS |
 
-- Balsa bundled: Not complete; no qualified primary metrics
-- Balsa DR: Not complete; no qualified primary metrics
-- FlaxC DR: Not complete; no qualified primary metrics
+Dedicated-load area shares: Balsa bundled 22.7%, Balsa DR 33.0%, FlaxC DR 27.0%. These are area shares, not power attribution.
+Reconstructed dedicated-load leakage (µW): Balsa bundled 36.816, Balsa DR 148.949, FlaxC DR 37.397. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
+Measured workload features: `{"maximum-inputs": 1, "multiple-products": 33, "single-product": 23, "zero": 8}`.
+Protected delay cells / area share: Balsa bundled 224 / 10.7%, Balsa DR 0 / 0.0%, FlaxC DR 0 / 0.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
+
+FlaxC/Balsa DR ratios: active area 0.482×; modeled power 0.430×. Remaining non-load areas: Balsa DR 1.79632 mm²; FlaxC 0.94280 mm².
+The native mapped-before-constraints metrics and routed cell histograms in the evidence JSON locate costs before/after physical optimization. Higher-level ownership, decomposition and sizing still need tracing before attributing the whole difference to a compiler method.
 
 ## cubic
 
@@ -219,13 +223,17 @@ The source multiplier architectures differ: Balsa uses an explicit iterative hel
 
 | Flow | Active cells | Load cells | Area mm² | Modeled µW | Status |
 |---|---:|---:|---:|---:|---|
-| Balsa bundled | — | — | — | — | PENDING |
-| Balsa DR | — | — | — | — | PENDING |
-| FlaxC DR | — | — | — | — | PENDING |
+| Balsa bundled | 3,414 | 1,246 | 1.20624 | 499.43863 | PASS |
+| Balsa DR | — | — | — | — | PHYSICAL_FAILED |
+| FlaxC DR | — | — | — | — | PHYSICAL_FAILED |
 
-- Balsa bundled: Not complete; no qualified primary metrics
-- Balsa DR: Not complete; no qualified primary metrics
-- FlaxC DR: Not complete; no qualified primary metrics
+- Balsa DR: Native rejected checks: drc_passed. Original stage diagnostic: Unresolved tool errors in runs/demos/reference-v2-cubic-20261201/cubic/balsa-dual-rail/innovus-console.log: []
+- FlaxC DR: Native rejected checks: connectivity_passed. Original stage diagnostic: Unresolved tool errors in runs/demos/reference-v2-cubic-20261201/cubic/flaxc/innovus-console.log: []
+
+Dedicated-load area shares: Balsa bundled 23.2%. These are area shares, not power attribution.
+Reconstructed dedicated-load leakage (µW): Balsa bundled 55.560. This is a Liberty/VCD model attribution, not independent analog measurement or total load-cell dynamic power.
+Measured workload features: `{"maximum-inputs": 1, "x-nonzero": 63, "x-zero": 1, "zero-coefficients": 2}`.
+Protected delay cells / area share: Balsa bundled 240 / 8.0%. These implement the existing bundled target margin, not an intrinsic language requirement or proven minimum.
 
 ## Reproduce
 
@@ -240,5 +248,4 @@ python3 flow/reference_publish.py runs/reference-v2-collection --output publishe
 Use fresh output names. Raw native databases, PDK files, machine paths and waveforms remain outside Git. Failures and historical values are preserved.
 
 
-[Cross-circuit completion comparison](../../docs/COMPLETION-ACROSS-CIRCUITS.md)
-traces costs in the first six qualified pairs. [Rejection details and next steps](../../docs/REFERENCE-V2-FAILURES.md) explain failed rows and a separately unverified load-reuse projection.
+[Cross-circuit completion comparison](../../docs/COMPLETION-ACROSS-CIRCUITS.md) traces the first six qualified pairs. [Rejections and next experiments](../../docs/REFERENCE-V2-FAILURES.md) distinguish routing shorts/dangling-wire checks from functional verification, and describe the separately unqualified reconciliation candidate.

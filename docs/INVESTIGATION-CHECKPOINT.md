@@ -1,8 +1,7 @@
 # Investigation checkpoint — December 1, 2026
 
-**Latest pause/resume state:** [1 December checkpoint](PAUSE-CHECKPOINT-2026-12-01.md).
-27 rows complete in the live runner; cubic continues as the final approved case.
-Experimental reconciliation is separate and has no native qualification.
+**Current resume state:** the original cohort finished: **28 qualified / five physical rejections**, no pending rows or active native job. [Final results](../published-results/reference-v2-2026-12-01/README.md).
+The [pause checkpoint](PAUSE-CHECKPOINT-2026-12-01.md) is historical. Experimental reconciliation remains separate and has no native qualification.
 
 ## Objective and present conclusion
 
@@ -339,3 +338,17 @@ pair, failed ALU DR, pingpong all flows), with two extra unit regressions.
 Aggregate proof is curated as `load-reconciliation-prototype.json`; full actions
 stay ignored. This is **not** native integration or a routing/functional pass.
 The active cohort remains unchanged; do not edit frozen common helpers yet.
+
+
+On resume, independent final collection verified 28/33 rows. Cubic bundled
+passes; Balsa DR cubic has one MT2 short and FlaxC cubic has two dangling-wire
+warnings (DRC itself passes). The full reference publication was refreshed,
+preserving every earlier accepted measurement/hash and all supplemental evidence.
+The detached driver and native lease were confirmed stopped on the host.
+
+The separate branch now has 83 passing software tests, including six native-
+receipt fixtures. They exposed/fixed acceptance of incorrect cached action
+counts. Tcl completeness/legacy/zero-addition guards pass without EDA. Native
+qualification remains unverified. Branch `reconcile-final-loads`, commit 3a38814,
+has a concrete six-case GCD/pingpong plan; additional resource permission was
+requested asynchronously and is pending. Do not launch until answered.

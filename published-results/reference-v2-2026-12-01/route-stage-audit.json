@@ -1,6 +1,6 @@
 {
   "scope": "Temporal native router summaries, not an isolated causal repair or independent DRC",
-  "status_snapshot_sha256": "e2e2afe2e269b1a556740d77e10b1330d854fb6270ca2211bb6c0c000d037560",
+  "status_snapshot_sha256": "5fe623d6e19ae520216189e33d18c777c171431f55295fd777855fd2ae2b9fb0",
   "producer_sha256": "bf36d624e31f86d7abfa71ea0de39e6c1268b029937c300441a01c27caa9feb7",
   "rows": [
     {
@@ -947,6 +947,216 @@
         "connectivity_passed": true
       },
       "native_certificate_sha256": "00a9456d759aedb2fb66e93937c284ffc24b6b0760c01756b987c81e42251551"
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "audit_status": "OBSERVED",
+      "rebuild_marker_line": 3013,
+      "last_pre_rebuild_router_drc_count": 0,
+      "last_post_rebuild_router_drc_count": 0,
+      "late_unplaced_ratio_percent": 36.52,
+      "eco_place_warning": true,
+      "log_sha256": "aaa50910964462d6872d4d0e982bee0cdcda6ac6d0ed0ae5f1162bf59f8c4636",
+      "load_reuse_projection": {
+        "scope": "Static exact-multiset reuse candidates, not a verified placement/routing repair",
+        "old_loads": 877,
+        "desired_loads": 883,
+        "reusable_load_candidates": 757,
+        "new_loads_needed": 126,
+        "old_loads_to_remove": 120,
+        "reuse_fraction_of_desired": 0.8573046432616082,
+        "nonload_pin_graph_and_ports_equal": true,
+        "hashes": {
+          "old": "5068ca2a870d385de89950efb177ef7ecc5b48e6b738ad7e05179633d5a549c1",
+          "desired": "32d7017aac30ea437f36c93a571a64017dc3446ad2b3593214876e6ab2c63d82",
+          "before": "313f8df7fa7a7d697917041d6efdec3299051baf62f26308645d47387fb93653",
+          "after": "1a719e34335e816014abadf991767b84911d47631aa276af00a57cf88c956e8a",
+          "ports_before": "97eab0b119c23d6ed41679b959ce981df16891ecf1e8c88c016bddcb4051dd22",
+          "ports_after": "97eab0b119c23d6ed41679b959ce981df16891ecf1e8c88c016bddcb4051dd22"
+        }
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_certificate_sha256": "13a0880e78aa23e86e65ddce0370d938435023f2d85ecde173c4396583984a00"
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "audit_status": "OBSERVED",
+      "rebuild_marker_line": 3053,
+      "last_pre_rebuild_router_drc_count": 0,
+      "last_post_rebuild_router_drc_count": 0,
+      "late_unplaced_ratio_percent": 37.8,
+      "eco_place_warning": true,
+      "log_sha256": "19bede305132e553752c8723aa71c9cfe98c4d0df1e77d0ffe5c1d0815055b7c",
+      "load_reuse_projection": {
+        "scope": "Static exact-multiset reuse candidates, not a verified placement/routing repair",
+        "old_loads": 3606,
+        "desired_loads": 3606,
+        "reusable_load_candidates": 2891,
+        "new_loads_needed": 715,
+        "old_loads_to_remove": 715,
+        "reuse_fraction_of_desired": 0.8017193566278424,
+        "nonload_pin_graph_and_ports_equal": true,
+        "hashes": {
+          "old": "de652d006446393297b915163268ca8ebccd502372d68061c2c273104f0f66b6",
+          "desired": "3f9eb92bde47390fd7ce3f2f762ebd8dacc1335f1af94db16189674a708aed37",
+          "before": "cb01b2e8de7f097a23021352653f00364490f1a43baddbf645229a6691bb1599",
+          "after": "e444216c279e16468fb62e4083d09133176ae8986b7ef8c4c45bc846e506e3b1",
+          "ports_before": "b5ae9cc31a093a0f821454327d51fc3afbbe4f10512c3b1eadde1c3691288002",
+          "ports_after": "b5ae9cc31a093a0f821454327d51fc3afbbe4f10512c3b1eadde1c3691288002"
+        }
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_certificate_sha256": "9e369bb830660c19123d36bda88432b4e39070f4ab02b8e457320fcc716cd14b"
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "flaxc",
+      "status": "PASS",
+      "audit_status": "OBSERVED",
+      "rebuild_marker_line": 3035,
+      "last_pre_rebuild_router_drc_count": 0,
+      "last_post_rebuild_router_drc_count": 0,
+      "late_unplaced_ratio_percent": 36.59,
+      "eco_place_warning": true,
+      "log_sha256": "50fc18b762f3349845d340c81d5810038e8b490e89524515b58700220e36b1bd",
+      "load_reuse_projection": {
+        "scope": "Static exact-multiset reuse candidates, not a verified placement/routing repair",
+        "old_loads": 1503,
+        "desired_loads": 1503,
+        "reusable_load_candidates": 1382,
+        "new_loads_needed": 121,
+        "old_loads_to_remove": 121,
+        "reuse_fraction_of_desired": 0.9194943446440452,
+        "nonload_pin_graph_and_ports_equal": true,
+        "hashes": {
+          "old": "289156c8a7d548befce5c6a2c639832df1e0a29bb0d1b7d1e9f0acdca0d3286e",
+          "desired": "16a87ff03dc9963d65663df9a993e8485493ed65f0f9ca8a46c6ce55a1f912cc",
+          "before": "1e5b92dcaca107e7b64f754e30c37b95103ee7f181c1d975bfe5c0d7be32fbb8",
+          "after": "dc08ac645dd3f8b970e479332c7c25dbc0df5d5387222c7dd590840f7ba9329e",
+          "ports_before": "74dfdfd3e6ba880464b96f8bcc813eb4044a05713f09774c41aa1a6d89a3ebff",
+          "ports_after": "74dfdfd3e6ba880464b96f8bcc813eb4044a05713f09774c41aa1a6d89a3ebff"
+        }
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_certificate_sha256": "2c694ca01dfeebcc67ff02ba00657c76aedfd4225eff53592fd7c956fb2194d4"
+    },
+    {
+      "design": "cubic",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "audit_status": "OBSERVED",
+      "rebuild_marker_line": 3014,
+      "last_pre_rebuild_router_drc_count": 0,
+      "last_post_rebuild_router_drc_count": 0,
+      "late_unplaced_ratio_percent": 36.5,
+      "eco_place_warning": true,
+      "log_sha256": "088867a01c25d1ec5b25088d8da46b9745f476e0da040d6b09d5a63026c7504e",
+      "load_reuse_projection": {
+        "scope": "Static exact-multiset reuse candidates, not a verified placement/routing repair",
+        "old_loads": 1227,
+        "desired_loads": 1246,
+        "reusable_load_candidates": 1034,
+        "new_loads_needed": 212,
+        "old_loads_to_remove": 193,
+        "reuse_fraction_of_desired": 0.8298555377207063,
+        "nonload_pin_graph_and_ports_equal": true,
+        "hashes": {
+          "old": "c4072d21fb0d2c5c9b726d1be5d60c7e1f3f367538076073fa064f3f6beba04d",
+          "desired": "f6b7ccc4ffc8701355665f2cd42c2c335b764891f215a582bae95652102fe5ac",
+          "before": "b3f8fa2390d71348a864cb318eec1ac0c7606ea9e1b40e7f52ebaad98130477e",
+          "after": "ce87930b653d052f92770a927f27e53a1360ff0cefbb9b27e089b026a584b892",
+          "ports_before": "5b7513befec3e5df65e9a27b23c8cf2c47efa1e67dd53cb147d75a4977657dbf",
+          "ports_after": "5b7513befec3e5df65e9a27b23c8cf2c47efa1e67dd53cb147d75a4977657dbf"
+        }
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_certificate_sha256": "59201934c88e9a3dbd7b85d05587ecdbc132b78992cb72521755f27fdc675227"
+    },
+    {
+      "design": "cubic",
+      "backend": "balsa-dual-rail",
+      "status": "PHYSICAL_FAILED",
+      "audit_status": "OBSERVED",
+      "rebuild_marker_line": 3482,
+      "last_pre_rebuild_router_drc_count": 1,
+      "last_post_rebuild_router_drc_count": 1,
+      "late_unplaced_ratio_percent": 37.67,
+      "eco_place_warning": true,
+      "log_sha256": "ac39cd75dc11cea22413795abdc3aade2c7aed4db3a418cbfb663b042743f731",
+      "load_reuse_projection": {
+        "scope": "Static exact-multiset reuse candidates, not a verified placement/routing repair",
+        "old_loads": 5602,
+        "desired_loads": 5602,
+        "reusable_load_candidates": 4579,
+        "new_loads_needed": 1023,
+        "old_loads_to_remove": 1023,
+        "reuse_fraction_of_desired": 0.8173866476258479,
+        "nonload_pin_graph_and_ports_equal": true,
+        "hashes": {
+          "old": "de279eb729c1216d35febf88353e5de89bd628c33e4c1ddc01012b345679de2d",
+          "desired": "920416d37a2ce61c55f2af0d8e18aa9f8fda7eddbb6ecb7e80299b563adfff86",
+          "before": "104a759209cd7c5c9218394911396105b9e73abd52b5f8fb6273126a390aac78",
+          "after": "179e7f970100198d235bdbc7fac40f18333ce515fac7c053625dfb1be5969111",
+          "ports_before": "33c98104110d57218d7df873a924e1b283758311d5a622e4277fe85a991e3daf",
+          "ports_after": "33c98104110d57218d7df873a924e1b283758311d5a622e4277fe85a991e3daf"
+        }
+      },
+      "native_geometry": {
+        "drc_passed": false,
+        "connectivity_passed": true
+      },
+      "native_certificate_sha256": "b7e8a7fe711c9dae53b74ad91d133b8c7a8e860d9d08a62868f8e32bc85ab33d"
+    },
+    {
+      "design": "cubic",
+      "backend": "flaxc",
+      "status": "PHYSICAL_FAILED",
+      "audit_status": "OBSERVED",
+      "rebuild_marker_line": 4098,
+      "last_pre_rebuild_router_drc_count": 0,
+      "last_post_rebuild_router_drc_count": 0,
+      "late_unplaced_ratio_percent": 36.07,
+      "eco_place_warning": true,
+      "log_sha256": "dff4c8d7d5d7b0a4b8a671640a8425e5f243321781c1725d9a2073fa6995f8f7",
+      "load_reuse_projection": {
+        "scope": "Static exact-multiset reuse candidates, not a verified placement/routing repair",
+        "old_loads": 5070,
+        "desired_loads": 5097,
+        "reusable_load_candidates": 4746,
+        "new_loads_needed": 351,
+        "old_loads_to_remove": 324,
+        "reuse_fraction_of_desired": 0.9311359623307828,
+        "nonload_pin_graph_and_ports_equal": true,
+        "hashes": {
+          "old": "b6fb4b4c7567cc3ba1349e4144e8573fd2bc698347f9fcd5154e7eede60af54f",
+          "desired": "e8cc39ab28535552b69102256f297c245187cf8f083dcff3bd3ad2d224152adc",
+          "before": "dce83633d8f2f280f6eb5f31ab6b7ab4bfc249a36315095e8b5d81ee8e759658",
+          "after": "56f4d39cee9cd239582f1f16f39a19b7a5c8e2e18700162dbf64f69415187a44",
+          "ports_before": "cc82f0902f2e68028559486a1a03b8a4e5cd3ebc2c1bb99a60adfe6d30a1d2d8",
+          "ports_after": "cc82f0902f2e68028559486a1a03b8a4e5cd3ebc2c1bb99a60adfe6d30a1d2d8"
+        }
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": false
+      },
+      "native_certificate_sha256": "45ec43cc6043f7bbe00992f4dac508debda08af11c407247ad167575e9987f00"
     }
   ]
 }

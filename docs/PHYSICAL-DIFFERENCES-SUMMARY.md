@@ -1,5 +1,7 @@
 # Why the physical results differ: concise summary
 
+**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. No native job remains active. The separate reconciliation candidate has software validation only; additional physical controls await approval.
+
 We have traced differences to source architecture, generated circuit templates,
 and synthesis/APR behavior. The [per-circuit analysis](REFERENCE-ANALYSIS.md)
 contains the measured breakdowns for the eleven-circuit reference study.
@@ -78,3 +80,18 @@ decision-tree gap: 392 of 402 Balsa C3s occur inside comparison components. Thei
 1,608 mapped gates alone occupy 0.47136 mm², before 0.01056 mm² local ties and
 separate dedicated loads; the whole FlaxC tree is 0.42304 mm². These are
 state-holding computational templates, not removable protocol-only overhead.
+
+
+The completed dot-product triple measures area 0.83536 / 2.68208 / 1.29160 mm²
+and modeled power 342.74 / 1199.82 / 515.80 µW (bundled / Balsa DR / FlaxC DR).
+All three pass the declared checks. The source multiplier architectures remain
+different, so this is an implementation comparison, not isolated multiplication
+synthesis efficiency. Cubic has only a qualified bundled row in this corrected
+cohort; its two DR rows are rejected and must not receive numeric comparisons.
+
+The new rejections expose physical-flow robustness work: GCD's first observed
+shorts follow late load placement/routing; ALU/cubic Balsa DR already report a
+router violation before reconstruction. FlaxC cubic has dangling wire warnings.
+The [failure analysis](REFERENCE-V2-FAILURES.md) separates these from HLS logic
+and records the unqualified exact-load-reuse candidate. No root cause is being
+assigned to a compiler merely from a physical rejection.

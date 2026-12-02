@@ -173,6 +173,6 @@ corrected feedback/loading and independent final collection. The approved plan
 is `docs/reference-v2-plan.json`. The [current qualified snapshot](published-results/reference-v2-2026-12-01/README.md) contains tables, plots and evidence; pending rows are explicit. Live run details remain in ignored runs.
 
 
-[Latest investigation pause/resume checkpoint](docs/PAUSE-CHECKPOINT-2026-12-01.md)
-records the bounded background batch, published-versus-live result counts and
-the separate unqualified flow experiment.
+[Current investigation checkpoint](docs/INVESTIGATION-CHECKPOINT.md) records
+the completed 28/33 corrected reference, five preserved physical rejections, and
+the separate flow experiment awaiting native qualification.
