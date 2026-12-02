@@ -78,7 +78,11 @@ def main():
                  '--timing-model',policy['timing_model'],'--feedback-policy',policy['feedback_policy'],
                  '--placement-policy',policy['placement_policy'],'--load-policy',policy['load_policy'],
                  '--run-id',run_id,'--color','never']
-        if entry['source_override']:command+=['--flaxc-source',str(ROOT/entry['source_override'])]
+        if entry['source_override']:
+            families={'flaxc' if c['backend']=='flaxc' else 'balsa' for c in group}
+            if len(families)!=1:raise ValueError('A source override must target one source language')
+            flag='--flaxc-source' if families=={'flaxc'} else '--balsa-source'
+            command+=[flag,str(ROOT/entry['source_override'])]
         batch=ROOT/'runs/demos'/run_id
         if batch.exists():command+=['--resume']
         print('PHYSICAL',run_id,'cores',cpus,flush=True)

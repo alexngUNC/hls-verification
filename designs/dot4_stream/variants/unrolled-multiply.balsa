@@ -1,0 +1,43 @@
+-- Architecture control: compile-time-expanded unsigned 8x8 multiplication.
+-- No runtime multiplier loop, intermediate product variable, or partial-sum storage.
+-- Each partial product is AND gating and constant wiring; additions form a chain.
+type Byte is 8 bits
+type Product is 16 bits
+type Sum is 20 bits
+type ByteBits is record b0 : bit; b1 : bit; b2 : bit; b3 : bit;
+  b4 : bit; b5 : bit; b6 : bit; b7 : bit end
+function BitMask (b : bit) = (ByteBits {b,b,b,b,b,b,b,b} as Byte)
+type Row0 is record value : Byte; high : 8 bits end
+function Partial0 (a : Byte; b : bit) = (Row0 {(a and BitMask(b)), 0} as Product)
+type Row1 is record low : 1 bits; value : Byte; high : 7 bits end
+function Partial1 (a : Byte; b : bit) = (Row1 {0, (a and BitMask(b)), 0} as Product)
+type Row2 is record low : 2 bits; value : Byte; high : 6 bits end
+function Partial2 (a : Byte; b : bit) = (Row2 {0, (a and BitMask(b)), 0} as Product)
+type Row3 is record low : 3 bits; value : Byte; high : 5 bits end
+function Partial3 (a : Byte; b : bit) = (Row3 {0, (a and BitMask(b)), 0} as Product)
+type Row4 is record low : 4 bits; value : Byte; high : 4 bits end
+function Partial4 (a : Byte; b : bit) = (Row4 {0, (a and BitMask(b)), 0} as Product)
+type Row5 is record low : 5 bits; value : Byte; high : 3 bits end
+function Partial5 (a : Byte; b : bit) = (Row5 {0, (a and BitMask(b)), 0} as Product)
+type Row6 is record low : 6 bits; value : Byte; high : 2 bits end
+function Partial6 (a : Byte; b : bit) = (Row6 {0, (a and BitMask(b)), 0} as Product)
+type Row7 is record low : 7 bits; value : Byte; high : 1 bits end
+function Partial7 (a : Byte; b : bit) = (Row7 {0, (a and BitMask(b)), 0} as Product)
+function Multiply (a : Byte; b : Byte) = (((((((Partial0(a,#b[0]) + Partial1(a,#b[1]) as Product) + Partial2(a,#b[2]) as Product) + Partial3(a,#b[3]) as Product) + Partial4(a,#b[4]) as Product) + Partial5(a,#b[5]) as Product) + Partial6(a,#b[6]) as Product) + Partial7(a,#b[7]) as Product)
+
+procedure dot_stream (input A : Byte; input B : Byte; output D : Sum) is
+ variable a, b : Byte
+ variable i : 3 bits
+ variable acc : Sum
+begin
+ loop
+   acc := 0; i := 0;
+   loop while i < 4 then
+     begin A -> a || B -> b end;
+     acc := (acc + (Multiply(a,b) as Sum) as Sum);
+     i := (i + 1 as 3 bits)
+   end;
+   D <- acc
+ end
+end
+

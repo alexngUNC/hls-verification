@@ -1,0 +1,143 @@
+{
+  "scope": "Explicit source controls; finite three-corner replay with clamping; modeled power, not physical signoff",
+  "producer_sha256": "adaa4c349b1bea1954541fd71e3597b8dfb034dda6dddf74cd7431f617b26764",
+  "plan_sha256": "724c30356599d1a43a51a58b98f7b1d8437131e820bf82a744ba8371aa5bd47c",
+  "status_sha256": "db8f6921b9611d8c4c66d518b4aa7632e46f75e4de83c30eb4837d1ab174af32",
+  "area_library_sha256": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+  "library_views": [
+    [
+      "G3SC_T5_fas_min_1p65v_55c_nldm.lib",
+      "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+    ],
+    [
+      "G3SC_T5_slo_max_1p35v_-10c_nldm.lib",
+      "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4"
+    ],
+    [
+      "G3SC_T5_typ_nom_1p50v_25c_nldm.lib",
+      "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd"
+    ]
+  ],
+  "constraints_sha256": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+  "external_environment": {
+    "FLX_DRIVER": "BUF_X2RL_T5",
+    "FLX_OUTPUT_LOAD_PF": "0.02",
+    "FLX_MINLOAD": "1"
+  },
+  "rows": [
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-bundled-data",
+      "profile": "unrolled-multiply",
+      "run_id": "dot-unrolled-physical-20261202",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "core_area_mm2": 1.93752,
+      "die_area_mm2": 2.027632,
+      "native_inventory_crosschecked": true,
+      "active_cells": 3131,
+      "area_mm2": 1.00712,
+      "dedicated_load_cells": 1021,
+      "load_area_mm2": 0.21872,
+      "preserved_delay_cells": 96,
+      "delay_area_mm2": 0.0384,
+      "tie_cells": 265,
+      "tie_area_mm2": 0.0212,
+      "cell_histogram": {
+        "INV_X4RL_T5": 734,
+        "INV_X2PC_T5": 241,
+        "INV_X1PC_T5": 105,
+        "TIELO_T5": 255,
+        "CLKBUF_F4X2PC_T5": 31,
+        "LAT_X4PC_T5": 62,
+        "INV_X2RL_T5": 299,
+        "DLY4_X1RL_T5": 96,
+        "INV_X4PC_T5": 1,
+        "MX2_X4RL_T5": 108,
+        "AND2_X2RL_T5": 131,
+        "OAI21_X4RL_T5": 8,
+        "NOR3_X4RL_T5": 38,
+        "CLKBUF_X2PC_T5": 72,
+        "NOR2_X1RL_T5": 171,
+        "AOI21_X4RL_T5": 26,
+        "OR2_X4RL_T5": 51,
+        "MXI2_X2RL_T5": 139,
+        "TIEHI_T5": 10,
+        "XOR2_X2RL_T5": 224,
+        "XOR2_X4RL_T5": 3,
+        "XOR2_X1RL_T5": 51,
+        "OAI21_X1RL_T5": 1,
+        "NAND3_X2RL_T5": 15,
+        "NAND2_X4RL_T5": 2,
+        "AND3_X4RL_T5": 54,
+        "AOI21_X1RL_T5": 81,
+        "OR3_X4RL_T5": 54,
+        "MX2_X1RL_T5": 56,
+        "CLKBUF_F2X2PC_T5": 12
+      },
+      "port_path_optimization_objectives_ns": [
+        75000.0
+      ],
+      "netlist_sha256": "cc3772f2259b593f34ecd32d4aeb86008dad7f8d7f8122a779d59f18aff487b0",
+      "power_uw": 387.18163,
+      "dynamic_power_uw": 1.3949,
+      "mapped_before_constraints_cells": 1667,
+      "mapped_before_constraints_area_mm2": 0.83712,
+      "mapped_before_constraints_histogram": {
+        "LAT_X1PC_T5": 62,
+        "INV_X1RL_T5": 296,
+        "DLY4_X1RL_T5": 96,
+        "MX2_X1RL_T5": 164,
+        "AND2_X1RL_T5": 131,
+        "OAI21_X1RL_T5": 9,
+        "NOR3_X1RL_T5": 38,
+        "NOR2_X1RL_T5": 171,
+        "OR2_X1RL_T5": 51,
+        "AOI21_X1RL_T5": 107,
+        "MXI2_X1RL_T5": 139,
+        "XOR2_X1RL_T5": 278,
+        "NAND3_X1RL_T5": 15,
+        "NAND2_X1RL_T5": 2,
+        "OR3_X1RL_T5": 54,
+        "AND3_X1RL_T5": 54
+      },
+      "leakage_power_uw": 385.78673000000003,
+      "dedicated_load_leakage_uw": 70.69106974786514,
+      "full_transactions_per_corner": 816,
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "single-product",
+          "multiple-products",
+          "maximum-inputs"
+        ],
+        "measured_features": {
+          "zero": 8,
+          "multiple-products": 33,
+          "maximum-inputs": 1,
+          "single-product": 23
+        }
+      },
+      "source_sha256": "967011d8ab37f2b86278b07ae4f8046f4652c965f864235d49bf05fc645291b5",
+      "run_relative": "runs/demos/dot-unrolled-physical-20261202/dot4_stream/balsa-bundled-data",
+      "hashes": {
+        "configuration": "1057ac082c367089cb78c1d1bdaa4d21a5676f3311b84cf887f3253892695103",
+        "power": "3140aa67f90504e10773f149de05681433ac4e09cd8486307f972ac985583086",
+        "elaboration_inventory": "59173fb21b847c483d6cc84166bfd12daab11e1be85d0411e9b2e9e8e4ec75f1",
+        "workload_receipt": "6583d147f73ae69cce6131e8c6cba2895bdc75603415f58976eda25989188bdc",
+        "full_vectors": "4adb00104ab511993c872a99f8701bd1eb4f10cea01a395bed7489744470a783",
+        "activity_vectors": "0a6109422d5f4bc3c8c8915c3337ba8c32d8d8e5dff2a6486c8c4a95b26c0a77"
+      }
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-dual-rail",
+      "profile": "unrolled-multiply",
+      "run_id": "dot-unrolled-physical-20261202",
+      "status": "PHYSICAL_FAILED",
+      "issue": "Native stage failed in runs/demos/dot-unrolled-physical-20261202/dot4_stream/balsa-dual-rail/innovus-console.log: PRECHECK_FAIL"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+backend,profile,category,cells,area_mm2
+balsa-bundled-data,iterative,dedicated loads,883,0.1899199999999962
+balsa-bundled-data,iterative,tie cells,221,0.01768000000000004
+balsa-bundled-data,iterative,other control/selection/completion/buffers,279,0.10519999999999997
+balsa-bundled-data,iterative,variable interfaces including storage/read/write completion,243,0.18455999999999997
+balsa-bundled-data,iterative,protected delays,224,0.08959999999999968
+balsa-bundled-data,iterative,computational operator templates,568,0.24839999999999943
+balsa-dual-rail,iterative,dedicated loads,3606,0.8857599999999787
+balsa-dual-rail,iterative,tie cells,142,0.011360000000000025
+balsa-dual-rail,iterative,variable interfaces including storage/read/write completion,1813,0.5950400000000025
+balsa-dual-rail,iterative,other control/selection/completion/buffers,329,0.1083999999999997
+balsa-dual-rail,iterative,computational operator templates,3649,1.0815199999999874
+flaxc,native-multiply,dedicated loads,1503,0.3487999999999903
+flaxc,native-multiply,other control/selection/completion/buffers,1035,0.3506400000000033
+flaxc,native-multiply,FlaxC storage primitive,192,0.04095999999999998
+flaxc,native-multiply,FlaxC expression logic,1378,0.5512000000000046
+balsa-bundled-data,unrolled-multiply,dedicated loads,1021,0.21871999999999467
+balsa-bundled-data,unrolled-multiply,tie cells,265,0.02120000000000005
+balsa-bundled-data,unrolled-multiply,other control/selection/completion/buffers,547,0.16975999999999922
+balsa-bundled-data,unrolled-multiply,variable interfaces including storage/read/write completion,109,0.07751999999999996
+balsa-bundled-data,unrolled-multiply,protected delays,96,0.03839999999999999
+balsa-bundled-data,unrolled-multiply,computational operator templates,1093,0.4815199999999974

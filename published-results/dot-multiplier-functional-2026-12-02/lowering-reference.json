@@ -1,0 +1,9 @@
+{
+  "scope": "Source-level multiplier-lowering reference; not gate equivalence or a new FlaxC run",
+  "compiler_pin": "1cb63e5e72a4ece2a567c1ed8ae4823d5e9e3def",
+  "source": "third_party/async-hls/flaxc/src/aig.cpp",
+  "source_sha256": "e220fc4c9b6160746e4a6de03229498ef257e4c9e3dd9ffc8a3d50621bc58022",
+  "mechanism": "Build shifted partial products with Boolean ANDs and accumulate using ripple-carry AIG addition; compiler loops elaborate hardware, not runtime iterations",
+  "balsa_variant": "designs/dot4_stream/variants/unrolled-multiply.balsa",
+  "balsa_variant_sha256": "967011d8ab37f2b86278b07ae4f8046f4652c965f864235d49bf05fc645291b5"
+}

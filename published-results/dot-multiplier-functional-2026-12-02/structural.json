@@ -1,0 +1,63 @@
+{
+  "scope": "Structural functional checks only; no new physical result",
+  "rows": [
+    {
+      "status": "PASS",
+      "scope": "FUNCTIONAL_REPLAY_WITH_CLAMPING_ASSUMED_ACCEPTABLE_NOT_TIMING_MODEL_QUALIFICATION",
+      "transactions": 816,
+      "exit_code": 0,
+      "stage": "abstract",
+      "sdf_enabled": false,
+      "diagnostic_only": false,
+      "verifier_sha256": "7f3d18dd2a75a8ca9b6351ae5b9f8c1c9c55fa4f0bdedec4811125e8d9c55bcb",
+      "backend": "balsa-bundled-data",
+      "run_relative": "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data",
+      "expected_and_actual_match": true,
+      "first_expected": [
+        0,
+        260100,
+        70
+      ],
+      "evidence_sha256": "35f73a739f15b9fc311fef473fc3c1791a21524d9718e804bfdb97048a19e4ae",
+      "input_hashes": {
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data/input/abstract-cells.v": "ae2960419a6438bb8b0cdd3822db7e708e0c6d88cbd30872bf9ab4f091f37110",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data/input/abstract.v": "6095eda5c23c717275be18ce8f4d16879507371fdb2d7439b641ca546f04ddf6",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data/verification/abstract/adapter.sv": "4c3957248abdfd40029d6873b0b08da7ff93f348282423a5f51e1b3b46650d72",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data/verification/abstract/bench.sv": "e0a6879f852d683529c63031b5025d220708659d053df1515585d1ec2f63c3cb",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data/verification/abstract/vectors.hex": "4adb00104ab511993c872a99f8701bd1eb4f10cea01a395bed7489744470a783",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data/design.json": "b4e38b6355eecf4912d913aa4c5be5fd50335a797174b899838eb773835741fb",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-bundled-data/vectors.json": "1a5882f3c2de6823c2ac311d65ea710d9d772246090eadc757c0d60fb43f4c59"
+      },
+      "waveform_sha256": "ea9348fc82ec97ed963fae273ce84c88029ceeaa1f429aa775ff47999d2eedd8"
+    },
+    {
+      "status": "PASS",
+      "scope": "FUNCTIONAL_REPLAY_WITH_CLAMPING_ASSUMED_ACCEPTABLE_NOT_TIMING_MODEL_QUALIFICATION",
+      "transactions": 816,
+      "exit_code": 0,
+      "stage": "abstract",
+      "sdf_enabled": false,
+      "diagnostic_only": false,
+      "verifier_sha256": "7f3d18dd2a75a8ca9b6351ae5b9f8c1c9c55fa4f0bdedec4811125e8d9c55bcb",
+      "backend": "balsa-dual-rail",
+      "run_relative": "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail",
+      "expected_and_actual_match": true,
+      "first_expected": [
+        0,
+        260100,
+        70
+      ],
+      "evidence_sha256": "7ec9aa6dc4794894165602ea5de62fe23fa62f6aa72c76a25218e4b8f424d1a0",
+      "input_hashes": {
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail/input/abstract-cells.v": "ae2960419a6438bb8b0cdd3822db7e708e0c6d88cbd30872bf9ab4f091f37110",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail/input/abstract.v": "d5ed530752bb82a6675c27cd7791ed7f81ec5c557f633de0e3e22808e17a9deb",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail/verification/abstract/adapter.sv": "8d42262d320007a9b8e821da40328bd0ece34b78cafd4395b9b4f90866d8e4ed",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail/verification/abstract/bench.sv": "e0a6879f852d683529c63031b5025d220708659d053df1515585d1ec2f63c3cb",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail/verification/abstract/vectors.hex": "4adb00104ab511993c872a99f8701bd1eb4f10cea01a395bed7489744470a783",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail/design.json": "b4e38b6355eecf4912d913aa4c5be5fd50335a797174b899838eb773835741fb",
+        "runs/demos/dot-unrolled-verify-20261202/dot4_stream/balsa-dual-rail/vectors.json": "1a5882f3c2de6823c2ac311d65ea710d9d772246090eadc757c0d60fb43f4c59"
+      },
+      "waveform_sha256": "83332b3aaf20ffc642d521c4ebf6f11378c27a4603ceb117750156d120d60608"
+    }
+  ]
+}
