@@ -1,87 +1,89 @@
-# Load reconciliation branch checkpoint — 1 December 2026
+# Reconciliation checkpoint — pause after first six controls
 
-**Work in progress. Native integration has not run in Innovus or Xcelium.**
-Software tests pass: 67 public-flow plus 18 common tests (85 total), including
-eight dedicated native-plan/receipt tests with synthetic views. Tcl completeness
-and the zero-addition/legacy placement guards were checked without EDA. Real
-Innovus command execution and Xcelium qualification remain unverified. Do not describe this branch as a verified
-physical repair.
+**Stopped at the user's request. No EDA job or study driver is running.**
+Host process identity and shared native lease were checked at this pause.
+The fresh schema-2 study has not been launched.
 
-## Purpose and root-cause evidence
+## Confirmed results
 
-The original corrected-reference cohort uses bulk final load reconstruction.
-Its two GCD DR layouts report zero router DRCs before reconstruction and one
-short after the late placement/routing sequence. The failed Balsa DR ALU already
-reports a violation before reconstruction. This localizes GCD's failure stage;
-it does not prove a specific command caused the short.
+- Original immutable reference: **28/33 qualified, five physical rejections**.
+  Its helpers and published results remain unchanged.
+- First reconciliation attempt: **3/6 qualified, three checker rejections**.
+  Pingpong Balsa DR and FlaxC, plus GCD FlaxC, pass full routed verification/power.
+- All six native runs have clean DRC/connectivity/electrical reports. Both earlier
+  GCD dual-rail shorts are absent; Balsa DR GCD still lacks routed replay/power.
+- Rejected cases: pingpong bundled, GCD bundled, GCD Balsa DR. The new checker
+  incorrectly treated cosmetic net renaming as changed wiring. Independent typed
+  endpoint diagnosis confirms preserved functional wiring and load destinations.
+  Original failed exits/statuses remain failed; no metrics were invented.
+- [First-attempt publication](../published-results/reconciliation-attempt-1-2026-12-01/README.md)
+  preserves independently collected outcomes and diagnostic evidence.
 
-The bulk sequence deletes/recreates roughly 38% of instances. The ecoPlace
-warning also occurs in passing cases, so the warning alone is not a diagnosis.
-A virtual-graph prototype reproduces the exact final desired load multiset for
-six saved cases. Reusing exact current-net/type/input matches would retain
-1,380/1,529 FlaxC GCD loads and 1,736/2,268 Balsa GCD loads. This is shared flow
-engineering, with no HLS/compiler change or hard-coded target-net repair.
+## Changes and their root cause
 
-## Implemented, not yet natively qualified
+- `reconcile-final` retains existing owned load cells that exactly match the fresh
+  all-corner required net/type/input plan, removing surplus and adding deficits.
+  Bulk reconstruction needlessly replaced many cells late in routing. GCD's old
+  shorts first appeared during that late sequence; this localizes a stage rather
+  than proving one particular command caused the short.
+- Schema-2 checker compares exact typed endpoint partitions instead of unstable
+  labels. It also explicitly checks every load's functional destination, a missing
+  predicate found in review. It rejects real net merges and wrong attachments.
+  This is a conceptual verification-model correction and implementation fix in
+  our experimental infrastructure, not a Balsa or FlaxC synthesis change.
+- Native failure messages now retain the underlying failure detail instead of an
+  opaque empty error list. Failed native stages remain rejected.
+- **94 software tests passed (76 public-flow + 18 common).** Native qualification
+  of schema 2 is pending. No compiler repository was modified.
+- The default loading policy remains unchanged; no target repair list, waiver,
+  density retry, bundled delay-margin change or timing-arc omission was added.
 
-- Opt-in `reconcile-final` configuration; defaults remain unchanged.
-- Shared all-corner ownership validator accepts the explicitly reserved new load
-  namespace when validating final mixed retained/new loads. Default import-only
-  validation remains intact.
-- Native planner computes the desired plan on a virtual graph without old owned
-  loads, preserves exact matches, and emits keep/remove/add actions.
-- Tcl preflights old types/input nets and new-name collisions before mutation,
-  changes only owned unused-output inverter loads, and places new cells.
-- A final native snapshot is planned after all timing/SDF reports. Its verifier
-  independently recomputes the plan, checks final load ownership/multiset,
-  unchanged non-load connectivity/ports, native completion and bound file hashes.
-- Cached execution checks require the new graph receipt and matching restored
-  load inventory. The receipt explicitly is **not** functional/physical acceptance.
-- Existing geometry/electrical, three-corner replay, SDF coverage and workload
-  power prerequisites remain required. No density changes or waivers are added.
+## Resume here
 
-## Required next work
+1. Read this document and inspect host study/native leases before launching.
+   Keep the original checkout's reference cohort frozen.
+2. Run the SAME six approved controls with fresh schema-2 IDs, preserving attempt 1:
 
-1. Dedicated tests now check native-plan file generation, stale/missing proof,
-   wrong counts/restored inventory, changed non-load wiring/ports, consumed
-   outputs, wrong load types and zero additions. They exposed and fixed acceptance
-   of incorrect cached action counts. These are software tests, not a native pass. The cached-count weakness existed only in this unqualified candidate; no published physical result used it.
-2. Check the Tcl command/API path and zero-addition path. No native tool has run
-   this code. Review the complete diff against the original branch before launch.
-3. Finish and independently collect the original immutable cohort in its original
-   checkout first. Its background runner is bounded to cubic and then exits.
-   Keep its physical helpers untouched so its freeze/provenance remains valid.
-4. Ask for approval before an additional physical batch, per the user's shared-
-   server constraint. Suggested first controls: GCD and pingpong, all three flows,
-   same 50% density, explicit cuts, ungrouped placement and comparison-v2 activity;
-   one low-priority native job at a time, at most four logical cores.
-5. Use new run IDs. Compare the pre-treatment sized graphs and exact final load
-   multisets with the saved bulk-rebuild parents. Require native DRC/electrical
-   checks, full typical/slow/fast replay, covered nominal power and known load
-   inputs. Preserve failed attempts and exclude their primary measurements.
-6. If GCD still shorts, investigate native pin-access/routing evidence; do not
-   promise reconciliation fixes it. The ALU's earlier short requires separate
-   diagnosis. No hand-written net repair lists or automatic density search.
-7. Qualify the policy on controls before a uniform new reference sweep or merge.
+   ```bash
+   ./scripts/launch-reference-study docs/reconciliation-controls-v2-plan.json \
+     --output runs/reconciliation-controls-v2-20261201
+   ```
 
-## Checkout and resource notes
+   Run on the host with the configured module environment. User approval covers
+   these six controls and their corrected-checker rerun: one low-priority native
+   job at a time, pingpong two cores, GCD at most four. Do not edit frozen helpers
+   while running. No larger sweep has been authorized by this six-case approval.
+3. Require clean native electrical/DRC/connectivity, schema-2 graph/load proof,
+   full expected-output replay at all three routed corners, real SDF cut-input
+   arc coverage, and covered nominal workload power with known load inputs.
+4. Independently collect into a fresh output directory:
 
-This branch is `reconcile-final-loads`, in the separate local checkout
-`hls-verification-flow-control`. Its ignored local configuration reuses the
-already-built pinned compilers/PDK; no compiler build/install ran. Submodule
-checkouts are clean at the same pins. Their local clone URLs live only in Git
-configuration, not tracked files. The teammate's async-hls checkout is untouched.
+   ```bash
+   source scripts/_env.sh
+   python3 flow/reference_collect.py docs/reconciliation-controls-v2-plan.json \
+     runs/reconciliation-controls-v2-20261201 --output runs/reconciliation-controls-v2-collection
+   python3 flow/reconciliation_report.py runs/reconciliation-controls-v2-collection \
+     --parent-root ../hls-verification --output runs/reconciliation-v2-parent-comparison
+   ```
 
-All native locks must be checked on the host, not the sandbox PID namespace.
-No native job from this experimental branch has been launched. The original
-checkout owns the currently approved cohort. Never run native jobs concurrently.
+5. Compare source/library/mapping/constraint hashes, pre-intervention typed
+   graphs and final required load multisets against bulk parents. Identical
+   starting placement/routes are not established. Failed parent rows have no
+   qualified primary metrics for a numerical comparison.
+6. Publish this experiment separately; do not overwrite original 28/33 outcomes.
+   Qualify controls before proposing merge or a new full reference sweep.
+7. Remaining original rejections need separate diagnosis: Balsa DR ALU/cubic
+   already had router violations before load reconstruction; FlaxC cubic has two
+   dangling-wire connectivity warnings, not reported opens. No waiver planned.
+8. After shared-flow qualification, investigate source-normalized IIR/accumulator
+   and matched arithmetic architectures before claiming intrinsic language rankings.
 
+## Evidence and checkout
 
-The original reference cohort is complete: 28 accepted, five native geometry/
-connectivity rejections. The next six-case plan is
-[reconciliation-controls-plan.json](reconciliation-controls-plan.json). Its
-additional resource approval was granted on 1 December. No experiment has been launched.
-
-Additional receipt regressions reject unexpected loads, incomplete planning
-bindings, duplicate restored loads and repeated corner files. All native
-qualification remains pending; no additional EDA job has been launched.
+- Branch: `reconcile-final-loads`, separate `hls-verification-flow-control` checkout.
+- Attempt 1 plan: `docs/reconciliation-controls-plan.json`.
+- Attempt 1 raw state: `runs/reconciliation-controls-20261201/status.json`.
+- Archived independent collection: `runs/reconciliation-controls-v1-collection`.
+- Fresh plan: `docs/reconciliation-controls-v2-plan.json`; no run exists yet.
+- Both pinned compiler checkouts and teammate async-hls sources are unchanged.
+- Negative-delay clamping remains accepted; no timing-model/analog/bending signoff.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prototype only: plan exact final loads with minimum physical replacement.
+"""Plan exact final loads and certify typed connectivity after native actions.
 
-Does not invoke EDA or modify a design. Native integration is deliberately
-deferred until the immutable reference cohort finishes.
+Python only plans/verifies; the Tcl wrapper applies the actions. A graph receipt
+is separate from native geometry/electrical and routed functional acceptance.
 """
 import argparse
 from collections import Counter,defaultdict
@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from minimum_load import plan as minimum_plan
 from rebuild_loads import removable
+from connectivity_graph import compare_load_graphs
 import minimum_load
 import rebuild_loads
 
@@ -140,15 +141,15 @@ def plan_native(root,library_paths,driver,external_load):
     names={r['instance'] for r in result['keep']+result['remove']}
     virtual=work/'virtual-pins.tsv'
     write_rows(virtual,[r for r in read_rows(pins) if r['instance'] not in names],['instance','cell','pin','net'])
-    files=[manifest,pins,ports,virtual,Path(__file__),Path(minimum_load.__file__),Path(rebuild_loads.__file__),*library_paths]
+    files=[manifest,pins,ports,virtual,Path(__file__),Path(minimum_load.__file__),Path(rebuild_loads.__file__),Path(__file__).with_name('connectivity_graph.py'),*library_paths]
     for key in ('keep','remove','add'):
         path=work/(key+'.tsv');write_rows(path,result[key],['instance','cell','pin','net']);files.append(path)
     final=post/'load-plan.tsv';write_rows(final,result['final_loads'],['instance','cell','pin','net']);files.append(final)
-    result.update(schema_version=1,libraries=[str(p.resolve()) for p in library_paths],driver=driver,external_load_pf=external_load,
+    result.update(schema_version=2,libraries=[str(p.resolve()) for p in library_paths],driver=driver,external_load_pf=external_load,
                   hashes=input_hashes(files))
     (work/'plan.json').write_text(json.dumps(result,indent=2)+'\n')
     desired=dict(result['preferred_plan'],loads=result['final_loads'],load_placement_policy='reconcile-final',
-                 reconciliation_schema=1,
+                 reconciliation_schema=2,
                  hashes={**result['hashes'],str((work/'plan.json').resolve()):digest(work/'plan.json')})
     (post/'load-plan.json').write_text(json.dumps(desired,indent=2)+'\n')
     print('HLS_LOAD_RECONCILE_PLANNED',len(result['keep']),len(result['remove']),len(result['add']))
@@ -157,13 +158,13 @@ def plan_native(root,library_paths,driver,external_load):
 def bound_plan(root):
     root=root.resolve();base=root/'load-policy';work=base/'reconcile';post=base/'postroute/load-plan.json'
     plan=json.loads((work/'plan.json').read_text());desired=json.loads(post.read_text())
-    if plan.get('schema_version')!=1 or desired.get('reconciliation_schema')!=1 or desired.get('load_placement_policy')!='reconcile-final':
+    if plan.get('schema_version')!=2 or desired.get('reconciliation_schema')!=2 or desired.get('load_placement_policy')!='reconcile-final':
         raise ValueError('Unrecognized reconciliation receipt schema/policy')
     libraries=[Path(p).resolve() for p in plan['libraries']]
     if len(set(libraries))!=3:raise ValueError('Incomplete three-corner reconciliation inputs')
     required=[base/'import/load-plan.tsv',work/'before/physical-pins.tsv',work/'before/primary-ports.tsv',work/'virtual-pins.tsv',
               *[work/(key+'.tsv') for key in ('keep','remove','add')],base/'postroute/load-plan.tsv',
-              *[root.parent/'flow/scripts'/name for name in ('reconcile_loads.py','minimum_load.py','rebuild_loads.py')],*libraries]
+              *[root.parent/'flow/scripts'/name for name in ('reconcile_loads.py','minimum_load.py','rebuild_loads.py','connectivity_graph.py')],*libraries]
     required={str(p.resolve()) for p in required}
     if set(plan['hashes'])!=required or set(desired['hashes'])!=required|{str((work/'plan.json').resolve())}:
         raise ValueError('Incomplete reconciliation input hashes')
@@ -194,14 +195,10 @@ def verify_final(root,top):
     # Reuse the same all-corner single-input/unused-output ownership checks.
     removable(desired['loads'],final_pins,final_ports,corners,
               prefixes=('FLX_MINLOAD_import_','FLX_MINLOAD_reconcile_'))
-    old_names={r['instance'] for r in original};new_names={r['instance'] for r in desired['loads']}
-    canonical=lambda rows:sorted(tuple(sorted(r.items())) for r in rows)
-    if canonical([r for r in before_pins if r['instance'] not in old_names])!=canonical([r for r in final_pins if r['instance'] not in new_names]):
-        raise ValueError('Non-load connectivity or cell types changed after reconciliation')
-    if canonical(before_ports)!=canonical(final_ports):raise ValueError('Primary port graph changed')
+    graph=compare_load_graphs(before_pins,before_ports,final_pins,final_ports,original,desired['loads'])
     files=final_files(root,top)
     certificate={'status':'VERIFIED_RECONCILIATION_GRAPH_NOT_FUNCTIONAL_OR_PHYSICAL_PASS',
-                 'nonload_graph_unchanged':True,'final_load_multiset_matches_fresh_plan':True,
+                 **graph,'graph_comparison_version':2,'final_load_multiset_matches_fresh_plan':True,
                  'counts':{k:len(plan[k]) for k in ('keep','remove','add','final_loads')},
                  'hashes':{**desired['hashes'],**input_hashes(files)}}
     (after/'evidence.json').write_text(json.dumps(certificate,indent=2)+'\n')
@@ -220,6 +217,8 @@ def check_receipt(run):
         raise ValueError('Reconciliation graph proof is incomplete')
     if evidence.get('counts')!={key:len(plan[key]) for key in ('keep','remove','add','final_loads')}:
         raise ValueError('Reconciliation receipt counts differ from action lists')
+    if evidence.get('graph_comparison_version')!=2 or not evidence.get('desired_load_attachments_match'):
+        raise ValueError('Missing typed connectivity/load-attachment proof')
     required=set(desired['hashes'])|{str(p.resolve()) for p in final_files(root,config['top'])}
     if set(evidence['hashes'])!=required:raise ValueError('Incomplete final reconciliation proof hashes')
     verify_hashes(evidence['hashes'])

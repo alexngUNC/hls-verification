@@ -1,0 +1,169 @@
+{
+  "scope": "Postfailure/acceptance diagnostics only; failed exits/status unchanged; routed replay/power were not run for checker-rejected cases",
+  "comparator_sha256": "8f40c0e85065536cf6c5915895c28af05986a0dba64a35ce3b75d5926aface79",
+  "rows": [
+    {
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "diagnostic_only": true,
+      "graph": {
+        "nonload_graph_unchanged": true,
+        "desired_load_attachments_match": true,
+        "load_input_labels_renamed": 10,
+        "comparison": "Exact typed endpoint partitions; net labels ignored, no suffix matching"
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_electrical_limits": {
+        "typical": true,
+        "slow": true,
+        "fast": true
+      },
+      "native_checks_accepted_in_readonly_diagnosis": true,
+      "hashes": {
+        "out/load-policy/reconcile/before/physical-pins.tsv": "aa13fecef89fbbd01e259a76737cbb1b6fa181970c7c9d4f001ab3586cb6bdc8",
+        "out/load-policy/reconcile/before/primary-ports.tsv": "178411d86e4f5a22d6bee94cda87508a81d6df32b626ee3ae1ce6df364bb1870",
+        "out/load-policy/reconcile/final/physical-pins.tsv": "8711459162eb6bff3003b31fde392f422690b1ecde123d3d24ee72f7aba65182",
+        "out/load-policy/reconcile/final/primary-ports.tsv": "178411d86e4f5a22d6bee94cda87508a81d6df32b626ee3ae1ce6df364bb1870"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "diagnostic_only": true,
+      "graph": {
+        "nonload_graph_unchanged": true,
+        "desired_load_attachments_match": true,
+        "load_input_labels_renamed": 0,
+        "comparison": "Exact typed endpoint partitions; net labels ignored, no suffix matching"
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_electrical_limits": {
+        "typical": true,
+        "slow": true,
+        "fast": true
+      },
+      "native_checks_accepted_in_readonly_diagnosis": true,
+      "hashes": {
+        "out/load-policy/reconcile/before/physical-pins.tsv": "15163786b35b7ed068b66c44f84a4d46b1638d4d51f6c4cfa49f19bb3fac441c",
+        "out/load-policy/reconcile/before/primary-ports.tsv": "10f31765d892e8b4975f459775e1c127ec167597884b68007ca82bfbce316486",
+        "out/load-policy/reconcile/final/physical-pins.tsv": "56cad0dca79e0407b5d278bd6cee2484eadc40028c948ef85b2073504ac487bd",
+        "out/load-policy/reconcile/final/primary-ports.tsv": "10f31765d892e8b4975f459775e1c127ec167597884b68007ca82bfbce316486"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "flaxc",
+      "diagnostic_only": true,
+      "graph": {
+        "nonload_graph_unchanged": true,
+        "desired_load_attachments_match": true,
+        "load_input_labels_renamed": 0,
+        "comparison": "Exact typed endpoint partitions; net labels ignored, no suffix matching"
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_electrical_limits": {
+        "typical": true,
+        "slow": true,
+        "fast": true
+      },
+      "native_checks_accepted_in_readonly_diagnosis": true,
+      "hashes": {
+        "out/load-policy/reconcile/before/physical-pins.tsv": "af8da4006237bda74521d318abbc7d4ba4b0440568ba347f39b856e06b00b9bf",
+        "out/load-policy/reconcile/before/primary-ports.tsv": "ac06835d55f856164a7f2c0192c10ee9f75bec0cf2d2eaaccddcd0dcff4e984c",
+        "out/load-policy/reconcile/final/physical-pins.tsv": "689fdf704d7c8122fe83d7ecbe3b4578e7e357b2d39175c9f1437a60942d74f5",
+        "out/load-policy/reconcile/final/primary-ports.tsv": "ac06835d55f856164a7f2c0192c10ee9f75bec0cf2d2eaaccddcd0dcff4e984c"
+      }
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-bundled-data",
+      "diagnostic_only": true,
+      "graph": {
+        "nonload_graph_unchanged": true,
+        "desired_load_attachments_match": true,
+        "load_input_labels_renamed": 31,
+        "comparison": "Exact typed endpoint partitions; net labels ignored, no suffix matching"
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_electrical_limits": {
+        "typical": true,
+        "slow": true,
+        "fast": true
+      },
+      "native_checks_accepted_in_readonly_diagnosis": true,
+      "hashes": {
+        "out/load-policy/reconcile/before/physical-pins.tsv": "03876b4f617a87442afccbddc5c03c1db10f8323ec622b3988abbf265407c8a0",
+        "out/load-policy/reconcile/before/primary-ports.tsv": "2226412bf67a0550d5fae4eda7498d91475e4b928dc8c35e26a3198456b592db",
+        "out/load-policy/reconcile/final/physical-pins.tsv": "009472f1f208403eaea34dd26d4b5dafc0417043cfb53bb4da32d5d81fdc0b20",
+        "out/load-policy/reconcile/final/primary-ports.tsv": "2226412bf67a0550d5fae4eda7498d91475e4b928dc8c35e26a3198456b592db"
+      }
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-dual-rail",
+      "diagnostic_only": true,
+      "graph": {
+        "nonload_graph_unchanged": true,
+        "desired_load_attachments_match": true,
+        "load_input_labels_renamed": 2,
+        "comparison": "Exact typed endpoint partitions; net labels ignored, no suffix matching"
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_electrical_limits": {
+        "typical": true,
+        "slow": true,
+        "fast": true
+      },
+      "native_checks_accepted_in_readonly_diagnosis": true,
+      "hashes": {
+        "out/load-policy/reconcile/before/physical-pins.tsv": "54af1506e9c1ba21b3fd722fabf9cc35e768f160f901fd131fb9cefb35d27ae1",
+        "out/load-policy/reconcile/before/primary-ports.tsv": "d5dd14de4b824850130ba758aeea0ff0912dd0152943cad1b058424ed8e472b9",
+        "out/load-policy/reconcile/final/physical-pins.tsv": "2523cbeaa5f1ac38992a7b0b7cd8224ec611b0dd5ae56c38f38b1ae4d666eecd",
+        "out/load-policy/reconcile/final/primary-ports.tsv": "d5dd14de4b824850130ba758aeea0ff0912dd0152943cad1b058424ed8e472b9"
+      }
+    },
+    {
+      "design": "gcd8",
+      "backend": "flaxc",
+      "diagnostic_only": true,
+      "graph": {
+        "nonload_graph_unchanged": true,
+        "desired_load_attachments_match": true,
+        "load_input_labels_renamed": 0,
+        "comparison": "Exact typed endpoint partitions; net labels ignored, no suffix matching"
+      },
+      "native_geometry": {
+        "drc_passed": true,
+        "connectivity_passed": true
+      },
+      "native_electrical_limits": {
+        "typical": true,
+        "slow": true,
+        "fast": true
+      },
+      "native_checks_accepted_in_readonly_diagnosis": true,
+      "hashes": {
+        "out/load-policy/reconcile/before/physical-pins.tsv": "64e13d36d9e4e31005a029861b467a367399e92beddd143cd891461b6c0dd35d",
+        "out/load-policy/reconcile/before/primary-ports.tsv": "4da646d2da73ee3f0e73c3da1e3534926d4df36f744197d4cc048bbc86fcfec7",
+        "out/load-policy/reconcile/final/physical-pins.tsv": "63fd497884b6f92e32114137f39e1acd802d47b2edf58d8659346dab83bd5e06",
+        "out/load-policy/reconcile/final/primary-ports.tsv": "4da646d2da73ee3f0e73c3da1e3534926d4df36f744197d4cc048bbc86fcfec7"
+      }
+    }
+  ],
+  "electrical_checker_sha256": "545665ecd48070160fed7f8ccb8061af1e307690334458c699b2d6681384e173"
+}

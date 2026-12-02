@@ -1,0 +1,30 @@
+{
+  "scope": "Graph-identity v2 qualification of the same six reconciliation controls; original attempt retained; no HLS or physical-load-choice change",
+  "resource_approval": "Same six controls approved by user on 2026-12-01; fresh rerun after generic checker correction; low priority, one native job at a time, at most four cores",
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "reconcile-final"
+  },
+  "activity_label": "comparison-v2",
+  "designs": [
+    {
+      "design": "pingpong",
+      "run_id": "reconcile-graph-v2-pingpong-20261201",
+      "utilization": 0.5,
+      "cpus": 2,
+      "activity_vectors": "designs/pingpong/activity-comparison-v2.json",
+      "activity_contract": "designs/pingpong/activity-comparison-v2.contract.json",
+      "warmup": 2
+    },
+    {
+      "design": "gcd8",
+      "run_id": "reconcile-graph-v2-gcd8-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/gcd8/activity-comparison-v2.json",
+      "activity_contract": "designs/gcd8/activity-comparison-v2.contract.json",
+      "warmup": 4
+    }
+  ]
+}

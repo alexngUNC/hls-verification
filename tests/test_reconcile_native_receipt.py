@@ -19,7 +19,7 @@ class NativeReceiptTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         self.run=Path(self.tmp.name);self.out=self.run/'out';self.base=self.out/'load-policy';self.work=self.base/'reconcile'
         for p in (self.work/'before',self.work/'final',self.base/'import',self.run/'flow/scripts',self.out/'reports',self.out/'corners'):p.mkdir(parents=True,exist_ok=True)
-        for name in ('reconcile_loads.py','minimum_load.py','rebuild_loads.py'):shutil.copyfile(ROOT/'flow/common/scripts'/name,self.run/'flow/scripts'/name)
+        for name in ('reconcile_loads.py','minimum_load.py','rebuild_loads.py','connectivity_graph.py'):shutil.copyfile(ROOT/'flow/common/scripts'/name,self.run/'flow/scripts'/name)
         self.libs=[]
         def cell(name,cap):
             return ('cell('+name+') { area: 1; pin(A) { direction: input; rise_capacitance_range('+str(cap)+','+str(cap)+'); fall_capacitance_range('+str(cap)+','+str(cap)+'); } '
@@ -102,6 +102,19 @@ class NativeReceiptTests(unittest.TestCase):
         self.final=self.final[:-2];self.save_final()
         path=self.work/'plan.json';data=json.loads(path.read_text());data['hashes'].pop(next(iter(data['hashes'])));path.write_text(json.dumps(data))
         with self.assertRaisesRegex(ValueError,'Incomplete reconciliation input'):verify_final(self.out,'TOP')
+
+    def test_cosmetic_net_renaming_is_accepted_by_endpoint_identity(self):
+        changed=lambda n:('flattened_'+n) if n else n
+        for r in self.final:r['net']=changed(r['net'])
+        ports=[dict(r,net=changed(r['net'])) for r in self.ports];self.save_final(ports)
+        proof=verify_final(self.out,'TOP');self.assertTrue(proof['desired_load_attachments_match'])
+        self.assertEqual(proof['graph_comparison_version'],2);check_receipt(self.run)
+
+    def test_load_attached_to_wrong_net_is_rejected_even_with_unchanged_core(self):
+        load=next(r for r in self.plan['final_loads'] if r['net']=='n')
+        pin=next(r for r in self.final if r['instance']==load['instance'] and r['pin']=='A')
+        pin['net']='m';self.save_final()
+        with self.assertRaisesRegex(ValueError,'different functional net'):verify_final(self.out,'TOP')
 
     def test_planning_requires_distinct_corner_files(self):
         with self.assertRaisesRegex(ValueError,'three distinct'):

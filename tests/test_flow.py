@@ -125,7 +125,7 @@ class FlowTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'completion marker'):
                 checked_tool_log(log)
             log.write_text('HLS_STAGE_FAILED: real error\n')
-            with self.assertRaisesRegex(ValueError,'Unresolved tool errors'):
+            with self.assertRaisesRegex(ValueError,'Native stage failed.*real error'):
                 checked_tool_log(log)
 
     def test_recovered_completion_keeps_exit_unknown_and_rejects_changes(self):

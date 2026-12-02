@@ -106,8 +106,13 @@ def checked_tool_log(path):
     for code,message in errors:
         known=(code=='TCLCMD-917' and "'clocks'" in message) or (code=='IMPVPA-22' and 'no process antenna information' in message)
         if not known:unknown.append((code,message))
-    if unknown or re.search(r'^HLS_STAGE_FAILED:',text,re.M):
+    if unknown:
         raise ValueError('Unresolved tool errors in '+str(path)+': '+repr(unknown))
+    failed=re.search(r'^HLS_STAGE_FAILED:\s*([^\n]*)',text,re.M)
+    if failed:
+        trace=re.findall(r'^([A-Za-z_][\w.]*(?:Error|Exception):[^\n]+)',text,re.M)
+        detail=trace[-1] if trace else failed[1]
+        raise ValueError('Native stage failed in '+str(path)+': '+detail)
     if not re.search(r'^HLS_STAGE_COMPLETED(?:_FOR_REQUESTED_PURPOSE)?\s*$',text,re.M):
         raise ValueError('Missing actual completion marker in '+str(path))
     return errors

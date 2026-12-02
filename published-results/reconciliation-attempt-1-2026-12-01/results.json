@@ -1,0 +1,281 @@
+{
+  "scope": "Original presets with corrected policies; finite verification and explicit synthetic covered workloads; clamping accepted; modeled power; not an isolated language ranking or physical signoff",
+  "producer_sha256": "2a61bf77a3821b29d1ec419b9eff304bbec7b647f665118b37a2097cd73da911",
+  "plan_sha256": "a4978e80371efd7e10ac1ca582c6130317bffb9351a04d30cc5e9c7f8fbc715e",
+  "status_sha256": "016dd42e711f7a7fe7cca9c86b53aa3a1c878d13a7f8ecc810d51c29df7390fd",
+  "area_library_sha256": "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd",
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "reconcile-final"
+  },
+  "library_views": [
+    [
+      "G3SC_T5_fas_min_1p65v_55c_nldm.lib",
+      "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+    ],
+    [
+      "G3SC_T5_slo_max_1p35v_-10c_nldm.lib",
+      "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4"
+    ],
+    [
+      "G3SC_T5_typ_nom_1p50v_25c_nldm.lib",
+      "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd"
+    ]
+  ],
+  "active_constraints_sha256": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+  "external_environment": {
+    "FLX_DRIVER": "BUF_X2RL_T5",
+    "FLX_OUTPUT_LOAD_PF": "0.02",
+    "FLX_MINLOAD": "1"
+  },
+  "optional_espresso_available": false,
+  "rows": [
+    {
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "status": "PHYSICAL_FAILED",
+      "utilization": 0.5,
+      "issue": "[Errno 2] No such file or directory: 'runs/demos/reconcile-final-pingpong-20261201/pingpong/balsa-bundled-data/out/load-policy/reconcile/final/evidence.json'"
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "utilization": 0.5,
+      "mapped_before_constraints_cells": 607,
+      "mapped_before_constraints_area_mm2": 0.242,
+      "cell_histogram": {
+        "INV_X2PC_T5": 171,
+        "INV_X1PC_T5": 18,
+        "TIELO_T5": 5,
+        "INV_X4RL_T5": 212,
+        "AND3_X4RL_T5": 15,
+        "AOI21_X4RL_T5": 87,
+        "OR3_X4RL_T5": 15,
+        "INV_X2RL_T5": 114,
+        "AND2_X2RL_T5": 183,
+        "OR2_X4RL_T5": 135,
+        "CLKBUF_X2PC_T5": 21,
+        "OAI21_X4RL_T5": 25,
+        "NOR3_X4RL_T5": 24,
+        "NOR2_X1RL_T5": 6,
+        "CLKBUF_F2X2PC_T5": 1,
+        "AND2_X1RL_T5": 3
+      },
+      "dedicated_load_histogram": {
+        "INV_X2PC_T5": 171,
+        "INV_X1PC_T5": 18,
+        "INV_X4RL_T5": 212
+      },
+      "area_mm2": 0.28784,
+      "active_cells": 1035,
+      "load_cells": 401,
+      "load_area_mm2": 0.0944,
+      "delay_cells": 0,
+      "delay_area_mm2": 0.0,
+      "tie_cells": 5,
+      "tie_area_mm2": 0.0004,
+      "core_area_mm2": 0.58064,
+      "die_area_mm2": 0.630432,
+      "power_uw": 118.09685999999999,
+      "leakage_power_uw": 117.76297,
+      "dynamic_power_uw": 0.33390000000000003,
+      "dedicated_load_leakage_uw": 16.877131726000037,
+      "remaining_leakage_uw": 100.88583827399995,
+      "modeled_energy_nj_per_operation": 14.143871028384302,
+      "full_transactions_per_corner": 288,
+      "measured_activity_transactions": 64,
+      "source_sha256": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+      "run_relative": "runs/demos/reconcile-final-pingpong-20261201/pingpong/balsa-dual-rail",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "hashes": {
+        "configuration": "4fe89429107fb30adddc4bcd4dd41aa447b9df836ccb67d6c06999da2efa33a2",
+        "elaboration_inventory": "1a98e274df96c46d2320ce03ba3e4874c8d056c46cbcbdab7addb79467d63dfd",
+        "power": "b0a188a34a9895fde6e205d325dfdd02cd068190c87be65eecb426809dcf70fa",
+        "area_inventory": "ffd7379d546bd41d4074d321d93f22e975238b9a1dda949deeccd43f03df7eeb",
+        "named_inventory": "ffd7379d546bd41d4074d321d93f22e975238b9a1dda949deeccd43f03df7eeb",
+        "source_fixture": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+        "routed_netlist": "6ddded71c4cf27e0c03631ec625aa106b0b52b5197cb1934ef657f273ece190e",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "48142f6ea45b0ab934fc39cb2b4f30f6f94d0d73c2263beb77066947129b97bb"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "flaxc",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "utilization": 0.5,
+      "mapped_before_constraints_cells": 578,
+      "mapped_before_constraints_area_mm2": 0.22728,
+      "cell_histogram": {
+        "INV_X1PC_T5": 82,
+        "INV_X2PC_T5": 82,
+        "INV_X4RL_T5": 202,
+        "NOR2_X1RL_T5": 101,
+        "INV_X2RL_T5": 42,
+        "AND2_X2RL_T5": 210,
+        "AOI21_X4RL_T5": 75,
+        "OR2_X4RL_T5": 126,
+        "NOR3_X4RL_T5": 24,
+        "CLKBUF_X2PC_T5": 36
+      },
+      "dedicated_load_histogram": {
+        "INV_X1PC_T5": 82,
+        "INV_X2PC_T5": 82,
+        "INV_X4RL_T5": 202
+      },
+      "area_mm2": 0.27944,
+      "active_cells": 980,
+      "load_cells": 366,
+      "load_area_mm2": 0.0848,
+      "delay_cells": 0,
+      "delay_area_mm2": 0.0,
+      "tie_cells": 0,
+      "tie_area_mm2": 0.0,
+      "core_area_mm2": 0.55944,
+      "die_area_mm2": 0.608336,
+      "power_uw": 103.82042,
+      "leakage_power_uw": 103.52693000000001,
+      "dynamic_power_uw": 0.29349000000000003,
+      "dedicated_load_leakage_uw": 12.842452855352011,
+      "remaining_leakage_uw": 90.684477144648,
+      "modeled_energy_nj_per_operation": 14.486800716908576,
+      "full_transactions_per_corner": 288,
+      "measured_activity_transactions": 64,
+      "source_sha256": "c36f6c11c595627726a278980d206f0fe9157aa417e1277cb2c90ac2c19e6ef8",
+      "run_relative": "runs/demos/reconcile-final-pingpong-20261201/pingpong/flaxc",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "hashes": {
+        "configuration": "1f09ae4b087f7e6c168874ffe61890fb51298b221cb7b03cd557a8f7c589a241",
+        "elaboration_inventory": "f538551aee483f852d34703fbea3fd74389a3832115fa4b76911e6d0ce8aa733",
+        "power": "5120d5c1ddcf8182467ecaebe1f86d0d3f329a21c3930e8dbae0a3e7d5058bae",
+        "area_inventory": "14754755e3abf9cbe1d8303a166f2faf0112e7711fc89fa3882807ee600731fd",
+        "named_inventory": "14754755e3abf9cbe1d8303a166f2faf0112e7711fc89fa3882807ee600731fd",
+        "source_fixture": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+        "routed_netlist": "c375edf07c107f871a4a353053066cee456139b1a8dd3f5abdceeb4205d9a1bb",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "full_vectors": "cfa6b227f84231f1199c5aba971c3a862b47f71f57ac7a00348cbed9a000049c",
+        "activity_vectors": "48142f6ea45b0ab934fc39cb2b4f30f6f94d0d73c2263beb77066947129b97bb"
+      }
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-bundled-data",
+      "status": "PHYSICAL_FAILED",
+      "utilization": 0.5,
+      "issue": "[Errno 2] No such file or directory: 'runs/demos/reconcile-final-gcd8-20261201/gcd8/balsa-bundled-data/out/load-policy/reconcile/final/evidence.json'"
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-dual-rail",
+      "status": "PHYSICAL_FAILED",
+      "utilization": 0.5,
+      "issue": "[Errno 2] No such file or directory: 'runs/demos/reconcile-final-gcd8-20261201/gcd8/balsa-dual-rail/out/load-policy/reconcile/final/evidence.json'"
+    },
+    {
+      "design": "gcd8",
+      "backend": "flaxc",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "utilization": 0.5,
+      "mapped_before_constraints_cells": 2364,
+      "mapped_before_constraints_area_mm2": 1.00992,
+      "cell_histogram": {
+        "INV_X1PC_T5": 393,
+        "INV_X2PC_T5": 267,
+        "INV_X4RL_T5": 870,
+        "INV_X2RL_T5": 130,
+        "TIELO_T5": 16,
+        "NOR3_X4RL_T5": 81,
+        "NOR2_X1RL_T5": 233,
+        "INV_X1RL_T5": 1,
+        "AND2_X2RL_T5": 1101,
+        "AOI21_X4RL_T5": 149,
+        "OR2_X4RL_T5": 667,
+        "CLKBUF_F4X2PC_T5": 2,
+        "CLKBUF_X2PC_T5": 126
+      },
+      "dedicated_load_histogram": {
+        "INV_X1PC_T5": 393,
+        "INV_X2PC_T5": 267,
+        "INV_X4RL_T5": 869
+      },
+      "area_mm2": 1.22008,
+      "active_cells": 4036,
+      "load_cells": 1529,
+      "load_area_mm2": 0.35024,
+      "delay_cells": 0,
+      "delay_area_mm2": 0.0,
+      "tie_cells": 16,
+      "tie_area_mm2": 0.00128,
+      "core_area_mm2": 2.43984,
+      "die_area_mm2": 2.540832,
+      "power_uw": 488.75115,
+      "leakage_power_uw": 487.96003,
+      "dynamic_power_uw": 0.7911299999999999,
+      "dedicated_load_leakage_uw": 39.74824968010524,
+      "remaining_leakage_uw": 448.2117803198948,
+      "modeled_energy_nj_per_operation": 260.48147091527716,
+      "full_transactions_per_corner": 369,
+      "measured_activity_transactions": 64,
+      "source_sha256": "71769df9f696560d860007494592a3a85f12b697666340b60d7f6005795f72eb",
+      "run_relative": "runs/demos/reconcile-final-gcd8-20261201/gcd8/flaxc",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero-input",
+          "equal",
+          "a-gt",
+          "a-lt",
+          "coprime"
+        ],
+        "measured_features": {
+          "zero-input": 2,
+          "equal": 47,
+          "coprime": 7,
+          "a-lt": 6,
+          "a-gt": 10
+        }
+      },
+      "hashes": {
+        "configuration": "773b6be42d1a0921f04d7ea6dfe7579c3eb6816f9818d6fcef5700a302a4e2f5",
+        "elaboration_inventory": "7f7c021a875aa7d1a9239f5a594ee466ec4380925fd38d4f598bc6cdabd092b4",
+        "power": "a3fb38d42ddcc475c1f423e0ef16365e16cc4ee9134d6d68886e155e03614e23",
+        "area_inventory": "e27408badd9f34e275070e085df6aea7de5630db9da238fde3d2f3cdc5118632",
+        "named_inventory": "e27408badd9f34e275070e085df6aea7de5630db9da238fde3d2f3cdc5118632",
+        "source_fixture": "c66414a56869d83f2c9821847af37b8b061475fd67c5fbd468a9c172907f9e20",
+        "routed_netlist": "f60638f33043d2b280bde998fe117b4584d7a884f49fb2d1278ce75a7fed4a46",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "full_vectors": "218163d5aa5e6b904185ab6593dfa53a0491b4d7a49985114cd40c69c0a75f2f",
+        "activity_vectors": "284e04ddb3adf280169c70702977f119c1adbf590c1e4955fd316cd3dca9f7a5"
+      }
+    }
+  ]
+}
