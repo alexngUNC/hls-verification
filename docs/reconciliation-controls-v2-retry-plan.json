@@ -1,0 +1,30 @@
+{
+  "scope": "Retry the same six schema-2 controls after native OS-helper startup timeout; reuse qualified physical stages, preserve failed named power output; same covered stimulus and policies",
+  "resource_approval": "Existing approved six controls, one low-priority native job at a time, at most four cores; retry only after tool-startup responsiveness returns",
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "reconcile-final"
+  },
+  "activity_label": "comparison-v2-retry-20261202",
+  "designs": [
+    {
+      "design": "pingpong",
+      "run_id": "reconcile-graph-v2-pingpong-20261201",
+      "utilization": 0.5,
+      "cpus": 2,
+      "activity_vectors": "designs/pingpong/activity-comparison-v2.json",
+      "activity_contract": "designs/pingpong/activity-comparison-v2.contract.json",
+      "warmup": 2
+    },
+    {
+      "design": "gcd8",
+      "run_id": "reconcile-graph-v2-gcd8-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/gcd8/activity-comparison-v2.json",
+      "activity_contract": "designs/gcd8/activity-comparison-v2.contract.json",
+      "warmup": 4
+    }
+  ]
+}

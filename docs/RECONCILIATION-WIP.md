@@ -1,10 +1,22 @@
 # Reconciliation checkpoint — pause after first six controls
 
-**Stopped at the user's request. No EDA job or study driver is running.**
-Host process identity and shared native lease were checked at this pause.
-The fresh schema-2 study has not been launched.
+**Resumed 2 December; native execution is now stopped after an AFS startup stall.**
+The schema-2 study completed pingpong's three-corner replay in every flow and
+bundled pingpong's covered-power check. Balsa DR's named power invocation timed
+out while its OS helper waited on slow AFS library-path lookups. No EDA job or
+study driver remains live. Raw status may still read `RUNNING_WORKLOAD` because
+the held driver was stopped before consuming the child's timeout.
+
+Read [the interruption evidence and retry instructions](NATIVE-STARTUP-STALL-2026-12-02.md)
+first. Use the fresh-label retry plan after filesystem responsiveness returns;
+completed pingpong APR/replay can be revalidated and reused. No flow/model change
+was made to work around the installation stall.
 
 ## Confirmed results
+
+- [Schema-2 interrupted results](../published-results/reconciliation-v2-interrupted-2026-12-02/README.md):
+  one fully qualified row and all three independently checked routed pingpong results.
+  The failed named power invocation and incomplete states are retained.
 
 - Original immutable reference: **28/33 qualified, five physical rejections**.
   Its helpers and published results remain unchanged.
@@ -33,8 +45,9 @@ The fresh schema-2 study has not been launched.
   our experimental infrastructure, not a Balsa or FlaxC synthesis change.
 - Native failure messages now retain the underlying failure detail instead of an
   opaque empty error list. Failed native stages remain rejected.
-- **94 software tests passed (76 public-flow + 18 common).** Native qualification
-  of schema 2 is pending. No compiler repository was modified.
+- **94 software tests passed (76 public-flow + 18 common).** Schema-2 native graph
+  checks and full routed replay pass for all three pingpong flows; the complete
+  six-case physical/power qualification remains pending. No compiler repository was modified.
 - The default loading policy remains unchanged; no target repair list, waiver,
   density retry, bundled delay-margin change or timing-arc omission was added.
 
@@ -42,7 +55,8 @@ The fresh schema-2 study has not been launched.
 
 1. Read this document and inspect host study/native leases before launching.
    Keep the original checkout's reference cohort frozen.
-2. Run the SAME six approved controls with fresh schema-2 IDs, preserving attempt 1:
+2. The schema-2 launch below is historical; do not relaunch it. After the AFS
+   stall is resolved, use the fresh-label retry plan in the interruption document:
 
    ```bash
    ./scripts/launch-reference-study docs/reconciliation-controls-v2-plan.json \
@@ -84,6 +98,7 @@ The fresh schema-2 study has not been launched.
 - Attempt 1 plan: `docs/reconciliation-controls-plan.json`.
 - Attempt 1 raw state: `runs/reconciliation-controls-20261201/status.json`.
 - Archived independent collection: `runs/reconciliation-controls-v1-collection`.
-- Fresh plan: `docs/reconciliation-controls-v2-plan.json`; no run exists yet.
+- Interrupted plan: `docs/reconciliation-controls-v2-plan.json`; preserved study:
+  `runs/reconciliation-controls-v2-20261201/status.json`.
 - Both pinned compiler checkouts and teammate async-hls sources are unchanged.
 - Negative-delay clamping remains accepted; no timing-model/analog/bending signoff.

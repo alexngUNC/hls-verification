@@ -1,0 +1,74 @@
+{
+  "status": "INTERRUPTED_AFTER_NATIVE_POWER_TIMEOUT",
+  "raw_study_status_is_not_liveness": true,
+  "native_power_timeout_exit_code": 124,
+  "timeout_receipt_sha256": "c7efaa4cc0a4609e126bfc927c20b6b394637d7198f3caeb0f1a61126085ef03",
+  "observed_native_lease_idle": true,
+  "driver_live": false,
+  "full_routed_checks": [
+    {
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "scope": "Verified native geometry/electrical, schema-2 graph and full three-corner replay; not named power qualification",
+      "full_transactions_per_corner": 288,
+      "graph_version": 2,
+      "load_actions": {
+        "keep": 139,
+        "remove": 24,
+        "add": 33,
+        "final_loads": 172
+      },
+      "load_input_labels_renamed": 10,
+      "hashes": {
+        "out/electrical.json": "7ebb0faae9ac20433c9deb0d11bb0b20772eced408e7e07712f36c2c20f68504",
+        "out/load-policy/reconcile/final/evidence.json": "24dd819f891d8cf594a23145d73c55ab47fa9b813809288d17cd2f693f3ccbbc",
+        "verification/route-typical/evidence.json": "117fd216b21324df0fe442a59eb5c6d4d7e67c8723067c63691adc218d17a5ec",
+        "verification/route-slow/evidence.json": "a433927aa4e8ba0e69fe0507044c3bc41d5b606de741b2bf82ba98ee0e9f0188",
+        "verification/route-fast/evidence.json": "3a0a35503456d5a71fac4ab6bb4b21b26a2a19a2156577b8555bc9e8dfcaf44b"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "scope": "Verified native geometry/electrical, schema-2 graph and full three-corner replay; not named power qualification",
+      "full_transactions_per_corner": 288,
+      "graph_version": 2,
+      "load_actions": {
+        "keep": 314,
+        "remove": 87,
+        "add": 87,
+        "final_loads": 401
+      },
+      "load_input_labels_renamed": 0,
+      "hashes": {
+        "out/electrical.json": "55c240b27a4bbdb6a53626f56dddaf6387c78906983f9a0584edc03c0aeb2668",
+        "out/load-policy/reconcile/final/evidence.json": "00ae8684f4b729fae035e07ee8f32e159ec32b05aeba6d1e1ec87cb5fa5374ad",
+        "verification/route-typical/evidence.json": "2c5edf70904a9b02b29b02b8ea9a25a02efd5c2c42a1848c7707a2accc252dcb",
+        "verification/route-slow/evidence.json": "c16ca7dfc1b783a4ca3a261602ecaafc99c40b3d52d304e1fd69e03bf5ff4e40",
+        "verification/route-fast/evidence.json": "af227b6ef878a66ae8da39b4644c0ed5f64f16eeabd47e45e6c7850d7fd1e809"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "flaxc",
+      "scope": "Verified native geometry/electrical, schema-2 graph and full three-corner replay; not named power qualification",
+      "full_transactions_per_corner": 288,
+      "graph_version": 2,
+      "load_actions": {
+        "keep": 291,
+        "remove": 75,
+        "add": 75,
+        "final_loads": 366
+      },
+      "load_input_labels_renamed": 0,
+      "hashes": {
+        "out/electrical.json": "6085c9088707645d077c59311f0b58e2808145385b048f68f15146af6b4a54f0",
+        "out/load-policy/reconcile/final/evidence.json": "247d8827af6f2c1dc16065274b8944b832c84bfe628288aec9103656e84f1a40",
+        "verification/route-typical/evidence.json": "4944b91cd8b61aafcb3401da0763905f2beed11ca631d8dee4786a64019774de",
+        "verification/route-slow/evidence.json": "d66edb45fe679cc2af204162a827d47c29a9d8c09208d48e1c88b890986b0fb9",
+        "verification/route-fast/evidence.json": "93e96fb947d89b3a8076a7fca73d5a57581bf104a2dfd86249273d4abf29025d"
+      }
+    }
+  ],
+  "limits": "Finite functional tests with clamping; no physical/timing-model signoff"
+}

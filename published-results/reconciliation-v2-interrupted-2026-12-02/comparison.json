@@ -1,0 +1,144 @@
+{
+  "scope": "Qualified outcomes with matched semantic controls and final load multiset; identical initial placement/routing is not established; finite replay with clamping and modeled power",
+  "producer_sha256": "b013cb15af0344830f8fde42868a2fd8963e689ca5058f5f9e72e395785983ef",
+  "collection_sha256": "07620ff98534c4b22a98d10b921b5e40fc3b1347d1301822426ab3d62db824ad",
+  "parent_plan_sha256": "23890aa1aafbbee98df9c53e0724d917afef4c26cd8f715835c1ca7cd113b44c",
+  "parent_study_sha256": "5fe623d6e19ae520216189e33d18c777c171431f55295fd777855fd2ae2b9fb0",
+  "rows": [
+    {
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "parent_status": "PASS",
+      "controlled_logical_inputs_match": true,
+      "mismatched_controls": [],
+      "identical_starting_placement_verified": false,
+      "candidate_area_mm2": 0.15832,
+      "candidate_power_uw": 107.72496,
+      "load_actions": {
+        "keep": 139,
+        "remove": 24,
+        "add": 33,
+        "final_loads": 172
+      },
+      "parent_inputs": {
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "constraints": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "library_views": [
+          [
+            "G3SC_T5_fas_min_1p65v_55c_nldm.lib",
+            "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+          ],
+          [
+            "G3SC_T5_slo_max_1p35v_-10c_nldm.lib",
+            "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4"
+          ],
+          [
+            "G3SC_T5_typ_nom_1p50v_25c_nldm.lib",
+            "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd"
+          ]
+        ],
+        "utilization": 0.5,
+        "feedback": "explicit-cuts",
+        "placement_policy": "ungrouped",
+        "eval_style": null,
+        "purpose": "metrics",
+        "external_environment": {
+          "FLX_DRIVER": "BUF_X2RL_T5",
+          "FLX_OUTPUT_LOAD_PF": "0.02",
+          "FLX_MINLOAD": "1"
+        },
+        "compiler_pins": "fc23afaf49328d0ab0425f6778be3df20a97ee32439cbb93735ee3f1899dbfc5",
+        "optional_espresso_available": false,
+        "full_fixture": "c1449121fb85a3743a9d7f0fd4b60b2f020e7b7f619a586e0626e07794343d72",
+        "pre_pin_graph": "2502bdabfd9516bd342ef9a69355311549590bab38eae4de2b27470aac69eaed",
+        "pre_ports": "dfd940dc6333927b8c75c71689b7fcfc2b6ca1c2ed119e88d824189cea664d06",
+        "desired_load_multiset": "3c076aed3433d6629bda1e1f60c2230c0491def2eedf4dc71a500bc79d54b1dc"
+      },
+      "candidate_inputs": {
+        "source": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "constraints": "5bf3a0eef056b5fd8e5cd945b5207c4e43c96d8ee4e39be9fbe06f77eb761154",
+        "library_views": [
+          [
+            "G3SC_T5_fas_min_1p65v_55c_nldm.lib",
+            "43f6ebb29965932cfd7ad7fdf70e74591aac5f571b821634b0526568aebf6990"
+          ],
+          [
+            "G3SC_T5_slo_max_1p35v_-10c_nldm.lib",
+            "d9e6214335686ff7cd28c509c09bc349afa003b4ab2efaeed0bd565fb047f1b4"
+          ],
+          [
+            "G3SC_T5_typ_nom_1p50v_25c_nldm.lib",
+            "eb0f61d156bab4843b4bf1bb2884387531dc7ea0a822d345ca8c98dea6696edd"
+          ]
+        ],
+        "utilization": 0.5,
+        "feedback": "explicit-cuts",
+        "placement_policy": "ungrouped",
+        "eval_style": null,
+        "purpose": "metrics",
+        "external_environment": {
+          "FLX_DRIVER": "BUF_X2RL_T5",
+          "FLX_OUTPUT_LOAD_PF": "0.02",
+          "FLX_MINLOAD": "1"
+        },
+        "compiler_pins": "fc23afaf49328d0ab0425f6778be3df20a97ee32439cbb93735ee3f1899dbfc5",
+        "optional_espresso_available": false,
+        "full_fixture": "c1449121fb85a3743a9d7f0fd4b60b2f020e7b7f619a586e0626e07794343d72",
+        "pre_pin_graph": "2502bdabfd9516bd342ef9a69355311549590bab38eae4de2b27470aac69eaed",
+        "pre_ports": "dfd940dc6333927b8c75c71689b7fcfc2b6ca1c2ed119e88d824189cea664d06",
+        "desired_load_multiset": "3c076aed3433d6629bda1e1f60c2230c0491def2eedf4dc71a500bc79d54b1dc"
+      },
+      "hashes": {
+        "parent_configuration": "a0054afc9559c1c0ec81b285643ee741d976d4ea72b6d61ddfaca0fbd6486aaf",
+        "candidate_configuration": "b2fd2430957317fd94ae7f6865c96a4a98dfb1f333778b5fc5fece38f2518b1e",
+        "candidate_native_graph_receipt": "24dd819f891d8cf594a23145d73c55ab47fa9b813809288d17cd2f693f3ccbbc"
+      },
+      "parent_area_mm2": 0.15832,
+      "delta_area_mm2": 0.0,
+      "delta_area_mm2_percent": 0.0,
+      "parent_power_uw": 107.72226,
+      "delta_power_uw": 0.0026999999999901547,
+      "delta_power_uw_percent": 0.0025064457429598624,
+      "parent_active_cells": 441,
+      "delta_active_cells": 0,
+      "delta_active_cells_percent": 0.0,
+      "parent_load_cells": 172,
+      "delta_load_cells": 0,
+      "delta_load_cells_percent": 0.0
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "status": "RUNNING_WORKLOAD",
+      "issue": "Not complete; no qualified primary metrics"
+    },
+    {
+      "design": "pingpong",
+      "backend": "flaxc",
+      "status": "PENDING",
+      "issue": "Not complete; no qualified primary metrics"
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-bundled-data",
+      "status": "PENDING",
+      "issue": "Not complete; no qualified primary metrics"
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-dual-rail",
+      "status": "PENDING",
+      "issue": "Not complete; no qualified primary metrics"
+    },
+    {
+      "design": "gcd8",
+      "backend": "flaxc",
+      "status": "PENDING",
+      "issue": "Not complete; no qualified primary metrics"
+    }
+  ],
+  "parent_results_sha256": "37cbc61da4b8eb91eaa48dce5ac61e361b73ef7e2a8c33a64e4076393b46cfc1"
+}
