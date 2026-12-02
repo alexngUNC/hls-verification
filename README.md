@@ -1,4 +1,5 @@
-> Experimental branch checkpoint: `reconcile-final` native qualification is pending. See [work in progress and resume steps](docs/RECONCILIATION-WIP.md).
+> Latest consolidated physical results: [nine completed preset triples, including GCD, with investigation checkmarks](https://github.com/alexngUNC/hls-verification/blob/main/published-results/current-comparison-2026-12-02/README.md).
+> This branch retains the research controls and their distinct source profiles/policies. Six loading controls and nine source controls qualify; expanded bundled dot qualifies, expanded DR dot is physically rejected. See [research checkpoint](docs/RECONCILIATION-WIP.md).
 
 # HLS verification demos
 

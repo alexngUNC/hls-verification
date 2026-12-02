@@ -1,5 +1,10 @@
 # Corrected-flow physical reference
 
+**Historical branch snapshot.** Use the [consolidated current results on main](https://github.com/alexngUNC/hls-verification/blob/main/published-results/current-comparison-2026-12-02/README.md)
+for nine complete circuit triples, including the later qualified GCD controls.
+This branch's earlier reference progress snapshot is preserved, not the current
+complete-circuit overview.
+
 **24/33 rows qualified.** Historical reference tables remain unchanged.
 
 Progress snapshot: 6 rows are still pending/unqualified; the live queue may be further ahead.
