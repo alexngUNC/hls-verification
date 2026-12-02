@@ -1,0 +1,10 @@
+design,backend,profile,status,mapped_before_constraints_cells,mapped_before_constraints_area_mm2,active_cells,area_mm2,dedicated_load_cells,load_area_mm2,power_uw,dynamic_power_uw,leakage_power_uw,full_transactions_per_corner
+iir8,balsa-bundled-data,preset,VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION,246,0.12128,496,0.15928,190,0.04304,88.07262000000001,0.22749000000000003,87.84513,4737
+iir8,balsa-dual-rail,preset,VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION,808,0.32408,1443,0.4044,549,0.13184,179.78143,0.19685,179.58458000000002,4737
+iir8,flaxc,preset,VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION,965,0.3956,1608,0.47152,601,0.136,184.53887,0.25584,184.28303,4737
+iir8,flaxc,direct-fields,VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION,835,0.34504,1402,0.41456,529,0.12128,161.99617999999998,0.22415000000000004,161.77203,4737
+accumulator8,balsa-bundled-data,preset,PENDING,,,,,,,,,,
+accumulator8,balsa-dual-rail,preset,PENDING,,,,,,,,,,
+accumulator8,flaxc,preset,PENDING,,,,,,,,,,
+accumulator8,flaxc,no-unused-b,PENDING,,,,,,,,,,
+accumulator8,flaxc,direct-fields,PENDING,,,,,,,,,,

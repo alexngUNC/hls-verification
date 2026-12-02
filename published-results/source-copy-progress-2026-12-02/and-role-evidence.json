@@ -1,0 +1,112 @@
+{
+  "balsa-dr": {
+    "scope": "All native AND2 drive variants; hierarchy/comment-based roles, not causal savings",
+    "backend": "balsa-dual-rail",
+    "total_gates": 217,
+    "groups": {
+      "gated data read": {
+        "count": 84,
+        "area_mm2": 0.03360000000000002
+      },
+      "C-element decomposition": {
+        "count": 27,
+        "area_mm2": 0.011039999999999998
+      },
+      "write completion": {
+        "count": 54,
+        "area_mm2": 0.021600000000000005
+      },
+      "other control/output": {
+        "count": 4,
+        "area_mm2": 0.0016
+      },
+      "operator AND node": {
+        "count": 48,
+        "area_mm2": 0.01936
+      }
+    },
+    "hashes": {
+      "source": "918080f7ef1ee18a7492908da47f158c34bc9cdf1164955a1347b65a7dc3af82",
+      "inventory": "879547afbf4b0a2023f3d4dada9f0f187ac1e65fa3dbd0e1c57dfb7b711175f0",
+      "producer": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    }
+  },
+  "flaxc-preset": {
+    "scope": "All native AND2 drive variants; hierarchy/comment-based roles, not causal savings",
+    "backend": "flaxc",
+    "total_gates": 399,
+    "groups": {
+      "other control/output": {
+        "count": 22,
+        "area_mm2": 0.0088
+      },
+      "write completion": {
+        "count": 114,
+        "area_mm2": 0.045599999999999946
+      },
+      "C-element decomposition": {
+        "count": 84,
+        "area_mm2": 0.03360000000000002
+      },
+      "gated data read": {
+        "count": 104,
+        "area_mm2": 0.04159999999999997
+      },
+      "expression AND node": {
+        "count": 75,
+        "area_mm2": 0.030000000000000027
+      }
+    },
+    "hashes": {
+      "source": "42bc4fdf126e04a9ea64ea38fbedbbb8615de3a5cc8ed04de28f31992080bd4d",
+      "inventory": "c54e0f1a94d3a33d47b91929097657a35a25bdcd77a0406561f99d9c52985bf3",
+      "producer": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    }
+  },
+  "flaxc-direct": {
+    "scope": "All native AND2 drive variants; hierarchy/comment-based roles, not causal savings",
+    "backend": "flaxc",
+    "total_gates": 345,
+    "groups": {
+      "other control/output": {
+        "count": 18,
+        "area_mm2": 0.007200000000000002
+      },
+      "write completion": {
+        "count": 94,
+        "area_mm2": 0.037599999999999995
+      },
+      "C-element decomposition": {
+        "count": 74,
+        "area_mm2": 0.029600000000000026
+      },
+      "gated data read": {
+        "count": 84,
+        "area_mm2": 0.03360000000000002
+      },
+      "expression AND node": {
+        "count": 75,
+        "area_mm2": 0.030000000000000027
+      }
+    },
+    "hashes": {
+      "source": "a56d5cde2303587fa67cbdc08976d1610e4100821f036382d54a7779c754107f",
+      "inventory": "b0aa5b54345642e68cf0b45782b8977482425edc1f29c74cc2a1fbfb341b8f07",
+      "producer": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23"
+    }
+  },
+  "flaxc-direct-write-site-counts": {
+    "init assign state wc": 8,
+    "body seq0 recv C wc": 20,
+    "body seq1 assign _s0 wc": 8,
+    "body seq2 case0 assign state wc": 8,
+    "body seq2 case1 assign state wc": 16,
+    "body seq2 case2 seq0 assign sum wc": 18,
+    "body seq2 case2 seq1 assign state wc": 16
+  },
+  "balsa-write-variable-component-counts": {
+    "I0": 20,
+    "I1": 16,
+    "I3": 18
+  }
+}

@@ -135,3 +135,13 @@ claimed until that case actually completes and independently revalidates.
 - The new source collector passes a read-only integration probe on an existing
   qualified native run, and rejects that run if presented as another source.
   Its required elaborated inventory separates pre-constraint hardware from APR.
+
+## IIR source control qualified; accumulator ongoing
+
+Independent collection `runs/source-copy-physical-partial-02-20261202` accepts
+four of nine rows, all IIR. [Progress publication](../published-results/source-copy-progress-2026-12-02/README.md)
+and [analysis](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md). Direct-field FlaxC saves
+12.08% routed area / 12.22% modeled power against its matched preset, eliminating
+84.86% of the earlier IIR area gap to Balsa DR. Residual completion ANDs 94 versus
+54 trace method differences after authored copies are removed. The final source-
+study publication must remain separate from this progress snapshot.

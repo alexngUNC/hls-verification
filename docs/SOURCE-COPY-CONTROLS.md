@@ -135,3 +135,30 @@ python3 flow/source_copy_publish.py runs/source-copy-physical-collection-2026120
 
 Profiles are keyed separately. Duplicate profiles and primary numbers on failed
 rows are rejected rather than silently overwriting or publishing misleading CSVs.
+
+
+Generate static presentation figures from the independently collected JSON:
+
+```bash
+./scripts/plot-source-copy published-results/source-copy-physical-2026-12-02/results.json \
+  --output published-results/source-copy-physical-2026-12-02/figures
+```
+
+The area/power figure keeps every source profile separate. A second figure
+compares the mapped area before constraints against routed area, separating
+final dedicated loads. A third shows full qualification; missing/unqualified
+metrics never become zero-height results. The plotting runtime requires the
+existing scientific Python (NumPy/Matplotlib), not a new EDA execution.
+
+
+## Independently qualified IIR result
+
+The four IIR cases now independently qualify: all three presets plus direct-
+field FlaxC. Relative to the matched FlaxC preset, direct fields reduce routed
+area **12.08%** and modeled workload power **12.22%**, accounting for **84.86%**
+of the previous IIR area gap to Balsa DR. The residual write-completion AND count
+is 94 versus Balsa's 54: source overhead was removed, and a method difference
+remains. See the [causal analysis](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md) and
+[progress evidence/figures](../published-results/source-copy-progress-2026-12-02/README.md).
+The accumulator baseline/variants remain in progress; no physical result is
+claimed from their compiled counts alone.
