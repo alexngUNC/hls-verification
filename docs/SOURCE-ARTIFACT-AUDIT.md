@@ -85,8 +85,9 @@ accumulator). Generated netlists retain four `_s0` selector bits; the accumulato
 retains its eight-bit self-update snapshot. Against existing Balsa logical counts
 27 / 50, the normalized FlaxC counts 31 / 54 leave four selector bits each.
 This isolates a logical-storage-count source effect, **not verified physical
-area/power savings**. The new variants have not been simulated: AFS tool startup
-is still slow, including a timed-out Xcelium version query. Original preset
+area/power savings**. The new variants have not been simulated. Earlier AFS/version probes timed out,
+but a real preset workload subsequently passed Xcelium and native power without
+a flow change; the approved six-case qualification queue has resumed. Original preset
 verification does not verify a variant.
 
 The user approved nine matched physical controls up to eight cores; plan one

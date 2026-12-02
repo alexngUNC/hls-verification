@@ -1,6 +1,6 @@
 # Why the physical results differ: concise summary
 
-**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. The original reference driver has stopped. Separate reconciliation controls now include three qualified first-attempt rows; the schema-2 rerun has full three-corner pingpong replay in all flows and one independently qualified covered-power row. Native execution is stopped after an AFS OS-helper startup timeout. See the [current checkpoint](INVESTIGATION-CHECKPOINT.md) for scope and retry instructions.
+**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. The original reference driver has stopped. Separate reconciliation controls now include three qualified first-attempt rows; the schema-2 rerun has full three-corner pingpong replay in all flows and one independently qualified covered-power row. Native execution resumed after a successful real workload retry; pingpong now has three independently qualified schema-2 rows, with unchanged area/cell counts and less than 0.003% modeled-power change versus bulk parents. GCD is running. See the [current checkpoint](INVESTIGATION-CHECKPOINT.md) for scope and retry instructions.
 
 We have traced differences to source architecture, generated circuit templates,
 and synthesis/APR behavior. The [per-circuit analysis](REFERENCE-ANALYSIS.md)
@@ -95,3 +95,12 @@ router violation before reconstruction. FlaxC cubic has dangling wire warnings.
 The [failure analysis](REFERENCE-V2-FAILURES.md) separates these from HLS logic
 and records the unqualified exact-load-reuse candidate. No root cause is being
 assigned to a compiler merely from a physical rejection.
+
+
+The [new source-copy controls](SOURCE-ARTIFACT-AUDIT.md) now isolate compiled
+logical counts under the same FlaxC binary: IIR 41→31 bits and accumulator
+72→54 after removing authored field copies, leaving four generated selector
+bits beyond the existing Balsa counts in each case. These new variants still
+require their own simulation and physical measurements; they are not area/power
+savings. The nine-case matched physical batch is approved, after qualification
+of the six shared-flow controls.

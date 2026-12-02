@@ -3,32 +3,28 @@
 **Current resume state:** the original cohort finished: **28 qualified / five physical rejections**, no pending reference rows. [Final results](../published-results/reference-v2-2026-12-01/README.md).
 The [pause checkpoint](PAUSE-CHECKPOINT-2026-12-01.md) is historical. Experimental reconciliation remains separate: its first six controls finished with three qualified and three experimental-checker rejections. See the current pause update below.
 
-## Current state — 2 December, AFS startup interruption
+## Current state — 2 December, successful real retry
 
-**No study driver or EDA job is running.** The approved six-control schema-2
-rerun was interrupted by a native OS-helper startup timeout; do not trust the
-last raw `RUNNING_WORKLOAD` status as liveness.
+**The six-control retry queue is running.** The short standalone loader probe
+still exceeded ten seconds, but a real bounded workload passed Xcelium in about
+two seconds and Innovus power in about 54 seconds. No library/environment,
+timeout, timing-model or circuit change was used. The probe was too conservative
+as a stop/go test. Earlier AFS failure and its exit 124 remain preserved.
 
 - Original reference remains **28/33 qualified**, five physical rejections.
-- Separate experimental checkout: schema-2 native graph/load, physical checks
-  and full routed pingpong replay pass in **all three flows**, 288 transactions
-  at each of three corners. Bundled covered power also independently qualifies:
-  0.15832 mm² / 441 cells / 107.72496 µW, effectively unchanged from its parent.
-- Balsa DR named power reached its 600-second watchdog while its decompression/
-  OS-identification helper made slow AFS library-path lookups. Other new covered
-  power/GCD work was held. No circuit/PDK/model change or timeout extension.
-- Bounded OS-only diagnostics and a short loader trace localize a startup delay.
-  The Cadence installation is on AFS; module initialization also waited in AFS.
-  High concurrent load was observed, but it does not establish who caused it or
-  an incompatible library. Keep the failed power output and old statuses.
-- Resume from the sibling checkout's `docs/NATIVE-STARTUP-STALL-2026-12-02.md`
-  and `docs/RECONCILIATION-WIP.md`. A fresh-label retry plan reuses completed
-  physical runs after responsiveness returns; independent collection is required.
-- Attempt 1 remains three qualified/three checker stops; its GCD FlaxC fully
-  passes and both new native GCD DR reports are short-free. These are separate
-  results, not schema-2 completion claims. No compiler source was modified.
-- Existing permission: same six controls, one low-priority native EDA job at a
-  time, at most four cores. No larger sweep, default-policy change or merge yet.
+- Schema-2 retry independently qualifies all three pingpong rows, including
+  native checks, 288 full transactions at every routed corner and covered power.
+- Matched parent input/graph/load fingerprints agree. Areas/cell counts are
+  unchanged; modeled power differs by less than 0.003%. This policy improves
+  load-placement handling without a demonstrated pingpong PPA gain.
+- GCD is running under its existing four-core cap. Read host native/driver leases
+  before any launch. Do not edit frozen physical helpers.
+- Sibling checkout active state:
+  `runs/reconciliation-controls-v2-retry-20261202/status.json`.
+- After six-case independent qualification, run the approved nine-case source
+  study on two cores, one native job at a time (eight-core authorization ceiling).
+  Its finite runner and separate independent collector are implemented; five
+  software tests pass. Native qualification of the new runner remains pending.
 
 ## New source-control evidence — 2 December
 
@@ -38,8 +34,8 @@ accumulator direct fields 72→54. Both direct variants retain four generated
 selector bits. These are logical counts, not new functional or physical results.
 See [the source audit update](SOURCE-ARTIFACT-AUDIT.md).
 
-AFS/native-library startup is still slow; bounded loader and Xcelium-version
-probes timed out. No new native circuit job was launched. The nine matched
+Earlier bounded startup probes timed out; a real native workload subsequently
+passed without a flow change. The three new variants still await simulation. The nine matched
 physical controls are now approved up to eight cores, one job at a time (plan
 two cores); the original six reconciliation controls retain their four-core cap.
 Finish those controls first when startup recovers, then the matched-source batch.
