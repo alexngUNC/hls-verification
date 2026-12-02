@@ -215,6 +215,8 @@ def check_receipt(run):
         raise ValueError('Missing final native reconciliation graph proof')
     if not evidence.get('nonload_graph_unchanged') or not evidence.get('final_load_multiset_matches_fresh_plan'):
         raise ValueError('Reconciliation graph proof is incomplete')
+    if evidence.get('counts')!={key:len(plan[key]) for key in ('keep','remove','add','final_loads')}:
+        raise ValueError('Reconciliation receipt counts differ from action lists')
     required=set(desired['hashes'])|{str(p.resolve()) for p in final_files(root,config['top'])}
     if set(evidence['hashes'])!=required:raise ValueError('Incomplete final reconciliation proof hashes')
     verify_hashes(evidence['hashes'])

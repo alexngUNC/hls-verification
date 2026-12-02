@@ -1,9 +1,10 @@
 # Load reconciliation branch checkpoint — 1 December 2026
 
 **Work in progress. Native integration has not run in Innovus or Xcelium.**
-Existing software tests pass: 59 public-flow plus 18 common tests. Those tests
-cover the pure planning prototype and existing flow; dedicated new receipt/Tcl
-integration tests are still required. Do not describe this branch as a verified
+Software tests pass: 65 public-flow plus 18 common tests (83 total), including
+six dedicated native-plan/receipt tests with synthetic views. Tcl completeness
+and the zero-addition/legacy placement guards were checked without EDA. Real
+Innovus command execution and Xcelium qualification remain unverified. Do not describe this branch as a verified
 physical repair.
 
 ## Purpose and root-cause evidence
@@ -41,11 +42,10 @@ engineering, with no HLS/compiler change or hard-coded target-net repair.
 
 ## Required next work
 
-1. Add dedicated tests for native-plan file generation and final receipt checking,
-   using small synthetic Liberty views and saved graph fixtures. Reject missing
-   hash bindings/markers, stale files, consumed dummy outputs, changed non-load
-   pins/ports, unexpected loads and wrong final cell types. Check reported receipt
-   counts against the actual action lists. Existing 77 tests do not establish this.
+1. Dedicated tests now check native-plan file generation, stale/missing proof,
+   wrong counts/restored inventory, changed non-load wiring/ports, consumed
+   outputs, wrong load types and zero additions. They exposed and fixed acceptance
+   of incorrect cached action counts. These are software tests, not a native pass.
 2. Check the Tcl command/API path and zero-addition path. No native tool has run
    this code. Review the complete diff against the original branch before launch.
 3. Finish and independently collect the original immutable cohort in its original
@@ -75,3 +75,9 @@ configuration, not tracked files. The teammate's async-hls checkout is untouched
 All native locks must be checked on the host, not the sandbox PID namespace.
 No native job from this experimental branch has been launched. The original
 checkout owns the currently approved cohort. Never run native jobs concurrently.
+
+
+The original reference cohort is complete: 28 accepted, five native geometry/
+connectivity rejections. The next six-case plan is
+[reconciliation-controls-plan.json](reconciliation-controls-plan.json). Its
+additional resource approval is pending. No experiment has been launched.

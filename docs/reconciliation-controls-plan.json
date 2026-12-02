@@ -1,0 +1,30 @@
+{
+  "scope": "Experimental reconciliation controls: same sources/constraints/density/final desired load multisets; native qualification pending",
+  "resource_approval": "PENDING additional-batch approval; never launch based on the earlier reference-rollout approval",
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "reconcile-final"
+  },
+  "activity_label": "comparison-v2",
+  "designs": [
+    {
+      "design": "pingpong",
+      "run_id": "reconcile-final-pingpong-20261201",
+      "utilization": 0.5,
+      "cpus": 2,
+      "activity_vectors": "designs/pingpong/activity-comparison-v2.json",
+      "activity_contract": "designs/pingpong/activity-comparison-v2.contract.json",
+      "warmup": 2
+    },
+    {
+      "design": "gcd8",
+      "run_id": "reconcile-final-gcd8-20261201",
+      "utilization": 0.5,
+      "cpus": 4,
+      "activity_vectors": "designs/gcd8/activity-comparison-v2.json",
+      "activity_contract": "designs/gcd8/activity-comparison-v2.contract.json",
+      "warmup": 4
+    }
+  ]
+}
