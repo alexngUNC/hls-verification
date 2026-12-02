@@ -1,6 +1,6 @@
 # Investigation checkpoint — December 1, 2026
 
-**Current resume state:** the original cohort finished: **28 qualified / five physical rejections**, no pending rows or active native job. [Final results](../published-results/reference-v2-2026-12-01/README.md).
+**Current resume state:** the original cohort finished: **28 qualified / five physical rejections**, no pending reference rows. [Final results](../published-results/reference-v2-2026-12-01/README.md).
 The [pause checkpoint](PAUSE-CHECKPOINT-2026-12-01.md) is historical. Experimental reconciliation remains separate and has no native qualification.
 
 ## Objective and present conclusion
@@ -351,4 +351,19 @@ receipt fixtures. They exposed/fixed acceptance of incorrect cached action
 counts. Tcl completeness/legacy/zero-addition guards pass without EDA. Native
 qualification remains unverified. Branch `reconcile-final-loads`, commit 3a38814,
 has a concrete six-case GCD/pingpong plan; additional resource permission was
-requested asynchronously and is pending. Do not launch until answered.
+requested asynchronously and then granted by the user for all six controls.
+
+
+**Additional controls approved and started:** the user authorized pingpong/GCD
+in all three flows, at low priority, one native job at a time, at most four
+cores. The separate checkout is at `f19306c` (branch `reconcile-final-loads`);
+85 software tests pass, with eight dedicated receipt tests. Its three pingpong
+structural suites pass (288 each). A first FlaxC pingpong physical control is
+running on two cores before the remaining controls. No reconciliation native
+result is accepted yet. The first case is prepared under the all-flow contract
+`reconcile-final-pingpong-20261201` so the cohort can reuse its stages.
+
+The six-case frozen plan is `docs/reconciliation-controls-plan.json` in the
+experimental checkout. Preserve the original reference helpers in this checkout.
+The new study driver has not started yet: inspect the manual smoke's native
+exit/log/evidence before launching the rest, and check host lease liveness.

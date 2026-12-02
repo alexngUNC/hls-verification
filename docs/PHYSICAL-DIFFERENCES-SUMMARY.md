@@ -1,6 +1,6 @@
 # Why the physical results differ: concise summary
 
-**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. No native job remains active. The separate reconciliation candidate has software validation only; additional physical controls await approval.
+**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. The original reference driver has stopped. Additional reconciliation controls are approved and running separately; that candidate has no accepted native result yet.
 
 We have traced differences to source architecture, generated circuit templates,
 and synthesis/APR behavior. The [per-circuit analysis](REFERENCE-ANALYSIS.md)
