@@ -18,7 +18,8 @@ ROOT=Path(__file__).resolve().parent.parent
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('plan',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--resume',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('plan',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--resume',action='store_true')
+    p.add_argument('--worker',choices=['reference','source-copy'],default='reference');a=p.parse_args()
     out=a.output.resolve();out.parent.mkdir(parents=True,exist_ok=True)
     lease=out.with_name(out.name+'.driver.json');log=out.with_name(out.name+'.driver.log')
     lock=out.with_name(out.name+'.launch.lock').open('a+')
@@ -28,7 +29,8 @@ def main():
         if process_identity(old['pid'])==old['process_start_ticks'] and old['process_start_ticks'] is not None:
             raise SystemExit('Reference driver already running: '+str(old['pid']))
     assert_no_native_job(lock_directory()/'native-job.json')
-    command=[sys.executable,str(ROOT/'flow/reference_study.py'),str(a.plan.resolve()),'--output',str(out)]
+    worker={'reference':'reference_study.py','source-copy':'source_copy_study.py'}[a.worker]
+    command=[sys.executable,str(ROOT/'flow'/worker),str(a.plan.resolve()),'--output',str(out)]
     if a.resume:command+=['--resume']
     with log.open('a') as stream:
         child=subprocess.Popen(command,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT,

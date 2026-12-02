@@ -1,16 +1,18 @@
 # Reconciliation checkpoint — pause after first six controls
 
-**Resumed 2 December; native execution is now stopped after an AFS startup stall.**
-The schema-2 study completed pingpong's three-corner replay in every flow and
-bundled pingpong's covered-power check. Balsa DR's named power invocation timed
-out while its OS helper waited on slow AFS library-path lookups. No EDA job or
-study driver remains live. Raw status may still read `RUNNING_WORKLOAD` because
-the held driver was stopped before consuming the child's timeout.
+**Resumed with a real workload retry on 2 December; the six-control queue is active.**
+A ten-second standalone loader probe still timed out, but bounded module setup
+completed in 0.05 s, the real Xcelium workload checked 66/66 operations in about
+two seconds, and native power completed in about 54 s. The covered-load audit
+accepts Balsa DR pingpong at 118.09686 µW. No environment/timing/circuit change.
+The probe was too conservative as a gate for an actual job; prefer bounded real
+job evidence. Earlier AFS/600-second failure remains preserved.
 
-Read [the interruption evidence and retry instructions](NATIVE-STARTUP-STALL-2026-12-02.md)
-first. Use the fresh-label retry plan after filesystem responsiveness returns;
-completed pingpong APR/replay can be revalidated and reused. No flow/model change
-was made to work around the installation stall.
+Active study: `runs/reconciliation-controls-v2-retry-20261202/status.json`.
+Driver identity: corresponding `.driver.json`; check host liveness before any
+launch. Pingpong's three covered workloads have passed; GCD is running on the
+approved four-core cap. Do not edit frozen helpers. After all six independently
+qualify, launch the approved nine-case source-copy study, one job at a time.
 
 ## Confirmed results
 

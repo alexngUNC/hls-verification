@@ -1,5 +1,5 @@
 {
-  "scope": "Proposed nine physical controls after six-case reconciliation qualification and AFS recovery; not launched",
+  "scope": "Approved nine matched source-copy physical controls, after six-case reconciliation qualification; unchanged HLS compilers and original presets",
   "resource_limit": {
     "native_jobs_at_once": 1,
     "authorized_max_logical_cores": 8,

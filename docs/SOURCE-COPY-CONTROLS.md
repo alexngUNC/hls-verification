@@ -37,8 +37,10 @@ oracle fixtures and physical settings. It does not simulate a circuit.
   Abstract primitive percentages must not be reported as area/power savings.
 - These unverified variants require the original full self-checking Xcelium
   tests before physical measurements. Oracle-file validation alone is insufficient.
-- Tool startup remains blocked by AFS lookup delays; even the Xcelium version
-  query timed out at ten seconds. No new native circuit run was launched.
+- Earlier AFS/startup probes timed out. A subsequent real pingpong workload
+  passed Xcelium and native power without a flow/environment change, and the
+  six-case qualification queue has resumed. The new source variants still await
+  their own simulations; a preset pass does not qualify a variant.
 
 ## Reproduction and next gates
 
@@ -87,3 +89,31 @@ The original presets, reference results, compiler checkouts and teammate's
 async-hls tree are unchanged. The nine-case physical batch is approved separately from the six reconciliation
 controls. The six-case plan retains its four-core cap; no additional permission
 is needed for either approved batch. Both wait for tool responsiveness.
+
+## Executable serial study
+
+The finite runner uses the existing demo and covered-workload commands. It
+freezes sources/helpers and preserves failed cases; the independent collector
+explicitly checks authorized source overrides without weakening the preset-only
+reference collector. The launcher supports both worker types with the same
+host PID/lease checks. Five software tests cover grouping/source collisions and
+collection manifest binding; native qualification of this new runner is pending.
+
+After the approved reconciliation controls qualify:
+
+```bash
+./scripts/launch-source-copy-study docs/source-copy-physical-plan.json \
+  --output runs/source-copy-physical-20261202
+```
+
+When the study completes, independently collect on one low-priority core:
+
+```bash
+source scripts/_env.sh
+python3 flow/source_copy_collect.py docs/source-copy-physical-plan.json \
+  runs/source-copy-physical-20261202 --output runs/source-copy-physical-collection-20261202
+```
+
+No circuit-specific physical repair is added. Native jobs remain sequential,
+using two cores for these cases; eight is the authorized ceiling, not a request
+to consume eight. Do not edit frozen helpers while a study is running.

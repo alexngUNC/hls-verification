@@ -74,3 +74,19 @@
 The existing authorization covers these same six controls: one low-priority
 native EDA job at a time; pingpong two cores, GCD at most four. No larger sweep
 is implied. Both compiler repositories remain unchanged.
+
+## Subsequent real retry — recovered without a flow repair
+
+On the user's next retry request, a ten-second standalone loader probe remained
+slow. A real bounded workload was nevertheless attempted: module setup took
+0.05 seconds, Xcelium passed 66/66 operations in about two seconds, and Innovus
+power completed in about 54 seconds, with covered-load validation accepting
+118.09686 µW. This shows the short isolated probe was too conservative as a
+stop/go criterion. It does not erase the earlier native timeout or identify a
+unique cause of the transient filesystem slowdown.
+
+The original native library environment, timing model and 600-second timeout
+were retained. An OS-only system-first decompressor probe returned the expected
+fixture bytes, but that diagnostic environment was **not used** for qualification
+or adopted as a flow change. No speculative helper-library workaround is needed
+for the successful native retry. The six-case retry study is now active.
