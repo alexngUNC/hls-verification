@@ -1,7 +1,31 @@
 # Investigation checkpoint — December 1, 2026
 
 **Current resume state:** the original cohort finished: **28 qualified / five physical rejections**, no pending reference rows. [Final results](../published-results/reference-v2-2026-12-01/README.md).
-The [pause checkpoint](PAUSE-CHECKPOINT-2026-12-01.md) is historical. Experimental reconciliation remains separate and has no native qualification.
+The [pause checkpoint](PAUSE-CHECKPOINT-2026-12-01.md) is historical. Experimental reconciliation remains separate: its first six controls finished with three qualified and three experimental-checker rejections. See the current pause update below.
+
+## Current pause — first reconciliation controls finished
+
+**Stopped at the user's request; host driver is dead and shared native lease idle.**
+No fresh schema-2 EDA run has launched. Earlier progress entries below are historical.
+
+- Original reference remains **28/33 qualified**, five physical rejections.
+- Separate `reconcile-final-loads` branch: pingpong Balsa DR/FlaxC and GCD FlaxC
+  fully qualify (three-corner expected outputs, physical checks and covered power).
+- Pingpong bundled and GCD bundled/Balsa DR stopped at an experimental checker
+  false positive: native net labels changed without changing functional wiring.
+  All six native physical/electrical reports are clean; the three stopped runs
+  still lack routed replay/power and remain rejected in archived results.
+- Both earlier GCD dual-rail shorts are absent in the new native reports. This
+  is encouraging evidence for shared load-placement improvements, not proof of
+  identical starting layout or one specific command causing the old shorts.
+- Generic schema-2 checker now compares typed endpoint groups and verifies load
+  destinations; 94 software tests pass. Native schema-2 qualification is pending.
+  No Balsa/FlaxC compiler or teammate source changes were made.
+- Resume from `hls-verification-flow-control/docs/RECONCILIATION-WIP.md` in the
+  sibling checkout. It contains exact commands for the fresh approved six-case
+  rerun, independent collection, parent comparison and separate publication.
+  Existing limit: one low-priority native job at a time, at most four cores.
+  Preserve original failures; no larger sweep or merge before control qualification.
 
 ## Objective and present conclusion
 
