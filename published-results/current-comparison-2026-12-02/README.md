@@ -53,6 +53,18 @@ Two qualifications:
 | dot4_stream | [Investigation](../../docs/DOT-MULTIPLIER-ARCHITECTURE.md) | Additional expanded bundled Balsa control quantifies architecture cost; expanded DR fails DRC, so matched DR/DR physical comparison remains incomplete. |
 | gcd8 | [Investigation](../../published-results/reconciliation-controls-2026-12-02/README.md#gcd8) | New loading-policy cohort fully qualifies; higher-level attribution of the remaining HLS-method area/power gap is pending. |
 
+## Planned follow-up for partial investigations — deferred
+
+These are proposed next steps, paused at the user's request. All three circuits already pass the declared three-flow physical/functional qualification; Partial refers to explaining their physical differences, not missing correctness checks. The goal is a supported explanation of the main costs, not attribution of every gate.
+
+- **Threshold:** extend the saved-netlist/inventory audit to comparator logic, answer storage, selector state and completion trees. FlaxC has more completion ANDs but less total area, so that count alone does not explain the gap. Start with existing artifacts; a new APR run may not be necessary.
+
+- **GCD:** check whether the unused op assignment and unused initialized state survive compilation, then trace subtraction/comparison templates, loop/branch storage and write completion into area. If unused work survives, verified cleanup variants can isolate its contribution. The successful load-policy experiment establishes physical robustness, not the cause of the remaining HLS-method gap.
+
+- **Quadratic:** control the arithmetic architecture by adding an expanded Balsa implementation, as for dot, and inspect how each flow implements 3*x and constant/width simplification. Exhaustive numerical checks are practical for its 256 inputs; new qualified physical controls would then quantify the architecture effect.
+
+Suggested order: threshold, GCD, then quadratic. The first two can begin with lightweight analysis; quadratic likely requires additional synthesis/APR. Savings claims require verified before/after controls. Ask before further substantial compute on the shared server; no new physical batch is authorized by this plan.
+
 ## Which runs are selected
 
 All use explicit feedback cuts and ungrouped placement. The table mixes explicitly declared load-policy cohorts; it is not a claim that all nine ran under reconcile-final. Preset sources remain unchanged. IIR/accumulator use the fresh preset controls, not the optimized FlaxC variants. Within each circuit, all three selected flows use the same load policy and fixture.
