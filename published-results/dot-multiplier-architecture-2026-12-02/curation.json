@@ -1,0 +1,13 @@
+{
+  "scope": "Machine-path sanitization only; original selection/qualification byte hashes remain distinct from curated hashes",
+  "files": {
+    "new-qualification.json": {
+      "original_sha256": "09695c837b9a2699c04947fd290d4a3e4ebf0b69d16b1bc38b13e398fcb36c80",
+      "curated_sha256": "c0a9e04e1604041f308c07c5d6f4f4aaa48f03d49f5669326986e2f0ff3ff226"
+    },
+    "selection.json": {
+      "original_sha256": "db8f6921b9611d8c4c66d518b4aa7632e46f75e4de83c30eb4837d1ab174af32",
+      "curated_sha256": "8f58f9d341b6b451c0157228b8e83018a9b41cbee6aa0b29f6b012031caf0cbf"
+    }
+  }
+}

@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parent.parent
 GOOD='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION'
 BACKENDS=['balsa-bundled-data','balsa-dual-rail','flaxc']
 LABELS=['Balsa bundled','Balsa DR','FlaxC DR']
-RESEARCH='https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/'
+RESEARCH='../../'  # Paths from the generated report to in-repository evidence.
 METHOD_SUMMARY=[
     '', '## Concise method differences and affected circuits', '',
     'These describe the tested compiler versions and cell mappings. Circuit labels distinguish general applicability from examples with traced physical costs; a cited mechanism does not explain every circuit\'s entire area/power gap.', '',

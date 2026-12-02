@@ -67,7 +67,7 @@ independently verified. We can identify generated structures contributing
 physical cost, but cannot claim that changing a synthesis method saves exactly
 their current area: replacement control, routing and loading also matter.
 
-Evidence: [source-control analysis](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md),
+Evidence: [source-control analysis](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md),
 [matched-counter trace](COUNTER-WRITE-COMPLETION.md), and
 [cross-circuit method audit](COMPLETION-ACROSS-CIRCUITS.md).
 
@@ -108,8 +108,8 @@ Cell counts do not determine area/power: IIR direct FlaxC has 1,402 cells versus
 Balsa DR's 1,443 yet is slightly larger, while its modeled power is 9.89% lower.
 Current power reductions are overwhelmingly leakage in this synthetic workload.
 
-[Final nine-case table, provenance and figures](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/published-results/source-copy-physical-2026-12-02/README.md) ·
-[Detailed analysis and cost budget](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
+[Final nine-case table, provenance and figures](../published-results/source-copy-physical-2026-12-02/README.md) ·
+[Detailed analysis and cost budget](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
 
 ## What remains unresolved
 
@@ -130,7 +130,7 @@ Current power reductions are overwhelmingly leakage in this synthetic workload.
   variable bits 150→62 for more arithmetic/control area. Expanded DR passes
   structural simulation but fails physical DRC (three shorts; two already
   reported before final load rebuilding), with routed/power checks unperformed.
-  [Five-row dot study](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/published-results/dot-multiplier-architecture-2026-12-02/README.md).
+  [Five-row dot study](../published-results/dot-multiplier-architecture-2026-12-02/README.md).
 - Original Balsa DR ALU/cubic router violations and FlaxC cubic dangling-wire
   warnings remain outside these controls. Their rejected rows have no primary
   area/power comparison values.

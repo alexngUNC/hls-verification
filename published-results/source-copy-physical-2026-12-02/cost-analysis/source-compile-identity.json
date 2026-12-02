@@ -1,0 +1,37 @@
+{
+  "scope": "Byte-identical FlaxC structural inputs between initial compiled controls and qualified native runs",
+  "compiled_audit_sha256": "e876b66c3f5092b225a770879b941e1164080523f5b8976f204bbd4ac9b7db7f",
+  "qualified_collection_sha256": "0d0100840979bd4ed6bd5cb87fce18d79bd070ce701a02d8ece97c18e9208f97",
+  "rows": [
+    {
+      "design": "iir8",
+      "profile": "preset",
+      "structural_netlist_sha256": "42bc4fdf126e04a9ea64ea38fbedbbb8615de3a5cc8ed04de28f31992080bd4d",
+      "matches_initial_compiled_record": true
+    },
+    {
+      "design": "iir8",
+      "profile": "direct-fields",
+      "structural_netlist_sha256": "a56d5cde2303587fa67cbdc08976d1610e4100821f036382d54a7779c754107f",
+      "matches_initial_compiled_record": true
+    },
+    {
+      "design": "accumulator8",
+      "profile": "preset",
+      "structural_netlist_sha256": "e4d9d80afd6bb71be4a23599c084c6544eec353810e43d665cefb342aba058b6",
+      "matches_initial_compiled_record": true
+    },
+    {
+      "design": "accumulator8",
+      "profile": "no-unused-b",
+      "structural_netlist_sha256": "24bc10a2af492f572c75be33d379c92269668589aaa2a98cbbcd7c39a4e8aaa2",
+      "matches_initial_compiled_record": true
+    },
+    {
+      "design": "accumulator8",
+      "profile": "direct-fields",
+      "structural_netlist_sha256": "96602e76b24c26c4952b4d19a519eddb6ae97b40bca31d2801dfceeaf444a822",
+      "matches_initial_compiled_record": true
+    }
+  ]
+}

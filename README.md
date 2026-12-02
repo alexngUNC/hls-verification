@@ -5,6 +5,8 @@ including the newer qualified GCD runs, with area/power/cell counts and a
 checkmarked investigation column. [Current area plot](published-results/current-comparison-2026-12-02/figures/01_active_area.png) ·
 [Qualification and investigation table](published-results/current-comparison-2026-12-02/figures/03_qualification_status.png).
 Extra source/multiplier variants and incomplete circuit triples are listed separately.
+Investigation reports, figures and named sources are included with relative links
+for local browsing; see [research snapshot/execution scope](docs/RESEARCH-REPORT-SNAPSHOT.md).
 
 Run the same circuit contracts through **Balsa bundled-data**, **Balsa dual-rail**
 and **FlaxC dual-rail**, with self-checking Cadence Xcelium simulation. An optional

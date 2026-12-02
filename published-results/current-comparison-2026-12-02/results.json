@@ -1,6 +1,6 @@
 {
   "scope": "Current selected preset comparisons; previously independently qualified, not newly rerun. Mixed declared load policies, clamping accepted; modeled power, not signoff.",
-  "producer_sha256": "73aa927c1440a9032b0e47d5913e72fe7985a5e5591ccac4b6a42422d1dfee5d",
+  "producer_sha256": "e7ebff174e2089d71cd022767eeaa8b4eb757744d4e81a55c091f1933f88e703",
   "preset_source_sha256": {
     "threshold8": {
       "balsa-bundled-data": "d79b011e8085baf351a2cd28eeb4ca0c9242d14ee6cd73dd7845d0210910844e",
@@ -2482,7 +2482,7 @@
       "cohort": "source-controls",
       "investigation": "investigated",
       "note": "Verified copy removal plus completion sharing, selector storage and join-cost tracing; named variants are separate from preset rows.",
-      "evidence": "https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md",
+      "evidence": "../../docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md",
       "load_policy": "reconcile-final",
       "transactions_per_corner": 4737
     },
@@ -2491,7 +2491,7 @@
       "cohort": "source-controls",
       "investigation": "investigated",
       "note": "Verified unused-write/copy removal plus completion and tree-arity accounting; current component costs are not promised savings.",
-      "evidence": "https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md",
+      "evidence": "../../docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md",
       "load_policy": "reconcile-final",
       "transactions_per_corner": 1153
     },
@@ -2536,7 +2536,7 @@
       "cohort": "reference",
       "investigation": "investigated",
       "note": "Additional expanded bundled Balsa control quantifies architecture cost; expanded DR fails DRC, so matched DR/DR physical comparison remains incomplete.",
-      "evidence": "https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/DOT-MULTIPLIER-ARCHITECTURE.md",
+      "evidence": "../../docs/DOT-MULTIPLIER-ARCHITECTURE.md",
       "load_policy": "rebuild-final",
       "transactions_per_corner": 816
     },
@@ -2545,7 +2545,7 @@
       "cohort": "reconciled",
       "investigation": "partial",
       "note": "New loading-policy cohort fully qualifies; higher-level attribution of the remaining HLS-method area/power gap is pending.",
-      "evidence": "https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/published-results/reconciliation-controls-2026-12-02/README.md#gcd8",
+      "evidence": "../../published-results/reconciliation-controls-2026-12-02/README.md#gcd8",
       "load_policy": "reconcile-final",
       "transactions_per_corner": 369
     }

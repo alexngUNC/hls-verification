@@ -1,0 +1,209 @@
+{
+  "scope": "Source-copy controls only; compiled logical counts are not functional verification or physical measurements",
+  "producer_sha256": "4e63f50f71f88a236f3e7d48fda2dad5039280cd46d741736b18f695a50d7762",
+  "plan_sha256": "2086a110b29fd89febf322ef3485cf2cb85386146d799ddd37a3707f63ac8e3a",
+  "compiler_source_pin": "1cb63e5e72a4ece2a567c1ed8ae4823d5e9e3def",
+  "rows": [
+    {
+      "design": "iir8",
+      "variant": "direct-fields",
+      "source": "designs/iir8/variants/direct-fields.flx",
+      "baseline_run": "runs/source-controls-20261202/iir8-preset",
+      "candidate_run": "runs/source-controls-20261202/iir8-direct-fields",
+      "change": "Remove sample/mode copies; retain nine-bit addition, state schedule and output",
+      "status": "COMPILED_ONLY_NOT_FUNCTIONALLY_OR_PHYSICALLY_VERIFIED",
+      "baseline": {
+        "source_sha256": "39add4c70331cd1a594139bc9ca3b3967d203c33c08f72dc56f73c21e997c52a",
+        "register_bits": 41,
+        "abstract_cells": 629,
+        "primitive_histogram": {
+          "AL_AND2": 315,
+          "AL_C2": 84,
+          "AL_INV": 26,
+          "AL_NOR2": 2,
+          "AL_OR2": 159,
+          "AL_SRL": 42,
+          "AL_TIELO": 1
+        },
+        "aig_and_nodes": 75,
+        "oracle_vectors": 4737,
+        "vectors_sha256": "12662996a0c46ea9b0ea1601d25c13d2fedb57e59dda318dc3f234782ff993e7",
+        "compiler_binary_sha256": "b17002956edb1c21699da8bd9c63b39471aa70c0de41e6a5de8af42800dc9e6e",
+        "policies": {
+          "feedback_policy": "explicit-cuts",
+          "placement_policy": "ungrouped",
+          "load_policy": "reconcile-final",
+          "initial_utilization": 0.5
+        },
+        "hashes": {
+          "configuration": "36b3c2610093c05b99bd3f95cc661845136e46e9c8700d4f22dc5525c3e74be3",
+          "statistics": "391ef3471d7730c91b627a98be543945188650ba8bf121523de3d373defc5166",
+          "structural_netlist": "42bc4fdf126e04a9ea64ea38fbedbbb8615de3a5cc8ed04de28f31992080bd4d"
+        }
+      },
+      "candidate": {
+        "source_sha256": "a871cc0c79fd49b035072fadf1d538ffa8d68cd37b7274f4d223e16ace4893f5",
+        "register_bits": 31,
+        "abstract_cells": 549,
+        "primitive_histogram": {
+          "AL_AND2": 271,
+          "AL_C2": 74,
+          "AL_INV": 20,
+          "AL_NOR2": 2,
+          "AL_OR2": 149,
+          "AL_SRL": 32,
+          "AL_TIELO": 1
+        },
+        "aig_and_nodes": 75,
+        "oracle_vectors": 4737,
+        "vectors_sha256": "12662996a0c46ea9b0ea1601d25c13d2fedb57e59dda318dc3f234782ff993e7",
+        "compiler_binary_sha256": "b17002956edb1c21699da8bd9c63b39471aa70c0de41e6a5de8af42800dc9e6e",
+        "policies": {
+          "feedback_policy": "explicit-cuts",
+          "placement_policy": "ungrouped",
+          "load_policy": "reconcile-final",
+          "initial_utilization": 0.5
+        },
+        "hashes": {
+          "configuration": "5cfaa19742c23cfddbd4cbcaf63bb194bca528738b0a779e1791a73759e780ff",
+          "statistics": "12a61e0f250e8d794e6bfc5702aeed8755e1db4d49c21edad10cb1b505964882",
+          "structural_netlist": "a56d5cde2303587fa67cbdc08976d1610e4100821f036382d54a7779c754107f"
+        }
+      }
+    },
+    {
+      "design": "accumulator8",
+      "variant": "no-unused-b",
+      "source": "designs/accumulator8/variants/no-unused-b.flx",
+      "baseline_run": "runs/source-controls-20261202/accumulator8-preset",
+      "candidate_run": "runs/source-controls-20261202/accumulator8-no-unused-b",
+      "change": "Remove only unread b register declaration/write; retain a/op copies",
+      "status": "COMPILED_ONLY_NOT_FUNCTIONALLY_OR_PHYSICALLY_VERIFIED",
+      "baseline": {
+        "source_sha256": "6eed17a611e7704c9b2ad7727ea166eb38c9e43aa7f98582925a1fa00bfe1296",
+        "register_bits": 72,
+        "abstract_cells": 836,
+        "primitive_histogram": {
+          "AL_AND2": 418,
+          "AL_C2": 131,
+          "AL_INV": 32,
+          "AL_NOR2": 2,
+          "AL_OR2": 179,
+          "AL_SRL": 73,
+          "AL_TIELO": 1
+        },
+        "aig_and_nodes": 72,
+        "oracle_vectors": 1153,
+        "vectors_sha256": "1a0a6cdcd5290d81c6365a80cd74883ce3b6b956068d0eedb64b80db5cb459b5",
+        "compiler_binary_sha256": "b17002956edb1c21699da8bd9c63b39471aa70c0de41e6a5de8af42800dc9e6e",
+        "policies": {
+          "feedback_policy": "explicit-cuts",
+          "placement_policy": "ungrouped",
+          "load_policy": "reconcile-final",
+          "initial_utilization": 0.5
+        },
+        "hashes": {
+          "configuration": "c8924fb41aee4e44705996187ec1f646bde655b1cad391680c5ddba77b642a1b",
+          "statistics": "058d154df9014bbb11ea21901f3d36552f92c1566cc078d0d9482012bc61b5d1",
+          "structural_netlist": "e4d9d80afd6bb71be4a23599c084c6544eec353810e43d665cefb342aba058b6"
+        }
+      },
+      "candidate": {
+        "source_sha256": "06ad3883b589a37dca86553c8c5648094dabe5a0e776b4139b12d40ab2be879d",
+        "register_bits": 64,
+        "abstract_cells": 775,
+        "primitive_histogram": {
+          "AL_AND2": 384,
+          "AL_C2": 123,
+          "AL_INV": 29,
+          "AL_NOR2": 2,
+          "AL_OR2": 171,
+          "AL_SRL": 65,
+          "AL_TIELO": 1
+        },
+        "aig_and_nodes": 72,
+        "oracle_vectors": 1153,
+        "vectors_sha256": "1a0a6cdcd5290d81c6365a80cd74883ce3b6b956068d0eedb64b80db5cb459b5",
+        "compiler_binary_sha256": "b17002956edb1c21699da8bd9c63b39471aa70c0de41e6a5de8af42800dc9e6e",
+        "policies": {
+          "feedback_policy": "explicit-cuts",
+          "placement_policy": "ungrouped",
+          "load_policy": "reconcile-final",
+          "initial_utilization": 0.5
+        },
+        "hashes": {
+          "configuration": "50612c30aa42a667de815a67a58ec4cb42174f55edb68bdef30503ea3dbb4fd8",
+          "statistics": "1870242d9d7b1b5a92fbf12ed0ad4386c13ebdc299d8eecadf221b40e75e16c3",
+          "structural_netlist": "24bc10a2af492f572c75be33d379c92269668589aaa2a98cbbcd7c39a4e8aaa2"
+        }
+      }
+    },
+    {
+      "design": "accumulator8",
+      "variant": "direct-fields",
+      "source": "designs/accumulator8/variants/direct-fields.flx",
+      "baseline_run": "runs/source-controls-20261202/accumulator8-preset",
+      "candidate_run": "runs/source-controls-20261202/accumulator8-direct-fields",
+      "change": "Remove all a/b/op copies; retain self-update and answer storage",
+      "status": "COMPILED_ONLY_NOT_FUNCTIONALLY_OR_PHYSICALLY_VERIFIED",
+      "baseline": {
+        "source_sha256": "6eed17a611e7704c9b2ad7727ea166eb38c9e43aa7f98582925a1fa00bfe1296",
+        "register_bits": 72,
+        "abstract_cells": 836,
+        "primitive_histogram": {
+          "AL_AND2": 418,
+          "AL_C2": 131,
+          "AL_INV": 32,
+          "AL_NOR2": 2,
+          "AL_OR2": 179,
+          "AL_SRL": 73,
+          "AL_TIELO": 1
+        },
+        "aig_and_nodes": 72,
+        "oracle_vectors": 1153,
+        "vectors_sha256": "1a0a6cdcd5290d81c6365a80cd74883ce3b6b956068d0eedb64b80db5cb459b5",
+        "compiler_binary_sha256": "b17002956edb1c21699da8bd9c63b39471aa70c0de41e6a5de8af42800dc9e6e",
+        "policies": {
+          "feedback_policy": "explicit-cuts",
+          "placement_policy": "ungrouped",
+          "load_policy": "reconcile-final",
+          "initial_utilization": 0.5
+        },
+        "hashes": {
+          "configuration": "c8924fb41aee4e44705996187ec1f646bde655b1cad391680c5ddba77b642a1b",
+          "statistics": "058d154df9014bbb11ea21901f3d36552f92c1566cc078d0d9482012bc61b5d1",
+          "structural_netlist": "e4d9d80afd6bb71be4a23599c084c6544eec353810e43d665cefb342aba058b6"
+        }
+      },
+      "candidate": {
+        "source_sha256": "e73eafdd0dc3a5fb2f3ec2c66d5d5910696df6fc34a80e62a1f18b91116927db",
+        "register_bits": 54,
+        "abstract_cells": 695,
+        "primitive_histogram": {
+          "AL_AND2": 340,
+          "AL_C2": 113,
+          "AL_INV": 23,
+          "AL_NOR2": 2,
+          "AL_OR2": 161,
+          "AL_SRL": 55,
+          "AL_TIELO": 1
+        },
+        "aig_and_nodes": 72,
+        "oracle_vectors": 1153,
+        "vectors_sha256": "1a0a6cdcd5290d81c6365a80cd74883ce3b6b956068d0eedb64b80db5cb459b5",
+        "compiler_binary_sha256": "b17002956edb1c21699da8bd9c63b39471aa70c0de41e6a5de8af42800dc9e6e",
+        "policies": {
+          "feedback_policy": "explicit-cuts",
+          "placement_policy": "ungrouped",
+          "load_policy": "reconcile-final",
+          "initial_utilization": 0.5
+        },
+        "hashes": {
+          "configuration": "d9936bed93c588d6fd0a2ccb0b76584dd56b651d8bf7c6ae1df913061a84034b",
+          "statistics": "81ca757029689e302ffb6ac05e4434de2f4ced5661840976e312df3618b9ee2f",
+          "structural_netlist": "96602e76b24c26c4952b4d19a519eddb6ae97b40bca31d2801dfceeaf444a822"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+design,component,balsa_DR_mm2,flaxc_direct_mm2,difference_mm2
+iir8,write_completion_ANDs,0.0216,0.0376,0.016
+iir8,completion_joins,0.0168,0.0576,0.0408
+iir8,dedicated_loads,0.13184,0.12128,-0.010560000000000014
+iir8,other_active_cells,0.23416,0.19808,-0.03608
+accumulator8,write_completion_ANDs,0.04064,0.0528,0.012159999999999997
+accumulator8,completion_joins,0.02912,0.084,0.054880000000000005
+accumulator8,dedicated_loads,0.152,0.16384,0.011840000000000017
+accumulator8,other_active_cells,0.26248,0.25984,-0.0026399999999999757

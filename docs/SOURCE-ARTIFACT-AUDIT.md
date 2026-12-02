@@ -94,7 +94,7 @@ The user approved nine matched physical controls up to eight cores; plan one
 native job at a time and two cores for these small cases. Both the six reconciliation controls and all nine source controls now
 independently qualify; the original timeout remains preserved. Use matched new-policy preset
 baselines, not old-policy parents, to isolate source effects. No compiler was edited.
-[Protocol and compiled evidence on the experimental branch](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/SOURCE-COPY-CONTROLS.md).
+[Protocol and compiled evidence on the experimental branch](SOURCE-COPY-CONTROLS.md).
 
 
 ## Qualified IIR source effect
@@ -114,7 +114,7 @@ not a claim about every circuit or an APR-only explanation. The remaining
 completion comparisons use 94 FlaxC versus 54 Balsa AND gates; generated selector
 storage and per-write-site versus shared-variable completion are traced method
 choices. The entire residual area is not assigned to one component. Most modeled
-power savings are leakage. [Analysis and hashes](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
+power savings are leakage. [Analysis and hashes](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
 
 
 ## Qualified accumulator and final nine-case matrix
@@ -131,6 +131,6 @@ Their different sharing/arity is generated before APR. Disjoint native cost
 accounting closes the residual inventory budget, but interface roles, indication,
 reset/mapping and preservation still affect the comparison. No universal ranking
 or optimization saving is inferred from a gate-count difference.
-[Final evidence and analysis](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
+[Final evidence and analysis](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
 All five FlaxC structural inputs match the initial compiled records byte for
 byte. No original preset or compiler was modified; no study job remains running.

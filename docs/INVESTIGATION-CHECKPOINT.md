@@ -18,7 +18,7 @@ modeled power versus iterative bundled Balsa). Expanded DR is **physically
 rejected for three shorts**; no routed replay/power or qualified metrics for
 that row. Two shorts were reported before final load rebuilding. No retry or
 target repair. No study/native job remains running. Follow
-[the study protocol](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/DOT-MULTIPLIER-ARCHITECTURE.md).
+[the study protocol](DOT-MULTIPLIER-ARCHITECTURE.md).
 The objective is to separate HLS-method costs from shared-flow and source-authoring
 artifacts, not to select a universally best language from unnormalized examples.
 
@@ -46,8 +46,8 @@ artifacts, not to select a universally best language from unnormalized examples.
   start identity and the shared lease before launching anything.
 
 [Concise findings](PHYSICAL-DIFFERENCES-SUMMARY.md) ·
-[Final source analysis](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md) ·
-[Final source table/figures](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/published-results/source-copy-physical-2026-12-02/README.md).
+[Final source analysis](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md) ·
+[Final source table/figures](../published-results/source-copy-physical-2026-12-02/README.md).
 
 ## What is now established
 
@@ -126,7 +126,7 @@ artifacts, not to select a universally best language from unnormalized examples.
    rejected. Diagnose general routing controls before a matched DR/DR physical
    comparison; do not waive shorts or apply target repairs. Quadratic/cubic
    architectures remain unmatched. Further substantial runs need resource
-   approval. [Dot results and analysis](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/DOT-MULTIPLIER-ARCHITECTURE.md).
+   approval. [Dot results and analysis](DOT-MULTIPLIER-ARCHITECTURE.md).
 6. Original Balsa DR ALU/cubic router failures predate final load replacement;
    FlaxC cubic has two dangling-wire warnings, not reported opens. They need
    separate general diagnosis, no density sweep/target ECO/waiver. Original GCD

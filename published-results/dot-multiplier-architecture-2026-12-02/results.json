@@ -1,0 +1,808 @@
+{
+  "scope": "Whole dot-product architecture controls; finite clamped verification, modeled power, not signoff",
+  "hashes": {
+    "reference_publication": "37cbc61da4b8eb91eaa48dce5ac61e361b73ef7e2a8c33a64e4076393b46cfc1",
+    "new_collection": "09695c837b9a2699c04947fd290d4a3e4ebf0b69d16b1bc38b13e398fcb36c80",
+    "producer": "03ac36cac819d91c57af483f21af096c7f6d6cec51f5fef4d1d38e30ffb2b356"
+  },
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "rebuild-final"
+  },
+  "rows": [
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-bundled-data",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "utilization": 0.5,
+      "mapped_before_constraints_cells": 1192,
+      "mapped_before_constraints_area_mm2": 0.68376,
+      "cell_histogram": {
+        "INV_X4RL_T5": 611,
+        "INV_X2PC_T5": 214,
+        "INV_X1PC_T5": 90,
+        "TIELO_T5": 199,
+        "CLKBUF_F4X2PC_T5": 57,
+        "LAT_X4PC_T5": 150,
+        "INV_X2RL_T5": 178,
+        "INV_X4PC_T5": 7,
+        "DLY4_X1RL_T5": 224,
+        "TIEHI_T5": 22,
+        "MX2_X4RL_T5": 149,
+        "AND2_X2RL_T5": 57,
+        "OAI21_X4RL_T5": 25,
+        "NOR3_X4RL_T5": 26,
+        "CLKBUF_X2PC_T5": 35,
+        "NOR2_X1RL_T5": 111,
+        "MXI2_X2RL_T5": 76,
+        "XOR2_X2RL_T5": 104,
+        "XOR2_X4RL_T5": 26,
+        "XOR2_X1RL_T5": 30,
+        "OR2_X4RL_T5": 8,
+        "NAND3_X2RL_T5": 6,
+        "AOI21_X4RL_T5": 9,
+        "OAI21_X1RL_T5": 1,
+        "AND3_X4RL_T5": 1,
+        "NAND2_X4RL_T5": 2
+      },
+      "dedicated_load_histogram": {
+        "INV_X4RL_T5": 579,
+        "INV_X2PC_T5": 214,
+        "INV_X1PC_T5": 90
+      },
+      "area_mm2": 0.83536,
+      "active_cells": 2418,
+      "load_cells": 883,
+      "load_area_mm2": 0.18992,
+      "delay_cells": 224,
+      "delay_area_mm2": 0.0896,
+      "tie_cells": 221,
+      "tie_area_mm2": 0.01768,
+      "core_area_mm2": 1.59264,
+      "die_area_mm2": 1.674432,
+      "power_uw": 342.73785000000004,
+      "leakage_power_uw": 341.65386,
+      "dynamic_power_uw": 1.08398,
+      "dedicated_load_leakage_uw": 36.81609767023903,
+      "remaining_leakage_uw": 304.83776232976095,
+      "modeled_energy_nj_per_operation": 921.3575869889552,
+      "full_transactions_per_corner": 816,
+      "measured_activity_transactions": 64,
+      "source_sha256": "ae658c81807e589f507db59481e23ed4f686ddd0284e48f5eea03821748ef2e0",
+      "run_relative": "runs/demos/reference-v2-dot4_stream-20261201/dot4_stream/balsa-bundled-data",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "single-product",
+          "multiple-products",
+          "maximum-inputs"
+        ],
+        "measured_features": {
+          "zero": 8,
+          "multiple-products": 33,
+          "maximum-inputs": 1,
+          "single-product": 23
+        }
+      },
+      "hashes": {
+        "configuration": "6cf386b4a872ac8c0521afcde9f245e09a5ec6e01d8bb6f43dabb1769cd38c4b",
+        "elaboration_inventory": "fb706548765b665c70c4b3207b1a560d1728c330d9671aa9a003e59b52fdeef8",
+        "power": "b182e56fddeaff3f9c02777d96a899c5c99805b7a434f04e3adcabbd85d1c2c5",
+        "area_inventory": "6849fb047ac095c8eec7a9a36aed50ae95de647f4e97f1c5b3e54c73f6af0448",
+        "named_inventory": "6849fb047ac095c8eec7a9a36aed50ae95de647f4e97f1c5b3e54c73f6af0448",
+        "source_fixture": "32eca75b168f64d507e20869310123b614998b8fb06d1a1ce8555c5a5ba739b7",
+        "routed_netlist": "5bf2e5873a8ae4ceb5ea777b093e724699bec3ba8a0a308a0c6e5f8e4f96a0a4",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "full_vectors": "4adb00104ab511993c872a99f8701bd1eb4f10cea01a395bed7489744470a783",
+        "activity_vectors": "0a6109422d5f4bc3c8c8915c3337ba8c32d8d8e5dff2a6486c8c4a95b26c0a77"
+      },
+      "profile": "iterative",
+      "evidence_cohort": "preserved-reference-v2",
+      "area_partition": {
+        "groups": {
+          "dedicated loads": {
+            "cells": 883,
+            "area_mm2": 0.1899199999999962
+          },
+          "tie cells": {
+            "cells": 221,
+            "area_mm2": 0.01768000000000004
+          },
+          "other control/selection/completion/buffers": {
+            "cells": 279,
+            "area_mm2": 0.10519999999999997
+          },
+          "variable interfaces including storage/read/write completion": {
+            "cells": 243,
+            "area_mm2": 0.18455999999999997
+          },
+          "protected delays": {
+            "cells": 224,
+            "area_mm2": 0.08959999999999968
+          },
+          "computational operator templates": {
+            "cells": 568,
+            "area_mm2": 0.24839999999999943
+          }
+        },
+        "logical_variable_bits": 150,
+        "generated_primitive_inventory": {
+          "Balsa_dot__stream": 1,
+          "BrzVariable_8_1_s0_": 3,
+          "LATCH": 150,
+          "INV": 150,
+          "TARGET_DELAY": 224,
+          "BrzVariable_8_3_s0_": 1,
+          "BrzCallMux_8_2": 1,
+          "MUX2": 149,
+          "AND2": 44,
+          "BALSA_SRFF": 6,
+          "RESET_NOR2": 6,
+          "NOR3": 26,
+          "BrzVariable_16_3_s0_": 1,
+          "BrzCallMux_16_2": 2,
+          "BrzVariable_16_2_s0_": 1,
+          "BrzVariable_4_2_s0_": 1,
+          "BrzCallMux_4_2": 1,
+          "BrzVariable_3_2_s0_": 1,
+          "BrzCallMux_3_2": 1,
+          "BrzVariable_20_2_s0_": 1,
+          "BrzCallMux_20_2": 1,
+          "BrzFetch_16_s5_false": 6,
+          "BrzConstant_16_0": 1,
+          "BrzAdapt_16_8_s5_false_s5_false": 1,
+          "BrzFetch_8_s5_false": 5,
+          "BrzConstant_8_1": 1,
+          "BrzFetch_4_s5_false": 3,
+          "BrzConstant_4_0": 1,
+          "BrzWhile": 2,
+          "DEMUX2": 3,
+          "BALSA_SELEM": 20,
+          "NOR2": 110,
+          "NC2P": 20,
+          "BrzBinaryFuncConstR_1_4_4_s8_LessThan_s5_f_m6m": 1,
+          "BALSA_FA": 76,
+          "NMUX2": 76,
+          "XOR2": 160,
+          "BrzSequence_7_s6_SSSSSS": 1,
+          "BrzCase_1_1_s1_1": 1,
+          "OR2": 1,
+          "BrzFetch_1_s5_false": 1,
+          "BrzBinaryFuncConstR_1_8_1_s9_NotEquals_s5__m7m": 1,
+          "NAND3": 6,
+          "BrzBinaryFunc_8_8_8_s3_And_s5_false_s5_fal_m2m": 1,
+          "C2": 6,
+          "BrzSequence_2_s1_S": 1,
+          "BrzVariable_16_1_s0_": 2,
+          "BrzBinaryFunc_16_16_16_s3_Add_s5_false_s5__m3m": 2,
+          "BrzBinaryFunc_8_8_8_s3_Add_s5_false_s5_fal_m1m": 1,
+          "AND3": 1,
+          "BrzVariable_4_1_s0_": 1,
+          "BrzBinaryFuncConstR_4_4_1_s3_Add_s5_false__m9m": 1,
+          "BrzLoop": 1,
+          "BrzSequence_4_s3_SST": 1,
+          "BALSA_TELEMR": 1,
+          "C2R": 1,
+          "BrzFetch_20_s5_false": 4,
+          "BrzConstant_20_0": 1,
+          "BrzFetch_3_s5_false": 3,
+          "BrzConstant_3_0": 1,
+          "BrzBinaryFuncConstR_1_3_3_s8_LessThan_s5_f_m5m": 1,
+          "BrzSequence_10_s9_SSSSSSSSS": 1,
+          "BrzConcur_2": 1,
+          "BALSA_TELEM": 2,
+          "C2N": 2,
+          "BrzVariable_20_1_s0_": 1,
+          "BrzBinaryFunc_20_20_20_s3_Add_s5_false_s5__m4m": 1,
+          "NAND2": 2,
+          "BrzAdapt_20_16_s5_false_s5_false": 1,
+          "BrzVariable_3_1_s0_": 1,
+          "BrzBinaryFuncConstR_3_3_1_s3_Add_s5_false__m8m": 1
+        },
+        "hashes": {
+          "generated_netlist": "dd3c9a3a44d2619679a4e423dd592d9b640218defd472346db13724fccb91f08",
+          "native_inventory": "6849fb047ac095c8eec7a9a36aed50ae95de647f4e97f1c5b3e54c73f6af0448"
+        }
+      }
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-dual-rail",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "utilization": 0.5,
+      "mapped_before_constraints_cells": 5344,
+      "mapped_before_constraints_area_mm2": 2.13968,
+      "cell_histogram": {
+        "INV_X4RL_T5": 1679,
+        "INV_X2PC_T5": 1432,
+        "INV_X1PC_T5": 498,
+        "TIELO_T5": 142,
+        "AND2_X2RL_T5": 1296,
+        "AND3_X4RL_T5": 496,
+        "AOI21_X4RL_T5": 715,
+        "OR3_X4RL_T5": 676,
+        "INV_X2RL_T5": 890,
+        "OR2_X4RL_T5": 504,
+        "OAI21_X4RL_T5": 152,
+        "NOR3_X4RL_T5": 155,
+        "CLKBUF_X2PC_T5": 435,
+        "AND2_X4RL_T5": 4,
+        "OAI21_X1RL_T5": 18,
+        "NOR2_X1RL_T5": 253,
+        "NAND2_X4RL_T5": 117,
+        "AND3_X1RL_T5": 46,
+        "AND2_X1RL_T5": 22,
+        "CLKBUF_F4X2PC_T5": 3,
+        "CLKBUF_F2X2PC_T5": 6
+      },
+      "dedicated_load_histogram": {
+        "INV_X4RL_T5": 1676,
+        "INV_X2PC_T5": 1432,
+        "INV_X1PC_T5": 498
+      },
+      "area_mm2": 2.68208,
+      "active_cells": 9539,
+      "load_cells": 3606,
+      "load_area_mm2": 0.88576,
+      "delay_cells": 0,
+      "delay_area_mm2": 0.0,
+      "tie_cells": 142,
+      "tie_area_mm2": 0.01136,
+      "core_area_mm2": 5.3728,
+      "die_area_mm2": 5.522176,
+      "power_uw": 1199.82239,
+      "leakage_power_uw": 1198.09981,
+      "dynamic_power_uw": 1.7225900000000003,
+      "dedicated_load_leakage_uw": 148.94858113408017,
+      "remaining_leakage_uw": 1049.1512288659198,
+      "modeled_energy_nj_per_operation": 4024.205269415915,
+      "full_transactions_per_corner": 816,
+      "measured_activity_transactions": 64,
+      "source_sha256": "ae658c81807e589f507db59481e23ed4f686ddd0284e48f5eea03821748ef2e0",
+      "run_relative": "runs/demos/reference-v2-dot4_stream-20261201/dot4_stream/balsa-dual-rail",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "single-product",
+          "multiple-products",
+          "maximum-inputs"
+        ],
+        "measured_features": {
+          "zero": 8,
+          "multiple-products": 33,
+          "maximum-inputs": 1,
+          "single-product": 23
+        }
+      },
+      "hashes": {
+        "configuration": "16696976012f31484384ade3f6f4517b98ecccee30426ac9ec0f7c2f712be628",
+        "elaboration_inventory": "1c296977366e82f0807a2624e9941eda1ae3ef4f178aadf2a778536171514de8",
+        "power": "b9b45e5232133e065a21e734bf2162e64526d288de32cfa7917b179644aee754",
+        "area_inventory": "2d0d73fefb5365f5b6c9757044e07aba11bc16e9091af55d32211175ffa8de58",
+        "named_inventory": "2d0d73fefb5365f5b6c9757044e07aba11bc16e9091af55d32211175ffa8de58",
+        "source_fixture": "32eca75b168f64d507e20869310123b614998b8fb06d1a1ce8555c5a5ba739b7",
+        "routed_netlist": "1814679adf6433d96a299f1fdd1d277083bc9b988a5cae266c4e682a07cb3c29",
+        "mapping": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+        "full_vectors": "4adb00104ab511993c872a99f8701bd1eb4f10cea01a395bed7489744470a783",
+        "activity_vectors": "0a6109422d5f4bc3c8c8915c3337ba8c32d8d8e5dff2a6486c8c4a95b26c0a77"
+      },
+      "profile": "iterative",
+      "evidence_cohort": "preserved-reference-v2",
+      "area_partition": {
+        "groups": {
+          "dedicated loads": {
+            "cells": 3606,
+            "area_mm2": 0.8857599999999787
+          },
+          "tie cells": {
+            "cells": 142,
+            "area_mm2": 0.011360000000000025
+          },
+          "variable interfaces including storage/read/write completion": {
+            "cells": 1813,
+            "area_mm2": 0.5950400000000025
+          },
+          "other control/selection/completion/buffers": {
+            "cells": 329,
+            "area_mm2": 0.1083999999999997
+          },
+          "computational operator templates": {
+            "cells": 3649,
+            "area_mm2": 1.0815199999999874
+          }
+        },
+        "logical_variable_bits": 150,
+        "generated_primitive_inventory": {
+          "Balsa_dot__stream": 1,
+          "BrzVariable_8_1_s0_": 3,
+          "AND2": 1151,
+          "C3": 542,
+          "C2": 170,
+          "DRLATCH": 150,
+          "AO22": 150,
+          "OR2": 333,
+          "RESET_NOR2": 150,
+          "NOR3": 155,
+          "BrzVariable_8_3_s0_": 1,
+          "BrzCallMux_8_2": 1,
+          "BrzVariable_16_3_s0_": 1,
+          "BrzCallMux_16_2": 2,
+          "BrzVariable_16_2_s0_": 1,
+          "BrzVariable_4_2_s0_": 1,
+          "BrzCallMux_4_2": 1,
+          "BrzVariable_3_2_s0_": 1,
+          "BrzCallMux_3_2": 1,
+          "BrzVariable_20_2_s0_": 1,
+          "BrzCallMux_20_2": 1,
+          "BrzFetch_16_s5_false": 6,
+          "BrzConstant_16_0": 1,
+          "BrzAdapt_16_8_s5_false_s5_false": 1,
+          "BrzFetch_8_s5_false": 5,
+          "BrzConstant_8_1": 1,
+          "BrzFetch_4_s5_false": 3,
+          "BrzConstant_4_0": 1,
+          "BrzWhile": 2,
+          "BALSA_SELEM": 20,
+          "NOR2": 252,
+          "NC2P": 20,
+          "INV": 6,
+          "BrzBinaryFuncConstR_1_4_4_s8_LessThan_s5_f_m6m": 1,
+          "DRINEQCOMP": 2,
+          "DRAO21": 5,
+          "NAND2": 117,
+          "OR3": 134,
+          "DRAND2": 10,
+          "BrzSequence_7_s6_SSSSSS": 1,
+          "BrzCase_1_1_s1_1": 1,
+          "BrzFetch_1_s5_false": 1,
+          "BrzBinaryFuncConstR_1_8_1_s9_NotEquals_s5__m7m": 1,
+          "DROR2": 7,
+          "BrzBinaryFunc_8_8_8_s3_And_s5_false_s5_fal_m2m": 1,
+          "BrzSequence_2_s1_S": 1,
+          "BrzVariable_16_1_s0_": 2,
+          "BrzBinaryFunc_16_16_16_s3_Add_s5_false_s5__m3m": 2,
+          "DRXOR2": 10,
+          "DRFA": 56,
+          "AO222": 112,
+          "BrzBinaryFunc_8_8_8_s3_Add_s5_false_s5_fal_m1m": 1,
+          "BrzVariable_4_1_s0_": 1,
+          "BrzBinaryFuncConstR_4_4_1_s3_Add_s5_false__m9m": 1,
+          "DRHA": 3,
+          "AO21": 5,
+          "DRFAP": 2,
+          "BrzLoop": 1,
+          "BrzSequence_4_s3_SST": 1,
+          "BALSA_TELEMR": 1,
+          "C2R": 1,
+          "BrzFetch_20_s5_false": 4,
+          "BrzConstant_20_0": 1,
+          "BrzFetch_3_s5_false": 3,
+          "BrzConstant_3_0": 1,
+          "BrzBinaryFuncConstR_1_3_3_s8_LessThan_s5_f_m5m": 1,
+          "BrzSequence_10_s9_SSSSSSSSS": 1,
+          "BrzConcur_2": 1,
+          "BALSA_TELEM": 2,
+          "C2N": 2,
+          "BrzVariable_20_1_s0_": 1,
+          "BrzBinaryFunc_20_20_20_s3_Add_s5_false_s5__m4m": 1,
+          "BrzAdapt_20_16_s5_false_s5_false": 1,
+          "BrzVariable_3_1_s0_": 1,
+          "BrzBinaryFuncConstR_3_3_1_s3_Add_s5_false__m8m": 1
+        },
+        "hashes": {
+          "generated_netlist": "e5e440e0636fc777e575abf0df3d2886dfa699a9a899da5a40989f2422712b37",
+          "native_inventory": "2d0d73fefb5365f5b6c9757044e07aba11bc16e9091af55d32211175ffa8de58"
+        }
+      }
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "flaxc",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "utilization": 0.5,
+      "mapped_before_constraints_cells": 2524,
+      "mapped_before_constraints_area_mm2": 1.11352,
+      "cell_histogram": {
+        "INV_X1PC_T5": 350,
+        "INV_X4RL_T5": 827,
+        "INV_X2PC_T5": 327,
+        "NOR2_X1RL_T5": 187,
+        "INV_X2RL_T5": 97,
+        "AND2_X2RL_T5": 1155,
+        "AOI21_X4RL_T5": 121,
+        "OR2_X4RL_T5": 899,
+        "NOR3_X4RL_T5": 64,
+        "CLKBUF_X2PC_T5": 81
+      },
+      "dedicated_load_histogram": {
+        "INV_X1PC_T5": 350,
+        "INV_X4RL_T5": 826,
+        "INV_X2PC_T5": 327
+      },
+      "area_mm2": 1.2916,
+      "active_cells": 4108,
+      "load_cells": 1503,
+      "load_area_mm2": 0.3488,
+      "delay_cells": 0,
+      "delay_area_mm2": 0.0,
+      "tie_cells": 0,
+      "tie_area_mm2": 0.0,
+      "core_area_mm2": 2.5856,
+      "die_area_mm2": 2.689536,
+      "power_uw": 515.7983,
+      "leakage_power_uw": 514.1665399999999,
+      "dynamic_power_uw": 1.6317599999999999,
+      "dedicated_load_leakage_uw": 37.39702771148589,
+      "remaining_leakage_uw": 476.7695122885141,
+      "modeled_energy_nj_per_operation": 225.68631437418483,
+      "full_transactions_per_corner": 816,
+      "measured_activity_transactions": 64,
+      "source_sha256": "0b50b099224f457476b3c12b46d80c3642c4d8b6b4cee756b270ef04ee93363f",
+      "run_relative": "runs/demos/reference-v2-dot4_stream-20261201/dot4_stream/flaxc",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "single-product",
+          "multiple-products",
+          "maximum-inputs"
+        ],
+        "measured_features": {
+          "zero": 8,
+          "multiple-products": 33,
+          "maximum-inputs": 1,
+          "single-product": 23
+        }
+      },
+      "hashes": {
+        "configuration": "237e629e5ded578218f637394397d5509d2a01b174078c6180a36d1f4d469d94",
+        "elaboration_inventory": "bf465acacd5211008bc29a43f799fbefff76dffa40aae12b80b2a978b54ffcd4",
+        "power": "2d2b6fda81a974a309e5ce1f20e8a4b4efdb08102fb2f6d3364ffe2c543ea6cb",
+        "area_inventory": "bee58c8ed75580d86f99226076258c5470eebe13fc0a25743708b6bfd587ff12",
+        "named_inventory": "bee58c8ed75580d86f99226076258c5470eebe13fc0a25743708b6bfd587ff12",
+        "source_fixture": "32eca75b168f64d507e20869310123b614998b8fb06d1a1ce8555c5a5ba739b7",
+        "routed_netlist": "3a5d0f98cad6291f01e0f17a4896713024a3afcb7c2b5546b2c44d10ac36209d",
+        "mapping": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+        "full_vectors": "4adb00104ab511993c872a99f8701bd1eb4f10cea01a395bed7489744470a783",
+        "activity_vectors": "0a6109422d5f4bc3c8c8915c3337ba8c32d8d8e5dff2a6486c8c4a95b26c0a77"
+      },
+      "profile": "native-multiply",
+      "evidence_cohort": "preserved-reference-v2",
+      "area_partition": {
+        "groups": {
+          "dedicated loads": {
+            "cells": 1503,
+            "area_mm2": 0.3487999999999903
+          },
+          "other control/selection/completion/buffers": {
+            "cells": 1035,
+            "area_mm2": 0.3506400000000033
+          },
+          "FlaxC storage primitive": {
+            "cells": 192,
+            "area_mm2": 0.04095999999999998
+          },
+          "FlaxC expression logic": {
+            "cells": 1378,
+            "area_mm2": 0.5512000000000046
+          }
+        },
+        "logical_variable_bits": 63,
+        "generated_primitive_inventory": {
+          "flx_Dot": 1,
+          "AL_NOR2": 2,
+          "AL_INV": 34,
+          "AL_C2": 121,
+          "AL_AND2": 1034,
+          "AL_OR2": 778,
+          "AL_SRL": 64
+        },
+        "hashes": {
+          "generated_netlist": "fb3de52e9d7bc950c057649464662b5c5bf016cdd061f263ce54b9b5513746e7",
+          "native_inventory": "bee58c8ed75580d86f99226076258c5470eebe13fc0a25743708b6bfd587ff12"
+        }
+      }
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-bundled-data",
+      "profile": "unrolled-multiply",
+      "run_id": "dot-unrolled-physical-20261202",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "core_area_mm2": 1.93752,
+      "die_area_mm2": 2.027632,
+      "native_inventory_crosschecked": true,
+      "active_cells": 3131,
+      "area_mm2": 1.00712,
+      "dedicated_load_cells": 1021,
+      "load_area_mm2": 0.21872,
+      "preserved_delay_cells": 96,
+      "delay_area_mm2": 0.0384,
+      "tie_cells": 265,
+      "tie_area_mm2": 0.0212,
+      "cell_histogram": {
+        "INV_X4RL_T5": 734,
+        "INV_X2PC_T5": 241,
+        "INV_X1PC_T5": 105,
+        "TIELO_T5": 255,
+        "CLKBUF_F4X2PC_T5": 31,
+        "LAT_X4PC_T5": 62,
+        "INV_X2RL_T5": 299,
+        "DLY4_X1RL_T5": 96,
+        "INV_X4PC_T5": 1,
+        "MX2_X4RL_T5": 108,
+        "AND2_X2RL_T5": 131,
+        "OAI21_X4RL_T5": 8,
+        "NOR3_X4RL_T5": 38,
+        "CLKBUF_X2PC_T5": 72,
+        "NOR2_X1RL_T5": 171,
+        "AOI21_X4RL_T5": 26,
+        "OR2_X4RL_T5": 51,
+        "MXI2_X2RL_T5": 139,
+        "TIEHI_T5": 10,
+        "XOR2_X2RL_T5": 224,
+        "XOR2_X4RL_T5": 3,
+        "XOR2_X1RL_T5": 51,
+        "OAI21_X1RL_T5": 1,
+        "NAND3_X2RL_T5": 15,
+        "NAND2_X4RL_T5": 2,
+        "AND3_X4RL_T5": 54,
+        "AOI21_X1RL_T5": 81,
+        "OR3_X4RL_T5": 54,
+        "MX2_X1RL_T5": 56,
+        "CLKBUF_F2X2PC_T5": 12
+      },
+      "port_path_optimization_objectives_ns": [
+        75000.0
+      ],
+      "netlist_sha256": "cc3772f2259b593f34ecd32d4aeb86008dad7f8d7f8122a779d59f18aff487b0",
+      "power_uw": 387.18163,
+      "dynamic_power_uw": 1.3949,
+      "mapped_before_constraints_cells": 1667,
+      "mapped_before_constraints_area_mm2": 0.83712,
+      "mapped_before_constraints_histogram": {
+        "LAT_X1PC_T5": 62,
+        "INV_X1RL_T5": 296,
+        "DLY4_X1RL_T5": 96,
+        "MX2_X1RL_T5": 164,
+        "AND2_X1RL_T5": 131,
+        "OAI21_X1RL_T5": 9,
+        "NOR3_X1RL_T5": 38,
+        "NOR2_X1RL_T5": 171,
+        "OR2_X1RL_T5": 51,
+        "AOI21_X1RL_T5": 107,
+        "MXI2_X1RL_T5": 139,
+        "XOR2_X1RL_T5": 278,
+        "NAND3_X1RL_T5": 15,
+        "NAND2_X1RL_T5": 2,
+        "OR3_X1RL_T5": 54,
+        "AND3_X1RL_T5": 54
+      },
+      "leakage_power_uw": 385.78673000000003,
+      "dedicated_load_leakage_uw": 70.69106974786514,
+      "full_transactions_per_corner": 816,
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 3,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero",
+          "single-product",
+          "multiple-products",
+          "maximum-inputs"
+        ],
+        "measured_features": {
+          "zero": 8,
+          "multiple-products": 33,
+          "maximum-inputs": 1,
+          "single-product": 23
+        }
+      },
+      "source_sha256": "967011d8ab37f2b86278b07ae4f8046f4652c965f864235d49bf05fc645291b5",
+      "run_relative": "runs/demos/dot-unrolled-physical-20261202/dot4_stream/balsa-bundled-data",
+      "hashes": {
+        "configuration": "1057ac082c367089cb78c1d1bdaa4d21a5676f3311b84cf887f3253892695103",
+        "power": "3140aa67f90504e10773f149de05681433ac4e09cd8486307f972ac985583086",
+        "elaboration_inventory": "59173fb21b847c483d6cc84166bfd12daab11e1be85d0411e9b2e9e8e4ec75f1",
+        "workload_receipt": "6583d147f73ae69cce6131e8c6cba2895bdc75603415f58976eda25989188bdc",
+        "full_vectors": "4adb00104ab511993c872a99f8701bd1eb4f10cea01a395bed7489744470a783",
+        "activity_vectors": "0a6109422d5f4bc3c8c8915c3337ba8c32d8d8e5dff2a6486c8c4a95b26c0a77"
+      },
+      "evidence_cohort": "new-independent-source-collection",
+      "area_partition": {
+        "groups": {
+          "dedicated loads": {
+            "cells": 1021,
+            "area_mm2": 0.21871999999999467
+          },
+          "tie cells": {
+            "cells": 265,
+            "area_mm2": 0.02120000000000005
+          },
+          "other control/selection/completion/buffers": {
+            "cells": 547,
+            "area_mm2": 0.16975999999999922
+          },
+          "variable interfaces including storage/read/write completion": {
+            "cells": 109,
+            "area_mm2": 0.07751999999999996
+          },
+          "protected delays": {
+            "cells": 96,
+            "area_mm2": 0.03839999999999999
+          },
+          "computational operator templates": {
+            "cells": 1093,
+            "area_mm2": 0.4815199999999974
+          }
+        },
+        "logical_variable_bits": 62,
+        "generated_primitive_inventory": {
+          "Balsa_dot__stream": 1,
+          "BrzVariable_8_1_s0_": 2,
+          "LATCH": 62,
+          "INV": 180,
+          "TARGET_DELAY": 96,
+          "BrzVariable_3_2_s0_": 1,
+          "BrzCallMux_3_2": 1,
+          "MUX2": 164,
+          "AND2": 78,
+          "BALSA_SRFF": 2,
+          "RESET_NOR2": 2,
+          "NOR3": 38,
+          "BrzVariable_20_2_s0_": 1,
+          "BrzCallMux_20_2": 1,
+          "BrzLoop": 1,
+          "NOR2": 170,
+          "BrzSequence_4_s3_SST": 1,
+          "BALSA_TELEMR": 1,
+          "C2R": 1,
+          "BALSA_SELEM": 7,
+          "NC2P": 7,
+          "BrzFetch_20_s5_false": 4,
+          "BrzConstant_20_0": 1,
+          "BrzFetch_3_s5_false": 3,
+          "BrzConstant_3_0": 3,
+          "BrzWhile": 1,
+          "DEMUX2": 1,
+          "BrzBinaryFuncConstR_1_3_3_s8_LessThan_s5_f_m4m": 1,
+          "BALSA_FA": 139,
+          "NMUX2": 139,
+          "XOR2": 278,
+          "BrzSequence_5_s4_SSSS": 1,
+          "BrzConcur_2": 1,
+          "C2": 50,
+          "BALSA_TELEM": 2,
+          "C2N": 2,
+          "BrzFetch_8_s5_false": 2,
+          "BrzVariable_20_1_s0_": 1,
+          "BrzBinaryFunc_20_20_20_s3_Add_s5_false_s5__m3m": 1,
+          "NAND3": 15,
+          "NAND2": 2,
+          "BrzAdapt_20_16_s5_false_s5_false": 1,
+          "Balsa_Multiply": 1,
+          "BrzSynchPull_8_8": 2,
+          "C3": 54,
+          "BrzSlice_1_8_7": 1,
+          "BrzSlice_1_8_6": 1,
+          "BrzSlice_1_8_5": 1,
+          "BrzSlice_1_8_4": 1,
+          "BrzSlice_1_8_3": 1,
+          "BrzSlice_1_8_2": 1,
+          "BrzSlice_1_8_1": 1,
+          "BrzSlice_1_8_0": 1,
+          "BrzBinaryFunc_16_16_16_s3_Add_s5_false_s5__m2m": 7,
+          "Balsa_Partial0": 1,
+          "BrzCombine_16_8_8": 1,
+          "BrzConstant_8_0": 1,
+          "BrzBinaryFunc_8_8_8_s3_And_s5_false_s5_fal_m1m": 8,
+          "Balsa_BitMask": 8,
+          "BrzSynchPull_1_8": 8,
+          "BrzCombineEqual_8_1_8": 8,
+          "Balsa_Partial1": 1,
+          "BrzConstant_7_0": 2,
+          "BrzConstant_1_0": 2,
+          "BrzCombine_16_9_7": 1,
+          "BrzCombine_9_1_8": 1,
+          "Balsa_Partial2": 1,
+          "BrzConstant_6_0": 2,
+          "BrzConstant_2_0": 2,
+          "BrzCombine_16_10_6": 1,
+          "BrzCombine_10_2_8": 1,
+          "Balsa_Partial3": 1,
+          "BrzConstant_5_0": 2,
+          "BrzCombine_16_11_5": 1,
+          "BrzCombine_11_3_8": 1,
+          "Balsa_Partial4": 1,
+          "BrzConstant_4_0": 2,
+          "BrzCombine_16_12_4": 1,
+          "BrzCombine_12_4_8": 1,
+          "Balsa_Partial5": 1,
+          "BrzCombine_16_13_3": 1,
+          "BrzCombine_13_5_8": 1,
+          "Balsa_Partial6": 1,
+          "BrzCombine_16_14_2": 1,
+          "BrzCombine_14_6_8": 1,
+          "Balsa_Partial7": 1,
+          "BrzCombine_16_15_1": 1,
+          "BrzCombine_15_7_8": 1,
+          "BrzVariable_3_1_s0_": 1,
+          "BrzBinaryFuncConstR_3_3_1_s3_Add_s5_false__m5m": 1
+        },
+        "hashes": {
+          "generated_netlist": "b0d27d76bd6a6d677b7e320d1cae608bc0124eb598810bc11981cad4d0658f78",
+          "native_inventory": "6ba015efad85883adddc3b7d9bdba57e0ec2dcf4f74987237d5353ef3e6a085c"
+        }
+      }
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-dual-rail",
+      "profile": "unrolled-multiply",
+      "run_id": "dot-unrolled-physical-20261202",
+      "status": "PHYSICAL_FAILED",
+      "issue": "Native stage failed in runs/demos/dot-unrolled-physical-20261202/dot4_stream/balsa-dual-rail/innovus-console.log: PRECHECK_FAIL",
+      "evidence_cohort": "new-independent-source-collection",
+      "native_rejection": {
+        "geometry": {
+          "drc_passed": false,
+          "connectivity_passed": true
+        },
+        "electrical_limits_passed": {
+          "typical": true,
+          "slow": true,
+          "fast": true
+        },
+        "last_drc_count_before_final_load_rebuilding": 2,
+        "final_short_count": 3,
+        "hashes": {
+          "electrical_certificate": "86c41c2e5b88eda7e8921eb76dbdcff7fda82e671bbf01f0a9d81cbb2bd87bc9",
+          "drc_report": "aef7cbad6133ad0efd8c47222ba6b12491083e1097ae691d8f637f077e7f0f6b",
+          "native_log": "03a102130769b42ba8b6201099f66495ffec50712ffc87573812d12155cb4653"
+        },
+        "scope": "Rejected geometry, not qualified physical metrics. Counts do not identify which individual shorts persisted or arose later."
+      }
+    }
+  ],
+  "within_balsa_percent_changes": [
+    {
+      "backend": "balsa-bundled-data",
+      "area_mm2": 20.561195173338454,
+      "power_uw": 12.967280969989137,
+      "active_cells": 29.487179487179493,
+      "mapped_before_constraints_area_mm2": 22.428922428922426
+    }
+  ],
+  "context_audit": [
+    {
+      "backend": "balsa-bundled-data",
+      "changed_copied_flow_files": [
+        {
+          "file": "innovus_pnr_new.tcl",
+          "reference_sha256": "0ff26d99e982f3d6ef9d217281cc87e999ac62dd03a4a3f199f21593d7004ead",
+          "new_sha256": "19d5c214ce8d7171513d0dd116ca07157cd96cdfd426352f8a32f910fbe22819"
+        },
+        {
+          "file": "runtime.tcl",
+          "reference_sha256": "98397c2eba0d81c768021bf23e855408b76f6d8ef82455c1cd256b798d668e36",
+          "new_sha256": "f53c931700628051876c4919be38df132a178e04d883c28b14e9f0e1a6b5df79"
+        },
+        {
+          "file": "scripts/rebuild_loads.py",
+          "reference_sha256": "ea02a81da9213d2464c06ecb23b143fd4231c17e76c1bedf90bf208d8230f279",
+          "new_sha256": "a2bb325e2428655ccb0d767ecb505495de5d07b5f0660a033e5970ff97befb12"
+        }
+      ],
+      "constraints_match": true
+    }
+  ]
+}

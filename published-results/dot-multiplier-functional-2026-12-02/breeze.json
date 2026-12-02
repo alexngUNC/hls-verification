@@ -1,0 +1,27 @@
+{
+  "source_sha256": "967011d8ab37f2b86278b07ae4f8046f4652c965f864235d49bf05fc645291b5",
+  "vectors_sha256": "1a5882f3c2de6823c2ac311d65ea710d9d772246090eadc757c0d60fb43f4c59",
+  "scope": "Breeze functional only; no physical/timing qualification",
+  "cases": [
+    {
+      "name": "multiplier_test",
+      "transactions": 65536,
+      "status": "PASS",
+      "elapsed_wall_seconds": 0.4209692539880052
+    },
+    {
+      "name": "frame_test",
+      "transactions": 816,
+      "status": "PASS",
+      "elapsed_wall_seconds": 0.11930271703749895
+    }
+  ],
+  "status": "PASS",
+  "curated_harness_hashes": {
+    "multiplier_test.balsa": "cbcd39786dcd6213329398bcd7ee72b2506bfd2b962206859244fa53b2c6e3aa",
+    "frame_test.balsa": "8826300c8efb9000c94d9aeab9000253a699e7bcd1c4bd7cad50f7839eaaeaca",
+    "multiplier_test.log": "9bdf3cdbee679254d8641e86097e04e94a0310374626aa4711749010500f6310",
+    "frame_test.log": "fd5883803cce65149ca36a192e2c2ff04b7883d8224ebc3205abb95ba7eaab3d"
+  },
+  "runner_sha256": "b4c833eb89b6a7fbd29c6ef1d4434a991bf1fa0bd425d32dd19ddfeeffa71d99"
+}

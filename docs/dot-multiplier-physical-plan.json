@@ -1,0 +1,38 @@
+{
+  "scope": "Two approved Balsa dot-product expanded-multiplier controls; existing iterative Balsa and FlaxC reference results remain separate. Arithmetic architecture, not gate/indication equivalence.",
+  "resource_limit": {
+    "native_jobs_at_once": 1,
+    "authorized_max_logical_cores": 8,
+    "planned_logical_cores": 4,
+    "low_priority": true,
+    "additional_batch_approval": "User approved the two new Balsa physical controls on 2026-12-02: Use up to 8 cores"
+  },
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "rebuild-final",
+    "timing_model": "clamped",
+    "utilization": 0.5
+  },
+  "activity_label": "dot-unrolled-v1",
+  "cases": [
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-bundled-data",
+      "profile": "unrolled-multiply",
+      "run_id": "dot-unrolled-physical-20261202",
+      "source_override": "designs/dot4_stream/variants/unrolled-multiply.balsa",
+      "activity_vectors": "designs/dot4_stream/activity-comparison-v2.json",
+      "warmup": 3
+    },
+    {
+      "design": "dot4_stream",
+      "backend": "balsa-dual-rail",
+      "profile": "unrolled-multiply",
+      "run_id": "dot-unrolled-physical-20261202",
+      "source_override": "designs/dot4_stream/variants/unrolled-multiply.balsa",
+      "activity_vectors": "designs/dot4_stream/activity-comparison-v2.json",
+      "warmup": 3
+    }
+  ]
+}

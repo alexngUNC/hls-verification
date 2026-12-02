@@ -60,9 +60,10 @@ Do not start a second driver while this one or its native lease is alive.
 
 The sibling checkout `hls-verification-flow-control` is on branch
 `reconcile-final-loads`, commit **2b71ce7**, pushed to GitHub. Its
-[WIP/resume document](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/RECONCILIATION-WIP.md)
+`docs/RECONCILIATION-WIP.md` on that branch
 records the implementation and missing validation. It reuses installed pinned
 compilers through ignored local configuration; no build or installation ran.
+Current reports are available locally; see [research snapshot and execution scope](RESEARCH-REPORT-SNAPSHOT.md).
 No compiler checkout, including the teammate's async-hls, was modified.
 
 The opt-in integration retains exact old load matches, removes surplus loads and
