@@ -1,0 +1,319 @@
+{
+  "status": "COMPLETE_ALL_PASS",
+  "plan_sha256": "d410f763c07de2dd366ca246f1e5b999e79a115c5f0c376a7fe16289b1eb8583",
+  "producer_sha256": "829e3e9fbba6478d8986affb1c7a040f3f65d6881ca2527fa1914538844a94e5",
+  "frozen_inputs": {
+    "designs/gcd8/activity-comparison-v2.contract.json": "0b72e381fb7e13d4599540fd6ec85b7b802f383476da22f579463438954bae14",
+    "designs/gcd8/activity-comparison-v2.json": "c66414a56869d83f2c9821847af37b8b061475fd67c5fbd468a9c172907f9e20",
+    "designs/gcd8/design.json": "7a40365ac224d6a823f4524fd0d1cd1543a5fc3d95f7da7a21eceb2d1df8f3cf",
+    "designs/gcd8/gcd8.balsa": "52b7610bd940ae100e04ed809ad3da1800a9308f81a9d8c7715b6784a9f71037",
+    "designs/gcd8/gcd8.flx": "71769df9f696560d860007494592a3a85f12b697666340b60d7f6005795f72eb",
+    "designs/gcd8/vectors.json": "a0e6ec03989cba331a348ca156d52a31b83aaadf1d83f2bf40b54cbce1404fb6",
+    "designs/pingpong/activity-comparison-v2.contract.json": "9826e76aec921cd1ed8e727564cee2dad0ca932229d41bd283185d164efb21e7",
+    "designs/pingpong/activity-comparison-v2.json": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+    "designs/pingpong/design.json": "7795a69ed00e078f2100357f695cfe14b8d7504e3b967453f811527f082a734d",
+    "designs/pingpong/pingpong.balsa": "475f2dc417d73b54ceb8499e90c23f037d9ef9952d9649959f0b435321dbe5d0",
+    "designs/pingpong/pingpong.flx": "c36f6c11c595627726a278980d206f0fe9157aa417e1277cb2c90ac2c19e6ef8",
+    "designs/pingpong/vectors.json": "c1449121fb85a3743a9d7f0fd4b60b2f020e7b7f619a586e0626e07794343d72",
+    "flow/activity_contract.py": "a3048a8a73ab2847d37e6195260d89c1d4f3d8965d18f1279c3d9fc79ea9b4ca",
+    "flow/backends/balsa/cells_g3sc.v": "b2ab857a709ba92de2e69c9bbebfaa3b8cd8ff22ae9fbe77d1f85d233c28cfc5",
+    "flow/backends/balsa/target.py": "3d339c5ccc325716ab07deb5758da7236efb8984591dd75b4512585b8c67d0ea",
+    "flow/backends/flaxc/cells_g3sc.v": "7a4da87cad84a333a825babf37979961c3c6ee3b353cb4a7f5fcc3776c28fddd",
+    "flow/common/constraints.sdc": "9ced26fe9f878ac90ffd683b632d26b3293c6af128f1b5b8254abbac6df59015",
+    "flow/common/dump_physical_pins.tcl": "48b739c6225b13f17ccbe947d1e07c619834b35016f21fcdb8c2d37e61a9e287",
+    "flow/common/electrical_audit.tcl": "74dbacc25976468cc42a5157f9741004329f2d7d23432a4bed6162efcf2c785f",
+    "flow/common/feedback_handoff.tcl": "664a328a3cdce9f04c83f5da9752aa3ae569d00f2fad8e613ccb51dc76ff4bd8",
+    "flow/common/genus_flex_ic.tcl": "32561e9c231e457c488fa9e300ec0cda0c2fa801160e8b2a7a7903fad054d890",
+    "flow/common/innovus_pnr_new.tcl": "19d5c214ce8d7171513d0dd116ca07157cd96cdfd426352f8a32f910fbe22819",
+    "flow/common/minimum_load.tcl": "2a68906ff10e15e319b1e8554cd6e90de08723aa48f4aec3998cfacf7698c93e",
+    "flow/common/mmmc.tcl": "6b71074fb0705aa0a282552f487c86e359b1dc092fb0a40631365f22109a7127",
+    "flow/common/rebuild_loads.tcl": "5e59815aa9a68eb986d6d6e778293f4473bc499d2d39d37024f547ff0eb04906",
+    "flow/common/reconcile_loads.tcl": "935cee252cd25b9ab7550d8a729cc55245dd6274351761787789bfdb75d696ae",
+    "flow/common/runtime.tcl": "f53c931700628051876c4919be38df132a178e04d883c28b14e9f0e1a6b5df79",
+    "flow/common/scripts/check_electrical.py": "545665ecd48070160fed7f8ccb8061af1e307690334458c699b2d6681384e173",
+    "flow/common/scripts/check_feedback_handoff.py": "21e832f150f517ec899095e8d6a3fe329a0681c0fa56696d825bb6a207c8caf3",
+    "flow/common/scripts/check_prerequisites.py": "ae1e465bfe5cca460bd2e1357061785ac78408b9fa60639d96b31d50ebeb6c38",
+    "flow/common/scripts/connectivity_graph.py": "8f40c0e85065536cf6c5915895c28af05986a0dba64a35ce3b75d5926aface79",
+    "flow/common/scripts/minimum_load.py": "3a049bacb881d4d444bb35eb812ceebbcbfee9280010c2bd6682bad5ab9fd0d9",
+    "flow/common/scripts/normalize_constants.py": "b4b39d1dc3e7fdc3583661c483e2d88e54fcd131c4298ea3cc446a00f442b22b",
+    "flow/common/scripts/rebuild_loads.py": "a2bb325e2428655ccb0d767ecb505495de5d07b5f0660a033e5970ff97befb12",
+    "flow/common/scripts/reconcile_loads.py": "90c0187067decb7342c547b6ff0aa5920c4f556067f4bee473ec0aa81d28a918",
+    "flow/common/tests/test_check_electrical.py": "2b0373516908a7a01a0928f041e4975196364869701512224cf81928ad075775",
+    "flow/common/tests/test_feedback_handoff.py": "6f1fa9a1385c515d136fa5aea35db0873bc7e2e43715e7c7d4f8354307c10ae9",
+    "flow/common/tests/test_minimum_load.py": "76958dc04cd1a19a71ceeb9f150b39e78e9304042a13a259a3b5ee6d087f62f6",
+    "flow/common/tests/test_runtime.py": "64340908cd16c24f35c179a4daf97c4af4c636d4e002b28f20bce89672513836",
+    "flow/designs.json": "7bb42a48397073175e0b3b0219b7445ec0f897e1fa230a37d4b7e4fa14816c13",
+    "flow/execution.py": "eee5dd05076c516c7d8ae997c4c3387e4922f337b1cab48b508d6ea20a03095b",
+    "flow/feedback_audit.py": "12f1837d2509751be6403eef4ee06eb9607c21b839e0b5fef3915ddcd1aaad85",
+    "flow/load_power_audit.py": "e224552df7c25464a35baee2954b709b5e165a792ad23214a922f915747378a8",
+    "flow/pipeline.py": "0d4f0e010480c8415b2a294a96fadcea267c513a83f4e6fd4380ebf51dfb9a7a",
+    "flow/power.py": "2e7876fc28c9edb1d0b4c06edfeb7f8843dd256620cf961a3632516befc87603",
+    "flow/prepare.py": "8d8640c51fb9c11b67c7176fa05e690ad5669a5ff57be9effc2f348b680bd3e0",
+    "flow/verify.py": "7f3d18dd2a75a8ca9b6351ae5b9f8c1c9c55fa4f0bdedec4811125e8d9c55bcb",
+    "flow/workload.py": "cfd9396ff271c72efdb4b7918236f9ffb7002f43d1785f81d6f843272a81583c",
+    "scripts/cli.py": "b71b40916f741ff20abca2e02db5bf80ad1e7fc9a15166bf22610cb46e81c473",
+    "toolchains.lock.json": "2c468428dac69ce5fe9bc8958c30f851099969a551a31210ce6f470dc9421fe4"
+  },
+  "policies": {
+    "feedback_policy": "explicit-cuts",
+    "placement_policy": "ungrouped",
+    "load_policy": "reconcile-final"
+  },
+  "resource_approval": "Existing approved six controls, one low-priority native job at a time, at most four cores; retry only after tool-startup responsiveness returns",
+  "cases": [
+    {
+      "design": "pingpong",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reconcile-graph-v2-pingpong-20261201/pingpong/balsa-bundled-data",
+      "area_mm2": 0.15832,
+      "active_cells": 441,
+      "load_cells": 172,
+      "full_transactions_per_corner": 288,
+      "baseline_activity_power_uw": 107.25003,
+      "physical_netlist_sha256": "8709c7a38f47b3022fe678036da95d0104d2f4d32f8abf77d572acd32fcb2777",
+      "power_uw": 107.72496,
+      "dynamic_power_uw": 0.32644999999999996,
+      "leakage_power_uw": 107.39851,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "workload_report_relative": "runs/reconciliation-controls-v2-retry-20261202/workloads/pingpong/balsa-bundled-data/invocation-fa3d22f493/results.json",
+      "workload_evidence_sha256": "d630fe5167907ced6d687732ef741e95bbf25dbe5e743d0a07cb5a3ac8965f56",
+      "workload_hashes": {
+        "activity_evidence": "d57761fe85c54d43006c5984bb187ebb799b311ea661782dd20e15fcd3da8e09",
+        "power_evidence": "b2e0c0ad302c669226f36864a461be63928128bccec90793a82d0100fd546d52",
+        "attribution": "c4dbc56156fb4909cd74ffa0a5eb4f7b45f3b0cf2ada1327af2870adbd13bd3b",
+        "physical_netlist": "8709c7a38f47b3022fe678036da95d0104d2f4d32f8abf77d572acd32fcb2777"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reconcile-graph-v2-pingpong-20261201/pingpong/balsa-dual-rail",
+      "area_mm2": 0.28784,
+      "active_cells": 1035,
+      "load_cells": 401,
+      "full_transactions_per_corner": 288,
+      "baseline_activity_power_uw": 118.09598,
+      "physical_netlist_sha256": "ae761edac1f33858b985ff17899dfc9e24d6ece061f26af1926ade5c2cea6ed6",
+      "power_uw": 118.09685999999999,
+      "dynamic_power_uw": 0.33390000000000003,
+      "leakage_power_uw": 117.76297,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "workload_report_relative": "runs/reconciliation-controls-v2-retry-20261202/workloads/pingpong/balsa-dual-rail/invocation-ca23d09993/results.json",
+      "workload_evidence_sha256": "e7e2471f397bdfac3f35419bf7a4413ac1a951425b2ec7c5c2a2afd5712686d3",
+      "workload_hashes": {
+        "activity_evidence": "670cc23558fbbb7446524b0b499174bcb95816031e21a84e0abac1d1abf1cb66",
+        "power_evidence": "516de8eafc45102afb1136e0f8d89bb18beb2b668ba445e84358db2c68629253",
+        "attribution": "6c4b003f546385b6846283488c3154a9d1729433da20eac239dca5a9f4d6f8d7",
+        "physical_netlist": "ae761edac1f33858b985ff17899dfc9e24d6ece061f26af1926ade5c2cea6ed6"
+      }
+    },
+    {
+      "design": "pingpong",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reconcile-graph-v2-pingpong-20261201/pingpong/flaxc",
+      "area_mm2": 0.27944,
+      "active_cells": 980,
+      "load_cells": 366,
+      "full_transactions_per_corner": 288,
+      "baseline_activity_power_uw": 103.50885000000001,
+      "physical_netlist_sha256": "94088e222c3ed2032bb136e36ecccc6909d4586e49e7e6d0f1d2e1419ae40f32",
+      "power_uw": 103.82042,
+      "dynamic_power_uw": 0.29349000000000003,
+      "leakage_power_uw": 103.52693000000001,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "bae360bf4dd9e428ea3803ec60d16e97e82570f50ccb286ca807fa896e273df0",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 2,
+        "measured_transactions": 64,
+        "required_features": [
+          "wrap",
+          "ordinary"
+        ],
+        "measured_features": {
+          "ordinary": 58,
+          "wrap": 6
+        }
+      },
+      "workload_report_relative": "runs/reconciliation-controls-v2-retry-20261202/workloads/pingpong/flaxc/invocation-6ce2b73972/results.json",
+      "workload_evidence_sha256": "fcb66de588651787de86af9ddb3e34d8f73b7c8e29fb99e9d0d879c319abb516",
+      "workload_hashes": {
+        "activity_evidence": "88c9738cafb338b085e8231c6f37edbcf0655cc8e847770822c991d240b79f3d",
+        "power_evidence": "9080b0815c40fa3a089e15596bbaf2c546cc606471f5b16878a39e657221adac",
+        "attribution": "e87f9fd852ddb139ee9a7775042430e3804912840578ac6d1be8cbda45ebf626",
+        "physical_netlist": "94088e222c3ed2032bb136e36ecccc6909d4586e49e7e6d0f1d2e1419ae40f32"
+      }
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-bundled-data",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reconcile-graph-v2-gcd8-20261201/gcd8/balsa-bundled-data",
+      "area_mm2": 0.43208,
+      "active_cells": 1258,
+      "load_cells": 503,
+      "full_transactions_per_corner": 369,
+      "baseline_activity_power_uw": 189.40465,
+      "physical_netlist_sha256": "d8003833249ff09c778c761f8e382b6a03c9f79370a32b7e54ec81ddebcdd356",
+      "power_uw": 189.32053,
+      "dynamic_power_uw": 0.8524600000000001,
+      "leakage_power_uw": 188.46807,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "c66414a56869d83f2c9821847af37b8b061475fd67c5fbd468a9c172907f9e20",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero-input",
+          "equal",
+          "a-gt",
+          "a-lt",
+          "coprime"
+        ],
+        "measured_features": {
+          "zero-input": 2,
+          "equal": 47,
+          "coprime": 7,
+          "a-lt": 6,
+          "a-gt": 10
+        }
+      },
+      "workload_report_relative": "runs/reconciliation-controls-v2-retry-20261202/workloads/gcd8/balsa-bundled-data/invocation-79a8fecf0a/results.json",
+      "workload_evidence_sha256": "40b94b1c9574183fbd2261330ca97257062484793ca0be8c676e304d39eab32a",
+      "workload_hashes": {
+        "activity_evidence": "21ca24864cc8a25b1bc556aab0657396ad4343f202f6fec871366da9786fa1ba",
+        "power_evidence": "a5c1c77206970a3b112dcbc400fd3e6580a7ab4f191c873155971c8d70d0b64a",
+        "attribution": "2955a52d10e4352378e47a8f2807a26a278317053868d84c9aeaf71e4caa0124",
+        "physical_netlist": "d8003833249ff09c778c761f8e382b6a03c9f79370a32b7e54ec81ddebcdd356"
+      }
+    },
+    {
+      "design": "gcd8",
+      "backend": "balsa-dual-rail",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reconcile-graph-v2-gcd8-20261201/gcd8/balsa-dual-rail",
+      "area_mm2": 1.70008,
+      "active_cells": 5981,
+      "load_cells": 2268,
+      "full_transactions_per_corner": 369,
+      "baseline_activity_power_uw": 729.0430700000001,
+      "physical_netlist_sha256": "5ddf92e9cd98b4cd39da664892b3fa947e5975d1889d94702449ed9da5358649",
+      "power_uw": 729.0299699999999,
+      "dynamic_power_uw": 1.6519499999999998,
+      "leakage_power_uw": 727.37802,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "c66414a56869d83f2c9821847af37b8b061475fd67c5fbd468a9c172907f9e20",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero-input",
+          "equal",
+          "a-gt",
+          "a-lt",
+          "coprime"
+        ],
+        "measured_features": {
+          "zero-input": 2,
+          "equal": 47,
+          "coprime": 7,
+          "a-lt": 6,
+          "a-gt": 10
+        }
+      },
+      "workload_report_relative": "runs/reconciliation-controls-v2-retry-20261202/workloads/gcd8/balsa-dual-rail/invocation-a028df062b/results.json",
+      "workload_evidence_sha256": "787c1f22b77c8a9af2dab2bd0a38e4efb69e78384e977d14f98030d1988156fb",
+      "workload_hashes": {
+        "activity_evidence": "e0bff95920fc9f0a1664dddb238e58c56f12115d7e12b18418effb795fe6349b",
+        "power_evidence": "7d7aca0fe57803d7f49f617a078f1e6b8bf003f586df2ecced01aa52c81f7629",
+        "attribution": "2e463cf794cd8d91e7747d944cf9ceeb2beaff4283a311a7efc5a0132a273936",
+        "physical_netlist": "5ddf92e9cd98b4cd39da664892b3fa947e5975d1889d94702449ed9da5358649"
+      }
+    },
+    {
+      "design": "gcd8",
+      "backend": "flaxc",
+      "status": "PASS",
+      "utilization": 0.5,
+      "run_relative": "runs/demos/reconcile-graph-v2-gcd8-20261201/gcd8/flaxc",
+      "area_mm2": 1.22008,
+      "active_cells": 4036,
+      "load_cells": 1529,
+      "full_transactions_per_corner": 369,
+      "baseline_activity_power_uw": 488.96667999999994,
+      "physical_netlist_sha256": "71351dd2c85bab2ee946a6952858c87bdf396105c9ff1be5035d6b729a23af3d",
+      "power_uw": 488.75115,
+      "dynamic_power_uw": 0.7911299999999999,
+      "leakage_power_uw": 487.96003,
+      "measured_activity_transactions": 64,
+      "activity_vectors_sha256": "c66414a56869d83f2c9821847af37b8b061475fd67c5fbd468a9c172907f9e20",
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "zero-input",
+          "equal",
+          "a-gt",
+          "a-lt",
+          "coprime"
+        ],
+        "measured_features": {
+          "zero-input": 2,
+          "equal": 47,
+          "coprime": 7,
+          "a-lt": 6,
+          "a-gt": 10
+        }
+      },
+      "workload_report_relative": "runs/reconciliation-controls-v2-retry-20261202/workloads/gcd8/flaxc/invocation-a0cebd96dd/results.json",
+      "workload_evidence_sha256": "35a48f237cdd5af141b439b83449e732f57407c8580a376370f8d446f542267b",
+      "workload_hashes": {
+        "activity_evidence": "ccbd2d663998fcc31599aaa720a7292c791a9d7ce0528bff44d1d73d0f646440",
+        "power_evidence": "10a3261caf7820f1a359f94c945976f0e78885f8904d561cbadf6f39c966fb08",
+        "attribution": "752dfd1e4e268a8aea986499588b93e13ad626ad95a62e254b2b1431012d2a4b",
+        "physical_netlist": "71351dd2c85bab2ee946a6952858c87bdf396105c9ff1be5035d6b729a23af3d"
+      }
+    }
+  ],
+  "updated_at": "2026-12-02T07:05:49.274030+00:00",
+  "current_action": "none"
+}

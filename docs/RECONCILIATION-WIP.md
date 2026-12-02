@@ -1,18 +1,18 @@
 # Reconciliation checkpoint — pause after first six controls
 
-**Resumed with a real workload retry on 2 December; the six-control queue is active.**
-A ten-second standalone loader probe still timed out, but bounded module setup
-completed in 0.05 s, the real Xcelium workload checked 66/66 operations in about
-two seconds, and native power completed in about 54 s. The covered-load audit
-accepts Balsa DR pingpong at 118.09686 µW. No environment/timing/circuit change.
-The probe was too conservative as a gate for an actual job; prefer bounded real
-job evidence. Earlier AFS/600-second failure remains preserved.
+**All six schema-2 reconciliation controls independently qualify.**
+[Published results, figures and paired comparison](../published-results/reconciliation-controls-2026-12-02/README.md).
+Native electrical/DRC/connectivity, graph/load proof, full three-corner replay,
+covered workload and known-load-state power all pass. Original failed attempts
+and the AFS timeout remain preserved. No compiler or native environment change.
 
-Active study: `runs/reconciliation-controls-v2-retry-20261202/status.json`.
-Driver identity: corresponding `.driver.json`; check host liveness before any
-launch. Pingpong's three covered workloads have passed; GCD is running on the
-approved four-core cap. Do not edit frozen helpers. After all six independently
-qualify, launch the approved nine-case source-copy study, one job at a time.
+The approved nine-case source comparison is now active on two cores, one native
+job at a time (authorization ceiling eight). Its state is
+`runs/source-copy-physical-20261202/status.json`, with host PID/start identity in
+its `.driver.json`. Do not edit frozen helpers or source variants during the
+study. The original six-case driver is finished and its lease was idle before
+launching the new worker. No new source-variant functional/physical pass is
+claimed until that case actually completes and independently revalidates.
 
 ## Confirmed results
 
@@ -120,3 +120,18 @@ qualify, launch the approved nine-case source-copy study, one job at a time.
 - First complete the six-case qualification when startup is responsive, then
   verify the source variants and execute matched baselines/candidates. Do not
   change the PDK, circuit timing or tool-installation files to mask AFS delays.
+
+## Completed qualification evidence
+
+- Final independent collection: `runs/reconciliation-controls-v2-retry-final-20261202`.
+- Paired audit: `runs/reconciliation-retry-parent-final-20261202`.
+- All six parent control fingerprints match, including desired final load multisets.
+  All four qualified parent pairs retain identical cell counts/areas and change
+  modeled power by less than 0.003%. The two failed GCD DR parents have no
+  qualified numeric metrics; new rows qualify at 1.70008 / 1.22008 mm² and
+  729.02997 / 488.75115 µW (Balsa DR / FlaxC).
+- Both earlier GCD shorts are absent with retained-load placement. No exact
+  starting placement equivalence or unique faulty native command is established.
+- The new source collector passes a read-only integration probe on an existing
+  qualified native run, and rejects that run if presented as another source.
+  Its required elaborated inventory separates pre-constraint hardware from APR.

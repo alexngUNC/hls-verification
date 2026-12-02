@@ -1,18 +1,22 @@
 # Controlled final-load reconciliation
 
-**Native execution stopped after a 2 December AFS startup stall.** See the [current checkpoint and exact resume steps](RECONCILIATION-WIP.md).
+**6/6 controls independently qualified on 2 December.**
+[Results, paired control audit and figures](../published-results/reconciliation-controls-2026-12-02/README.md).
 
-- First six native controls finished: three fully qualified, three rejected by
-  the experimental net-label checker. All six native physical/electrical checks
-  are clean; rejected rows still need routed replay/power.
-- [Preserved results and diagnosis](../published-results/reconciliation-attempt-1-2026-12-01/README.md).
-- Schema-2 checker correction has 94 passing software tests; full six-case
-  qualification remains pending. It checks typed endpoint partitions and actual load attachments.
-- Schema-2 pingpong routed replays pass in all three flows; bundled covered power
-  also qualifies. Balsa DR named power timed out in an OS helper during slow AFS
-  lookups; later jobs were held. See the [evidence and fresh-label retry](NATIVE-STARTUP-STALL-2026-12-02.md).
-- The [retry plan](reconciliation-controls-v2-retry-plan.json) is ready and not
-  launched. Existing approval: low priority, one native EDA job at a time, at most
-  four logical cores. No full cohort rerun or automatic density search is planned.
-- No compiler/source/library changes or target-specific repairs. Match parent
-  inputs and required loads, and keep starting-placement limitations explicit.
+- Pingpong all three flows: 288 full transactions at each routed corner.
+- GCD all three flows: 369 full transactions at each routed corner.
+- Every row passes native electrical/DRC/connectivity, graph/load proof, real
+  cut-input SDF arc checks, covered nominal workload and known-load-state power.
+- Both previous GCD DR shorts are absent. Exact final load requirements remain
+  unchanged. Matched qualified parents have identical area/cell counts and
+  less than 0.003% power changes. This is a robustness improvement, not PPA gain.
+- No HLS compiler, source, density, library, delay margin or target-net ECO changed.
+  Identical starting layout and sole causal native command remain unproved.
+- Original checker failures and later AFS timeout remain preserved. A real
+  bounded retry succeeded without an environment workaround; short standalone
+  probes alone were insufficient to decide whether the actual workload could run.
+- Default load policy and original 28/33 reference remain unchanged. ALU/cubic
+  rejections are outside this six-case study.
+
+The [approved nine-case source study](SOURCE-COPY-CONTROLS.md) is running next,
+serially on two cores. [Current checkpoint](RECONCILIATION-WIP.md).
