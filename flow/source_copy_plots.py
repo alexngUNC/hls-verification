@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Static scientific figures from independently collected source-control data."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import numpy as np
@@ -16,7 +17,8 @@ COLORS={'balsa-bundled-data':'#4477aa','balsa-dual-rail':'#228833','flaxc':'#cc6
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('results',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('results',type=Path);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--costs',type=Path,help='Optional disjoint cost accounting from the same qualified rows');a=p.parse_args()
     rows=json.loads(a.results.read_text())['rows'];index_rows(rows)
     a.output.mkdir(parents=True,exist_ok=False)
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
@@ -66,6 +68,22 @@ def main():
     ax.set_title('Matched source-copy controls: independent qualification',pad=20)
     fig.text(.5,.02,'PASS = full three-corner expected outputs + native physical/electrical + graph/load/SDF checks\n+ covered nominal power and known load-input states. Finite tests with clamping; not full signoff.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.12,1,1));save(fig,'03_qualification')
+    if a.costs:
+        costs=json.loads(a.costs.read_text())
+        if costs['rows_sha256']!=hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest():raise ValueError('Cost accounting uses a different dataset')
+        budget=costs['area_differences'];designs=list(dict.fromkeys(r['design'] for r in budget))
+        if not designs:raise ValueError('No qualified area-difference pairs')
+        fig,ax=plt.subplots(figsize=(11,6));x=np.arange(len(designs));positive=np.zeros(len(x));negative=np.zeros(len(x))
+        for key,label,color in [('write_completion_ANDs','Stored-data completion ANDs','#4477aa'),('completion_joins','Completion joins','#228833'),('dedicated_loads','Dedicated loads','#ee7733'),('other_active_cells','Other active cells','#999999')]:
+            values=np.array([next(r['difference_mm2'] for r in budget if r['design']==d and r['component']==key) for d in designs])
+            bottom=np.where(values>=0,positive,negative);ax.bar(x,values,.5,bottom=bottom,label=label,color=color)
+            positive+=np.maximum(values,0);negative+=np.minimum(values,0)
+        ax.scatter(x,positive+negative,marker='D',color='black',s=45,label='Net difference',zorder=4)
+        ax.axhline(0,color='black',lw=.8);ax.set_xticks(x,designs);ax.set_ylabel('FlaxC direct − Balsa DR active area (mm²)')
+        ax.set_title('Where the remaining area difference sits');ax.legend(frameon=False,ncol=2,fontsize=9)
+        ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+        fig.text(.5,.025,'Disjoint native inventory groups in qualified designs; current costs, not predicted optimization savings.\nPositive = FlaxC direct has more area. Interface, indication and mapping choices differ.',ha='center',fontsize=9)
+        fig.tight_layout(rect=(0,.1,1,1));save(fig,'04_residual_area_components')
 
 
 if __name__=='__main__':main()

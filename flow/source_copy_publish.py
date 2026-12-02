@@ -2,6 +2,7 @@
 """Present qualified source-copy controls without conflating profiles or failures."""
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -28,7 +29,14 @@ def main():
         if isinstance(v,dict):return {k:clean(x) for k,x in v.items()}
         return v
     data=clean(raw);rows=data['rows'];by=index_rows(rows)
-    a.output.mkdir(parents=True);(a.output/'results.json').write_text(json.dumps(data,indent=2)+'\n')
+    a.output.mkdir(parents=True)
+    snapshot=a.collection/'status-snapshot.json'
+    if snapshot.exists():
+        if hashlib.sha256(snapshot.read_bytes()).hexdigest()!=data['status_sha256']:raise ValueError('Selection snapshot changed')
+        saved=json.dumps(clean(json.loads(snapshot.read_text())),indent=2)+'\n'
+        (a.output/'status-snapshot.json').write_text(saved)
+        data['curated_status_snapshot_sha256']=hashlib.sha256(saved.encode()).hexdigest()
+    (a.output/'results.json').write_text(json.dumps(data,indent=2)+'\n')
     fields=['design','backend','profile','status','mapped_before_constraints_cells','mapped_before_constraints_area_mm2',
             'active_cells','area_mm2','dedicated_load_cells','load_area_mm2','power_uw','dynamic_power_uw','leakage_power_uw','full_transactions_per_corner']
     with (a.output/'results.csv').open('w') as f:

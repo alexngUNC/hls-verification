@@ -1,0 +1,1738 @@
+{
+  "scope": "Disjoint native inventory partition; current component costs, not removable savings or intrinsic language costs. Interface/indication/mapping differences remain.",
+  "collection_sha256": "0d0100840979bd4ed6bd5cb87fce18d79bd070ce701a02d8ece97c18e9208f97",
+  "rows_sha256": "5590740eacf612a2ad8040681208fd93d2bf427651e582d556ca0b00de0aefea",
+  "producer_sha256": "b3fcd7cd3392fd875d016baac749daa7c677b7dc8b352d57b8816dedd9fb99d4",
+  "AND_classifier_sha256": "ba1d82b8caee70359d31003ee6febb14073ad607ef8c78ab7721dcf30609db23",
+  "profiles": {
+    "iir8/balsa-dual-rail/preset": {
+      "AND_roles": {
+        "gated data read": {
+          "count": 84,
+          "area_mm2": 0.03360000000000002
+        },
+        "C-element decomposition": {
+          "count": 27,
+          "area_mm2": 0.011039999999999998
+        },
+        "write completion": {
+          "count": 54,
+          "area_mm2": 0.021600000000000005
+        },
+        "other control/output": {
+          "count": 4,
+          "area_mm2": 0.0016
+        },
+        "operator AND node": {
+          "count": 48,
+          "area_mm2": 0.01936
+        }
+      },
+      "write_completion_sites": {
+        "request[0..9]": {
+          "count": 20,
+          "area_mm2": 0.008000000000000002
+        },
+        "state[0..7]": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "half[0..8]": {
+          "count": 18,
+          "area_mm2": 0.007200000000000002
+        }
+      },
+      "completion_trees": {
+        "scope": "Topology-checked completion joins and bound native cell costs; not qualification or isolated savings",
+        "backend": "balsa-dual-rail",
+        "circuit": "iir8",
+        "groups": [
+          {
+            "site": "request[0..9]",
+            "width": 10,
+            "component": "raw/I0",
+            "leaf_slots": 10,
+            "nodes": {
+              "C3": 2,
+              "C2": 5
+            },
+            "logical_nodes": [
+              "raw/I0/I59",
+              "raw/I0/I60",
+              "raw/I0/I61",
+              "raw/I0/I62",
+              "raw/I0/I63",
+              "raw/I0/I64",
+              "raw/I0/I65"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.00784
+          },
+          {
+            "site": "state[0..7]",
+            "width": 8,
+            "component": "raw/I1",
+            "leaf_slots": 8,
+            "nodes": {
+              "C3": 3,
+              "C2": 1
+            },
+            "logical_nodes": [
+              "raw/I1/I50",
+              "raw/I1/I51",
+              "raw/I1/I52",
+              "raw/I1/I53"
+            ],
+            "native_cells": 16,
+            "area_mm2": 0.00448
+          },
+          {
+            "site": "half[0..8]",
+            "width": 9,
+            "component": "raw/I3",
+            "leaf_slots": 9,
+            "nodes": {
+              "C3": 4
+            },
+            "logical_nodes": [
+              "raw/I3/I35",
+              "raw/I3/I36",
+              "raw/I3/I37",
+              "raw/I3/I38"
+            ],
+            "native_cells": 16,
+            "area_mm2": 0.00448
+          }
+        ],
+        "other_c2_by_comment": {},
+        "hashes": {
+          "configuration": "2eefc9b03b64237ea1012590b0fc97ebf1de41ca68ddeba34f3f17562b5c43c2",
+          "source": "918080f7ef1ee18a7492908da47f158c34bc9cdf1164955a1347b65a7dc3af82",
+          "inventory": "879547afbf4b0a2023f3d4dada9f0f187ac1e65fa3dbd0e1c57dfb7b711175f0",
+          "producer": "d554c0594e5e231b4497c8aa1b4beff1265bbbb406a23d758a83d7793ac07f5b",
+          "breeze": "d6fcc5892a58b4115e93ef575412b9d0e07f5215876650b317685d5a7f68cb45"
+        }
+      },
+      "partition": {
+        "write_completion_ANDs": {
+          "cells": 54,
+          "area_mm2": 0.0216
+        },
+        "completion_joins": {
+          "cells": 60,
+          "area_mm2": 0.0168
+        },
+        "dedicated_loads": {
+          "cells": 549,
+          "area_mm2": 0.13184
+        },
+        "other_active_cells": {
+          "cells": 780,
+          "area_mm2": 0.23416
+        }
+      },
+      "hashes": {
+        "source": "918080f7ef1ee18a7492908da47f158c34bc9cdf1164955a1347b65a7dc3af82",
+        "inventory": "879547afbf4b0a2023f3d4dada9f0f187ac1e65fa3dbd0e1c57dfb7b711175f0",
+        "qualified_configuration": "2eefc9b03b64237ea1012590b0fc97ebf1de41ca68ddeba34f3f17562b5c43c2"
+      }
+    },
+    "iir8/flaxc/preset": {
+      "AND_roles": {
+        "other control/output": {
+          "count": 22,
+          "area_mm2": 0.0088
+        },
+        "write completion": {
+          "count": 114,
+          "area_mm2": 0.045599999999999946
+        },
+        "C-element decomposition": {
+          "count": 84,
+          "area_mm2": 0.03360000000000002
+        },
+        "gated data read": {
+          "count": 104,
+          "area_mm2": 0.04159999999999997
+        },
+        "expression AND node": {
+          "count": 75,
+          "area_mm2": 0.030000000000000027
+        }
+      },
+      "write_completion_sites": {
+        "init assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq0 recv C wc": {
+          "count": 20,
+          "area_mm2": 0.008000000000000002
+        },
+        "body seq1 assign sample wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq2 assign mode wc": {
+          "count": 4,
+          "area_mm2": 0.0016
+        },
+        "body seq3 assign _s0 wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq4 case0 assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq4 case1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq4 case2 seq0 assign sum wc": {
+          "count": 18,
+          "area_mm2": 0.007200000000000002
+        },
+        "body seq4 case2 seq1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        }
+      },
+      "completion_trees": {
+        "scope": "Topology-checked completion joins and bound native cell costs; not qualification or isolated savings",
+        "backend": "flaxc",
+        "circuit": "iir8",
+        "groups": [
+          {
+            "site": "i_p :: init assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u16",
+              "i_p/u17",
+              "i_p/u18",
+              "i_p/u19",
+              "i_p/u20",
+              "i_p/u21",
+              "i_p/u22"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq0 recv C done",
+            "leaf_slots": 10,
+            "nodes": {
+              "C2": 9
+            },
+            "logical_nodes": [
+              "i_p/u79",
+              "i_p/u80",
+              "i_p/u81",
+              "i_p/u82",
+              "i_p/u83",
+              "i_p/u84",
+              "i_p/u85",
+              "i_p/u86",
+              "i_p/u87"
+            ],
+            "native_cells": 36,
+            "area_mm2": 0.0108
+          },
+          {
+            "site": "i_p :: body seq1 assign sample done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u134",
+              "i_p/u135",
+              "i_p/u136",
+              "i_p/u137",
+              "i_p/u138",
+              "i_p/u139",
+              "i_p/u140"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 assign mode done",
+            "leaf_slots": 2,
+            "nodes": {
+              "C2": 1
+            },
+            "logical_nodes": [
+              "i_p/u157"
+            ],
+            "native_cells": 4,
+            "area_mm2": 0.0012
+          },
+          {
+            "site": "i_p :: body seq3 assign _s0 done",
+            "leaf_slots": 4,
+            "nodes": {
+              "C2": 3
+            },
+            "logical_nodes": [
+              "i_p/u196",
+              "i_p/u197",
+              "i_p/u198"
+            ],
+            "native_cells": 12,
+            "area_mm2": 0.0036
+          },
+          {
+            "site": "i_p :: body seq4 case0 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u214",
+              "i_p/u215",
+              "i_p/u216",
+              "i_p/u217",
+              "i_p/u218",
+              "i_p/u219",
+              "i_p/u220"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq4 case1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u262",
+              "i_p/u263",
+              "i_p/u264",
+              "i_p/u265",
+              "i_p/u266",
+              "i_p/u267",
+              "i_p/u268"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq4 case2 seq0 assign sum done",
+            "leaf_slots": 9,
+            "nodes": {
+              "C2": 8
+            },
+            "logical_nodes": [
+              "i_p/u469",
+              "i_p/u470",
+              "i_p/u471",
+              "i_p/u472",
+              "i_p/u473",
+              "i_p/u474",
+              "i_p/u475",
+              "i_p/u476"
+            ],
+            "native_cells": 32,
+            "area_mm2": 0.0096
+          },
+          {
+            "site": "i_p :: body seq4 case2 seq1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u523",
+              "i_p/u524",
+              "i_p/u525",
+              "i_p/u526",
+              "i_p/u527",
+              "i_p/u528",
+              "i_p/u529"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          }
+        ],
+        "other_c2_by_comment": {
+          "body seq0": 1,
+          "body seq0 recv C": 20,
+          "body seq1": 1,
+          "body seq2": 1,
+          "body seq3": 1,
+          "body seq4": 1,
+          "body seq4 case2 seq0": 1,
+          "body seq4 case2 seq1": 1,
+          "body seq5": 1
+        },
+        "hashes": {
+          "configuration": "cfdfd17999b0aa8404581614fe7f9966f5a70f34c954377bf99054ee69baa4f0",
+          "source": "42bc4fdf126e04a9ea64ea38fbedbbb8615de3a5cc8ed04de28f31992080bd4d",
+          "inventory": "c54e0f1a94d3a33d47b91929097657a35a25bdcd77a0406561f99d9c52985bf3",
+          "producer": "d554c0594e5e231b4497c8aa1b4beff1265bbbb406a23d758a83d7793ac07f5b"
+        }
+      },
+      "partition": {
+        "write_completion_ANDs": {
+          "cells": 114,
+          "area_mm2": 0.0456
+        },
+        "completion_joins": {
+          "cells": 224,
+          "area_mm2": 0.0672
+        },
+        "dedicated_loads": {
+          "cells": 601,
+          "area_mm2": 0.136
+        },
+        "other_active_cells": {
+          "cells": 669,
+          "area_mm2": 0.22272
+        }
+      },
+      "hashes": {
+        "source": "42bc4fdf126e04a9ea64ea38fbedbbb8615de3a5cc8ed04de28f31992080bd4d",
+        "inventory": "c54e0f1a94d3a33d47b91929097657a35a25bdcd77a0406561f99d9c52985bf3",
+        "qualified_configuration": "cfdfd17999b0aa8404581614fe7f9966f5a70f34c954377bf99054ee69baa4f0"
+      }
+    },
+    "iir8/flaxc/direct-fields": {
+      "AND_roles": {
+        "other control/output": {
+          "count": 18,
+          "area_mm2": 0.007200000000000002
+        },
+        "write completion": {
+          "count": 94,
+          "area_mm2": 0.037599999999999995
+        },
+        "C-element decomposition": {
+          "count": 74,
+          "area_mm2": 0.029600000000000026
+        },
+        "gated data read": {
+          "count": 84,
+          "area_mm2": 0.03360000000000002
+        },
+        "expression AND node": {
+          "count": 75,
+          "area_mm2": 0.030000000000000027
+        }
+      },
+      "write_completion_sites": {
+        "init assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq0 recv C wc": {
+          "count": 20,
+          "area_mm2": 0.008000000000000002
+        },
+        "body seq1 assign _s0 wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq2 case0 assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq2 case1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq2 case2 seq0 assign sum wc": {
+          "count": 18,
+          "area_mm2": 0.007200000000000002
+        },
+        "body seq2 case2 seq1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        }
+      },
+      "completion_trees": {
+        "scope": "Topology-checked completion joins and bound native cell costs; not qualification or isolated savings",
+        "backend": "flaxc",
+        "circuit": "iir8",
+        "groups": [
+          {
+            "site": "i_p :: init assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u16",
+              "i_p/u17",
+              "i_p/u18",
+              "i_p/u19",
+              "i_p/u20",
+              "i_p/u21",
+              "i_p/u22"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq0 recv C done",
+            "leaf_slots": 10,
+            "nodes": {
+              "C2": 9
+            },
+            "logical_nodes": [
+              "i_p/u79",
+              "i_p/u80",
+              "i_p/u81",
+              "i_p/u82",
+              "i_p/u83",
+              "i_p/u84",
+              "i_p/u85",
+              "i_p/u86",
+              "i_p/u87"
+            ],
+            "native_cells": 36,
+            "area_mm2": 0.0108
+          },
+          {
+            "site": "i_p :: body seq1 assign _s0 done",
+            "leaf_slots": 4,
+            "nodes": {
+              "C2": 3
+            },
+            "logical_nodes": [
+              "i_p/u126",
+              "i_p/u127",
+              "i_p/u128"
+            ],
+            "native_cells": 12,
+            "area_mm2": 0.0036
+          },
+          {
+            "site": "i_p :: body seq2 case0 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u144",
+              "i_p/u145",
+              "i_p/u146",
+              "i_p/u147",
+              "i_p/u148",
+              "i_p/u149",
+              "i_p/u150"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 case1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u192",
+              "i_p/u193",
+              "i_p/u194",
+              "i_p/u195",
+              "i_p/u196",
+              "i_p/u197",
+              "i_p/u198"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 case2 seq0 assign sum done",
+            "leaf_slots": 9,
+            "nodes": {
+              "C2": 8
+            },
+            "logical_nodes": [
+              "i_p/u399",
+              "i_p/u400",
+              "i_p/u401",
+              "i_p/u402",
+              "i_p/u403",
+              "i_p/u404",
+              "i_p/u405",
+              "i_p/u406"
+            ],
+            "native_cells": 32,
+            "area_mm2": 0.0096
+          },
+          {
+            "site": "i_p :: body seq2 case2 seq1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u453",
+              "i_p/u454",
+              "i_p/u455",
+              "i_p/u456",
+              "i_p/u457",
+              "i_p/u458",
+              "i_p/u459"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          }
+        ],
+        "other_c2_by_comment": {
+          "body seq0": 1,
+          "body seq0 recv C": 20,
+          "body seq1": 1,
+          "body seq2": 1,
+          "body seq2 case2 seq0": 1,
+          "body seq2 case2 seq1": 1,
+          "body seq3": 1
+        },
+        "hashes": {
+          "configuration": "96cf3e3f3f411a5e4d3dbcfa3eb77521c1a87ce8f521e88e4a2ff631de3ccfc2",
+          "source": "a56d5cde2303587fa67cbdc08976d1610e4100821f036382d54a7779c754107f",
+          "inventory": "b0aa5b54345642e68cf0b45782b8977482425edc1f29c74cc2a1fbfb341b8f07",
+          "producer": "d554c0594e5e231b4497c8aa1b4beff1265bbbb406a23d758a83d7793ac07f5b"
+        }
+      },
+      "partition": {
+        "write_completion_ANDs": {
+          "cells": 94,
+          "area_mm2": 0.0376
+        },
+        "completion_joins": {
+          "cells": 192,
+          "area_mm2": 0.0576
+        },
+        "dedicated_loads": {
+          "cells": 529,
+          "area_mm2": 0.12128
+        },
+        "other_active_cells": {
+          "cells": 587,
+          "area_mm2": 0.19808
+        }
+      },
+      "hashes": {
+        "source": "a56d5cde2303587fa67cbdc08976d1610e4100821f036382d54a7779c754107f",
+        "inventory": "b0aa5b54345642e68cf0b45782b8977482425edc1f29c74cc2a1fbfb341b8f07",
+        "qualified_configuration": "96cf3e3f3f411a5e4d3dbcfa3eb77521c1a87ce8f521e88e4a2ff631de3ccfc2"
+      }
+    },
+    "accumulator8/balsa-dual-rail/preset": {
+      "AND_roles": {
+        "gated data read": {
+          "count": 116,
+          "area_mm2": 0.04639999999999994
+        },
+        "C-element decomposition": {
+          "count": 28,
+          "area_mm2": 0.011199999999999996
+        },
+        "write completion": {
+          "count": 100,
+          "area_mm2": 0.04063999999999999
+        },
+        "other control/output": {
+          "count": 5,
+          "area_mm2": 0.002
+        },
+        "operator AND node": {
+          "count": 42,
+          "area_mm2": 0.016959999999999992
+        }
+      },
+      "write_completion_sites": {
+        "request[0..17]": {
+          "count": 36,
+          "area_mm2": 0.014399999999999991
+        },
+        "state[0..7]": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "answer[0..15]": {
+          "count": 32,
+          "area_mm2": 0.013439999999999995
+        },
+        "aux:state": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        }
+      },
+      "completion_trees": {
+        "scope": "Topology-checked completion joins and bound native cell costs; not qualification or isolated savings",
+        "backend": "balsa-dual-rail",
+        "circuit": "accumulator8",
+        "groups": [
+          {
+            "site": "request[0..17]",
+            "width": 18,
+            "component": "raw/I0",
+            "leaf_slots": 18,
+            "nodes": {
+              "C3": 8,
+              "C2": 1
+            },
+            "logical_nodes": [
+              "raw/I0/I75",
+              "raw/I0/I76",
+              "raw/I0/I77",
+              "raw/I0/I78",
+              "raw/I0/I79",
+              "raw/I0/I80",
+              "raw/I0/I81",
+              "raw/I0/I82",
+              "raw/I0/I83"
+            ],
+            "native_cells": 36,
+            "area_mm2": 0.01008
+          },
+          {
+            "site": "state[0..7]",
+            "width": 8,
+            "component": "raw/I1",
+            "leaf_slots": 8,
+            "nodes": {
+              "C3": 3,
+              "C2": 1
+            },
+            "logical_nodes": [
+              "raw/I1/I50",
+              "raw/I1/I51",
+              "raw/I1/I52",
+              "raw/I1/I53"
+            ],
+            "native_cells": 16,
+            "area_mm2": 0.00448
+          },
+          {
+            "site": "answer[0..15]",
+            "width": 16,
+            "component": "raw/I3",
+            "leaf_slots": 16,
+            "nodes": {
+              "C3": 6,
+              "C2": 3
+            },
+            "logical_nodes": [
+              "raw/I3/I65",
+              "raw/I3/I66",
+              "raw/I3/I67",
+              "raw/I3/I68",
+              "raw/I3/I69",
+              "raw/I3/I70",
+              "raw/I3/I71",
+              "raw/I3/I72",
+              "raw/I3/I73"
+            ],
+            "native_cells": 36,
+            "area_mm2": 0.01008
+          },
+          {
+            "site": "aux:state",
+            "width": 8,
+            "component": "raw/I14",
+            "leaf_slots": 8,
+            "nodes": {
+              "C3": 3,
+              "C2": 1
+            },
+            "logical_nodes": [
+              "raw/I14/I33",
+              "raw/I14/I34",
+              "raw/I14/I35",
+              "raw/I14/I36"
+            ],
+            "native_cells": 16,
+            "area_mm2": 0.00448
+          }
+        ],
+        "other_c2_by_comment": {},
+        "hashes": {
+          "configuration": "1bd1d7c568d961c578fa55346201f727c9b9dad2eaf21e27b6fb98dd160619e2",
+          "source": "0c0c0b04392b24cbb68c1847a95afae50678791457c3bce8d5bf8ff818535e75",
+          "inventory": "fd970109f225d2eef5f1ceaddde8c0dfe3d83d4d0f8c9ffe9f478e913fa07c3c",
+          "producer": "d554c0594e5e231b4497c8aa1b4beff1265bbbb406a23d758a83d7793ac07f5b",
+          "breeze": "a276864e2892cc95b6dbce0e66230219a327f0bc3ce7dd44dff5722524cb3556"
+        }
+      },
+      "partition": {
+        "write_completion_ANDs": {
+          "cells": 100,
+          "area_mm2": 0.04064
+        },
+        "completion_joins": {
+          "cells": 104,
+          "area_mm2": 0.02912
+        },
+        "dedicated_loads": {
+          "cells": 663,
+          "area_mm2": 0.152
+        },
+        "other_active_cells": {
+          "cells": 891,
+          "area_mm2": 0.26248
+        }
+      },
+      "hashes": {
+        "source": "0c0c0b04392b24cbb68c1847a95afae50678791457c3bce8d5bf8ff818535e75",
+        "inventory": "fd970109f225d2eef5f1ceaddde8c0dfe3d83d4d0f8c9ffe9f478e913fa07c3c",
+        "qualified_configuration": "1bd1d7c568d961c578fa55346201f727c9b9dad2eaf21e27b6fb98dd160619e2"
+      }
+    },
+    "accumulator8/flaxc/preset": {
+      "AND_roles": {
+        "other control/output": {
+          "count": 26,
+          "area_mm2": 0.010399999999999998
+        },
+        "write completion": {
+          "count": 168,
+          "area_mm2": 0.06719999999999982
+        },
+        "C-element decomposition": {
+          "count": 131,
+          "area_mm2": 0.052399999999999905
+        },
+        "gated data read": {
+          "count": 152,
+          "area_mm2": 0.060799999999999854
+        },
+        "expression AND node": {
+          "count": 72,
+          "area_mm2": 0.028800000000000023
+        }
+      },
+      "write_completion_sites": {
+        "init assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq0 recv C wc": {
+          "count": 36,
+          "area_mm2": 0.014399999999999991
+        },
+        "body seq1 assign a wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq2 assign b wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq3 assign op wc": {
+          "count": 4,
+          "area_mm2": 0.0016
+        },
+        "body seq4 assign _s0 wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq5 case0 assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq5 case1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq5 case2 seq0 assign _t1 wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq5 case2 seq1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq6 assign answer wc": {
+          "count": 24,
+          "area_mm2": 0.0096
+        }
+      },
+      "completion_trees": {
+        "scope": "Topology-checked completion joins and bound native cell costs; not qualification or isolated savings",
+        "backend": "flaxc",
+        "circuit": "accumulator8",
+        "groups": [
+          {
+            "site": "i_p :: init assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u16",
+              "i_p/u17",
+              "i_p/u18",
+              "i_p/u19",
+              "i_p/u20",
+              "i_p/u21",
+              "i_p/u22"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq0 recv C done",
+            "leaf_slots": 18,
+            "nodes": {
+              "C2": 17
+            },
+            "logical_nodes": [
+              "i_p/u119",
+              "i_p/u120",
+              "i_p/u121",
+              "i_p/u122",
+              "i_p/u123",
+              "i_p/u124",
+              "i_p/u125",
+              "i_p/u126",
+              "i_p/u127",
+              "i_p/u128",
+              "i_p/u129",
+              "i_p/u130",
+              "i_p/u131",
+              "i_p/u132",
+              "i_p/u133",
+              "i_p/u134",
+              "i_p/u135"
+            ],
+            "native_cells": 68,
+            "area_mm2": 0.0204
+          },
+          {
+            "site": "i_p :: body seq1 assign a done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u182",
+              "i_p/u183",
+              "i_p/u184",
+              "i_p/u185",
+              "i_p/u186",
+              "i_p/u187",
+              "i_p/u188"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 assign b done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u235",
+              "i_p/u236",
+              "i_p/u237",
+              "i_p/u238",
+              "i_p/u239",
+              "i_p/u240",
+              "i_p/u241"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq3 assign op done",
+            "leaf_slots": 2,
+            "nodes": {
+              "C2": 1
+            },
+            "logical_nodes": [
+              "i_p/u258"
+            ],
+            "native_cells": 4,
+            "area_mm2": 0.0012
+          },
+          {
+            "site": "i_p :: body seq4 assign _s0 done",
+            "leaf_slots": 4,
+            "nodes": {
+              "C2": 3
+            },
+            "logical_nodes": [
+              "i_p/u297",
+              "i_p/u298",
+              "i_p/u299"
+            ],
+            "native_cells": 12,
+            "area_mm2": 0.0036
+          },
+          {
+            "site": "i_p :: body seq5 case0 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u315",
+              "i_p/u316",
+              "i_p/u317",
+              "i_p/u318",
+              "i_p/u319",
+              "i_p/u320",
+              "i_p/u321"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq5 case1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u363",
+              "i_p/u364",
+              "i_p/u365",
+              "i_p/u366",
+              "i_p/u367",
+              "i_p/u368",
+              "i_p/u369"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq5 case2 seq0 assign _t1 done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u561",
+              "i_p/u562",
+              "i_p/u563",
+              "i_p/u564",
+              "i_p/u565",
+              "i_p/u566",
+              "i_p/u567"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq5 case2 seq1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u614",
+              "i_p/u615",
+              "i_p/u616",
+              "i_p/u617",
+              "i_p/u618",
+              "i_p/u619",
+              "i_p/u620"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq6 assign answer done",
+            "leaf_slots": 16,
+            "nodes": {
+              "C2": 15
+            },
+            "logical_nodes": [
+              "i_p/u679",
+              "i_p/u680",
+              "i_p/u681",
+              "i_p/u682",
+              "i_p/u683",
+              "i_p/u684",
+              "i_p/u685",
+              "i_p/u686",
+              "i_p/u687",
+              "i_p/u688",
+              "i_p/u689",
+              "i_p/u690",
+              "i_p/u691",
+              "i_p/u692",
+              "i_p/u693"
+            ],
+            "native_cells": 60,
+            "area_mm2": 0.018
+          }
+        ],
+        "other_c2_by_comment": {
+          "body seq0": 1,
+          "body seq0 recv C": 36,
+          "body seq1": 1,
+          "body seq2": 1,
+          "body seq3": 1,
+          "body seq4": 1,
+          "body seq5": 1,
+          "body seq5 case2 seq0": 1,
+          "body seq5 case2 seq1": 1,
+          "body seq6": 1,
+          "body seq7": 1
+        },
+        "hashes": {
+          "configuration": "e0ef040bc0e1d09666dfa5fbc72320d049f239b60505ca56dc80eae4ef1f2a1d",
+          "source": "e4d9d80afd6bb71be4a23599c084c6544eec353810e43d665cefb342aba058b6",
+          "inventory": "108286f9a39a1daea9ab79d77222f2aae87176e9f98fe0262c7c7d8dd616723a",
+          "producer": "d554c0594e5e231b4497c8aa1b4beff1265bbbb406a23d758a83d7793ac07f5b"
+        }
+      },
+      "partition": {
+        "write_completion_ANDs": {
+          "cells": 168,
+          "area_mm2": 0.0672
+        },
+        "completion_joins": {
+          "cells": 340,
+          "area_mm2": 0.102
+        },
+        "dedicated_loads": {
+          "cells": 848,
+          "area_mm2": 0.19024
+        },
+        "other_active_cells": {
+          "cells": 940,
+          "area_mm2": 0.30072
+        }
+      },
+      "hashes": {
+        "source": "e4d9d80afd6bb71be4a23599c084c6544eec353810e43d665cefb342aba058b6",
+        "inventory": "108286f9a39a1daea9ab79d77222f2aae87176e9f98fe0262c7c7d8dd616723a",
+        "qualified_configuration": "e0ef040bc0e1d09666dfa5fbc72320d049f239b60505ca56dc80eae4ef1f2a1d"
+      }
+    },
+    "accumulator8/flaxc/no-unused-b": {
+      "AND_roles": {
+        "other control/output": {
+          "count": 24,
+          "area_mm2": 0.0096
+        },
+        "write completion": {
+          "count": 152,
+          "area_mm2": 0.060799999999999854
+        },
+        "C-element decomposition": {
+          "count": 123,
+          "area_mm2": 0.049199999999999924
+        },
+        "gated data read": {
+          "count": 136,
+          "area_mm2": 0.05439999999999989
+        },
+        "expression AND node": {
+          "count": 72,
+          "area_mm2": 0.028800000000000023
+        }
+      },
+      "write_completion_sites": {
+        "init assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq0 recv C wc": {
+          "count": 36,
+          "area_mm2": 0.014399999999999991
+        },
+        "body seq1 assign a wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq2 assign op wc": {
+          "count": 4,
+          "area_mm2": 0.0016
+        },
+        "body seq3 assign _s0 wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq4 case0 assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq4 case1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq4 case2 seq0 assign _t1 wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq4 case2 seq1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq5 assign answer wc": {
+          "count": 24,
+          "area_mm2": 0.0096
+        }
+      },
+      "completion_trees": {
+        "scope": "Topology-checked completion joins and bound native cell costs; not qualification or isolated savings",
+        "backend": "flaxc",
+        "circuit": "accumulator8",
+        "groups": [
+          {
+            "site": "i_p :: init assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u16",
+              "i_p/u17",
+              "i_p/u18",
+              "i_p/u19",
+              "i_p/u20",
+              "i_p/u21",
+              "i_p/u22"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq0 recv C done",
+            "leaf_slots": 18,
+            "nodes": {
+              "C2": 17
+            },
+            "logical_nodes": [
+              "i_p/u119",
+              "i_p/u120",
+              "i_p/u121",
+              "i_p/u122",
+              "i_p/u123",
+              "i_p/u124",
+              "i_p/u125",
+              "i_p/u126",
+              "i_p/u127",
+              "i_p/u128",
+              "i_p/u129",
+              "i_p/u130",
+              "i_p/u131",
+              "i_p/u132",
+              "i_p/u133",
+              "i_p/u134",
+              "i_p/u135"
+            ],
+            "native_cells": 68,
+            "area_mm2": 0.0204
+          },
+          {
+            "site": "i_p :: body seq1 assign a done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u182",
+              "i_p/u183",
+              "i_p/u184",
+              "i_p/u185",
+              "i_p/u186",
+              "i_p/u187",
+              "i_p/u188"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 assign op done",
+            "leaf_slots": 2,
+            "nodes": {
+              "C2": 1
+            },
+            "logical_nodes": [
+              "i_p/u205"
+            ],
+            "native_cells": 4,
+            "area_mm2": 0.0012
+          },
+          {
+            "site": "i_p :: body seq3 assign _s0 done",
+            "leaf_slots": 4,
+            "nodes": {
+              "C2": 3
+            },
+            "logical_nodes": [
+              "i_p/u244",
+              "i_p/u245",
+              "i_p/u246"
+            ],
+            "native_cells": 12,
+            "area_mm2": 0.0036
+          },
+          {
+            "site": "i_p :: body seq4 case0 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u262",
+              "i_p/u263",
+              "i_p/u264",
+              "i_p/u265",
+              "i_p/u266",
+              "i_p/u267",
+              "i_p/u268"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq4 case1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u310",
+              "i_p/u311",
+              "i_p/u312",
+              "i_p/u313",
+              "i_p/u314",
+              "i_p/u315",
+              "i_p/u316"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq4 case2 seq0 assign _t1 done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u508",
+              "i_p/u509",
+              "i_p/u510",
+              "i_p/u511",
+              "i_p/u512",
+              "i_p/u513",
+              "i_p/u514"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq4 case2 seq1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u561",
+              "i_p/u562",
+              "i_p/u563",
+              "i_p/u564",
+              "i_p/u565",
+              "i_p/u566",
+              "i_p/u567"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq5 assign answer done",
+            "leaf_slots": 16,
+            "nodes": {
+              "C2": 15
+            },
+            "logical_nodes": [
+              "i_p/u626",
+              "i_p/u627",
+              "i_p/u628",
+              "i_p/u629",
+              "i_p/u630",
+              "i_p/u631",
+              "i_p/u632",
+              "i_p/u633",
+              "i_p/u634",
+              "i_p/u635",
+              "i_p/u636",
+              "i_p/u637",
+              "i_p/u638",
+              "i_p/u639",
+              "i_p/u640"
+            ],
+            "native_cells": 60,
+            "area_mm2": 0.018
+          }
+        ],
+        "other_c2_by_comment": {
+          "body seq0": 1,
+          "body seq0 recv C": 36,
+          "body seq1": 1,
+          "body seq2": 1,
+          "body seq3": 1,
+          "body seq4": 1,
+          "body seq4 case2 seq0": 1,
+          "body seq4 case2 seq1": 1,
+          "body seq5": 1,
+          "body seq6": 1
+        },
+        "hashes": {
+          "configuration": "be2ad582bc05b8a20b47768e712963beb24b8657529671dc6b819a118a9a7e0d",
+          "source": "24bc10a2af492f572c75be33d379c92269668589aaa2a98cbbcd7c39a4e8aaa2",
+          "inventory": "7d7d37ef4d2d370090f03b9b7a10d83e4dbe67f62ca89b536a16993e5340a63b",
+          "producer": "d554c0594e5e231b4497c8aa1b4beff1265bbbb406a23d758a83d7793ac07f5b"
+        }
+      },
+      "partition": {
+        "write_completion_ANDs": {
+          "cells": 152,
+          "area_mm2": 0.0608
+        },
+        "completion_joins": {
+          "cells": 312,
+          "area_mm2": 0.0936
+        },
+        "dedicated_loads": {
+          "cells": 791,
+          "area_mm2": 0.17856
+        },
+        "other_active_cells": {
+          "cells": 887,
+          "area_mm2": 0.2848
+        }
+      },
+      "hashes": {
+        "source": "24bc10a2af492f572c75be33d379c92269668589aaa2a98cbbcd7c39a4e8aaa2",
+        "inventory": "7d7d37ef4d2d370090f03b9b7a10d83e4dbe67f62ca89b536a16993e5340a63b",
+        "qualified_configuration": "be2ad582bc05b8a20b47768e712963beb24b8657529671dc6b819a118a9a7e0d"
+      }
+    },
+    "accumulator8/flaxc/direct-fields": {
+      "AND_roles": {
+        "other control/output": {
+          "count": 20,
+          "area_mm2": 0.008000000000000002
+        },
+        "write completion": {
+          "count": 132,
+          "area_mm2": 0.0527999999999999
+        },
+        "C-element decomposition": {
+          "count": 113,
+          "area_mm2": 0.04519999999999995
+        },
+        "gated data read": {
+          "count": 116,
+          "area_mm2": 0.04639999999999994
+        },
+        "expression AND node": {
+          "count": 72,
+          "area_mm2": 0.028800000000000023
+        }
+      },
+      "write_completion_sites": {
+        "init assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq0 recv C wc": {
+          "count": 36,
+          "area_mm2": 0.014399999999999991
+        },
+        "body seq1 assign _s0 wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq2 case0 assign state wc": {
+          "count": 8,
+          "area_mm2": 0.0032000000000000006
+        },
+        "body seq2 case1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq2 case2 seq0 assign _t1 wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq2 case2 seq1 assign state wc": {
+          "count": 16,
+          "area_mm2": 0.006400000000000002
+        },
+        "body seq3 assign answer wc": {
+          "count": 24,
+          "area_mm2": 0.0096
+        }
+      },
+      "completion_trees": {
+        "scope": "Topology-checked completion joins and bound native cell costs; not qualification or isolated savings",
+        "backend": "flaxc",
+        "circuit": "accumulator8",
+        "groups": [
+          {
+            "site": "i_p :: init assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u16",
+              "i_p/u17",
+              "i_p/u18",
+              "i_p/u19",
+              "i_p/u20",
+              "i_p/u21",
+              "i_p/u22"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq0 recv C done",
+            "leaf_slots": 18,
+            "nodes": {
+              "C2": 17
+            },
+            "logical_nodes": [
+              "i_p/u119",
+              "i_p/u120",
+              "i_p/u121",
+              "i_p/u122",
+              "i_p/u123",
+              "i_p/u124",
+              "i_p/u125",
+              "i_p/u126",
+              "i_p/u127",
+              "i_p/u128",
+              "i_p/u129",
+              "i_p/u130",
+              "i_p/u131",
+              "i_p/u132",
+              "i_p/u133",
+              "i_p/u134",
+              "i_p/u135"
+            ],
+            "native_cells": 68,
+            "area_mm2": 0.0204
+          },
+          {
+            "site": "i_p :: body seq1 assign _s0 done",
+            "leaf_slots": 4,
+            "nodes": {
+              "C2": 3
+            },
+            "logical_nodes": [
+              "i_p/u174",
+              "i_p/u175",
+              "i_p/u176"
+            ],
+            "native_cells": 12,
+            "area_mm2": 0.0036
+          },
+          {
+            "site": "i_p :: body seq2 case0 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u192",
+              "i_p/u193",
+              "i_p/u194",
+              "i_p/u195",
+              "i_p/u196",
+              "i_p/u197",
+              "i_p/u198"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 case1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u240",
+              "i_p/u241",
+              "i_p/u242",
+              "i_p/u243",
+              "i_p/u244",
+              "i_p/u245",
+              "i_p/u246"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 case2 seq0 assign _t1 done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u438",
+              "i_p/u439",
+              "i_p/u440",
+              "i_p/u441",
+              "i_p/u442",
+              "i_p/u443",
+              "i_p/u444"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq2 case2 seq1 assign state done",
+            "leaf_slots": 8,
+            "nodes": {
+              "C2": 7
+            },
+            "logical_nodes": [
+              "i_p/u491",
+              "i_p/u492",
+              "i_p/u493",
+              "i_p/u494",
+              "i_p/u495",
+              "i_p/u496",
+              "i_p/u497"
+            ],
+            "native_cells": 28,
+            "area_mm2": 0.0084
+          },
+          {
+            "site": "i_p :: body seq3 assign answer done",
+            "leaf_slots": 16,
+            "nodes": {
+              "C2": 15
+            },
+            "logical_nodes": [
+              "i_p/u556",
+              "i_p/u557",
+              "i_p/u558",
+              "i_p/u559",
+              "i_p/u560",
+              "i_p/u561",
+              "i_p/u562",
+              "i_p/u563",
+              "i_p/u564",
+              "i_p/u565",
+              "i_p/u566",
+              "i_p/u567",
+              "i_p/u568",
+              "i_p/u569",
+              "i_p/u570"
+            ],
+            "native_cells": 60,
+            "area_mm2": 0.018
+          }
+        ],
+        "other_c2_by_comment": {
+          "body seq0": 1,
+          "body seq0 recv C": 36,
+          "body seq1": 1,
+          "body seq2": 1,
+          "body seq2 case2 seq0": 1,
+          "body seq2 case2 seq1": 1,
+          "body seq3": 1,
+          "body seq4": 1
+        },
+        "hashes": {
+          "configuration": "c8990857c0091815655f97f50f4fe723bbe7166af23d4309f27f8fa7b721fdd3",
+          "source": "96602e76b24c26c4952b4d19a519eddb6ae97b40bca31d2801dfceeaf444a822",
+          "inventory": "43adf54a67240bb419c816688417ef2163512ae3dc2d0d840d65239dd963b2ef",
+          "producer": "d554c0594e5e231b4497c8aa1b4beff1265bbbb406a23d758a83d7793ac07f5b"
+        }
+      },
+      "partition": {
+        "write_completion_ANDs": {
+          "cells": 132,
+          "area_mm2": 0.0528
+        },
+        "completion_joins": {
+          "cells": 280,
+          "area_mm2": 0.084
+        },
+        "dedicated_loads": {
+          "cells": 719,
+          "area_mm2": 0.16384
+        },
+        "other_active_cells": {
+          "cells": 804,
+          "area_mm2": 0.25984
+        }
+      },
+      "hashes": {
+        "source": "96602e76b24c26c4952b4d19a519eddb6ae97b40bca31d2801dfceeaf444a822",
+        "inventory": "43adf54a67240bb419c816688417ef2163512ae3dc2d0d840d65239dd963b2ef",
+        "qualified_configuration": "c8990857c0091815655f97f50f4fe723bbe7166af23d4309f27f8fa7b721fdd3"
+      }
+    }
+  },
+  "area_differences": [
+    {
+      "design": "iir8",
+      "component": "write_completion_ANDs",
+      "balsa_DR_mm2": 0.0216,
+      "flaxc_direct_mm2": 0.0376,
+      "difference_mm2": 0.016
+    },
+    {
+      "design": "iir8",
+      "component": "completion_joins",
+      "balsa_DR_mm2": 0.0168,
+      "flaxc_direct_mm2": 0.0576,
+      "difference_mm2": 0.0408
+    },
+    {
+      "design": "iir8",
+      "component": "dedicated_loads",
+      "balsa_DR_mm2": 0.13184,
+      "flaxc_direct_mm2": 0.12128,
+      "difference_mm2": -0.010560000000000014
+    },
+    {
+      "design": "iir8",
+      "component": "other_active_cells",
+      "balsa_DR_mm2": 0.23416,
+      "flaxc_direct_mm2": 0.19808,
+      "difference_mm2": -0.03608
+    },
+    {
+      "design": "accumulator8",
+      "component": "write_completion_ANDs",
+      "balsa_DR_mm2": 0.04064,
+      "flaxc_direct_mm2": 0.0528,
+      "difference_mm2": 0.012159999999999997
+    },
+    {
+      "design": "accumulator8",
+      "component": "completion_joins",
+      "balsa_DR_mm2": 0.02912,
+      "flaxc_direct_mm2": 0.084,
+      "difference_mm2": 0.054880000000000005
+    },
+    {
+      "design": "accumulator8",
+      "component": "dedicated_loads",
+      "balsa_DR_mm2": 0.152,
+      "flaxc_direct_mm2": 0.16384,
+      "difference_mm2": 0.011840000000000017
+    },
+    {
+      "design": "accumulator8",
+      "component": "other_active_cells",
+      "balsa_DR_mm2": 0.26248,
+      "flaxc_direct_mm2": 0.25984,
+      "difference_mm2": -0.0026399999999999757
+    }
+  ]
+}

@@ -1,18 +1,22 @@
 # Reconciliation checkpoint — pause after first six controls
 
-**All six schema-2 reconciliation controls independently qualify.**
-[Published results, figures and paired comparison](../published-results/reconciliation-controls-2026-12-02/README.md).
-Native electrical/DRC/connectivity, graph/load proof, full three-corner replay,
-covered workload and known-load-state power all pass. Original failed attempts
-and the AFS timeout remain preserved. No compiler or native environment change.
+**Complete checkpoint: six reconciliation controls and nine source controls
+independently qualify. No study/native EDA job remains running.**
 
-The approved nine-case source comparison is now active on two cores, one native
-job at a time (authorization ceiling eight). Its state is
-`runs/source-copy-physical-20261202/status.json`, with host PID/start identity in
-its `.driver.json`. Do not edit frozen helpers or source variants during the
-study. The original six-case driver is finished and its lease was idle before
-launching the new worker. No new source-variant functional/physical pass is
-claimed until that case actually completes and independently revalidates.
+- [Six loading controls](../published-results/reconciliation-controls-2026-12-02/README.md).
+- [Nine source controls](../published-results/source-copy-physical-2026-12-02/README.md).
+- [Causal analysis, remaining factors and next experiments](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
+
+Source cleanup saves 12.08% area / 12.22% modeled power in IIR and 15.10% /
+15.73% in the accumulator, removing 84.86% / 56.66% of their previous area gaps
+to Balsa DR. Native completion structures still differ; disjoint cell accounting
+closes their residual area budgets without claiming removable optimization gains.
+Interface protocols, indication, mapping/preservation and other source choices
+remain comparison factors. No compiler or original preset was changed.
+
+Do not relaunch completed batches. Native code/fixtures remain unchanged so
+final independent collections can revalidate. Historical failures and progress
+snapshots below are retained; their running/pending language is historical.
 
 ## Confirmed results
 
@@ -145,3 +149,22 @@ and [analysis](PHYSICAL-SOURCE-CONTROL-ANALYSIS.md). Direct-field FlaxC saves
 84.86% of the earlier IIR area gap to Balsa DR. Residual completion ANDs 94 versus
 54 trace method differences after authored copies are removed. The final source-
 study publication must remain separate from this progress snapshot.
+
+## Final source-study checkpoint
+
+- Driver `runs/source-copy-physical-20261202.driver.json` is stopped; host native
+  lease was confirmed idle. Study and independent collection both accept 9/9.
+- Final source collection `runs/source-copy-physical-collection-20261202`;
+  final publication `published-results/source-copy-physical-2026-12-02`.
+- Current component audit supports single-procedure Breeze variables, verifies
+  stored-bit acknowledgement tree topology, rejects unsupported scope, and
+  prevents double-counting native areas. Six audit regressions passed; native
+  data from seven qualified DR profiles were checked. Three publisher safety
+  tests (including selection-snapshot integrity) passed.
+- Main checkout keeps the original historical reference helpers. Research
+  implementation is on `reconcile-final-loads`; review integration separately
+  without overwriting original references/default sources. No PR/merge yet.
+- Next: protocol-normalized input comparison; inspect safely removable constant
+  cones versus necessary asynchronous preservation; then compiler completion-
+  sharing/stable-guard experiments and arithmetic architecture controls. These
+  are new experiments, not missing native checks for the completed nine cases.
