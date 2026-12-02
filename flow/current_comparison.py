@@ -46,6 +46,13 @@ SPECS=[
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def source_links(design):
+    manifest=json.loads((ROOT/'designs'/design/'design.json').read_text())
+    balsa=manifest['balsa_source']
+    if manifest['balsa_source_root']=='balsa':balsa='third_party/balsa/'+balsa
+    return f"[Balsa](../../{balsa}) / [FlaxC](../../{manifest['flaxc_source']})"
+
+
 def index(data, profile=None):
     rows=[r for r in data['rows'] if profile is None or r.get('profile')==profile]
     by={(r['design'],r['backend']):r for r in rows}
@@ -139,12 +146,13 @@ def main():
            '[CSV](results.csv) · [Selection and provenance](results.json) · [Area plot](figures/01_active_area.png) · [Power plot](figures/02_modeled_power.png) · [Qualification/investigation plot](figures/03_qualification_status.png)','',
            'Each measurement cell below is **active area mm² / modeled µW / active cell count**. PASS includes DRC/connectivity/electrical, expected-output and protocol replay at all three routed corners, covered activity/power and known load-input states, under the accepted negative-delay-clamping assumption. This consolidates saved qualification; it does not perform fresh raw-artifact qualification.','',
            '**✓ Investigated** means traced component costs or a controlled physical experiment helps explain differences. It does not mean the entire gap is causally explained or an optimization saving proved. **Partial** means initial source/inventory observations or flow qualification, with synthesis-method attribution still incomplete.','',
-           '| Circuit | Balsa bundled | Balsa DR | FlaxC DR | Difference investigation |',
-           '|---|---:|---:|---:|---|']
+           'Balsa bundled and Balsa DR use the same Balsa source per profile; their encodings are selected during netlisting. Source links below identify the compared presets; variant links appear separately.','',
+           '| Circuit | Sources | Balsa bundled | Balsa DR | FlaxC DR | Difference investigation |',
+           '|---|---|---:|---:|---:|---|']
     for c in circuits:
         vals=[f"{by[c['design'],b]['area_mm2']:.5f} / {by[c['design'],b]['power_uw']:.2f} / {by[c['design'],b]['active_cells']:,}" for b in BACKENDS]
         marker='✓ Investigated' if c['investigation']=='investigated' else 'Partial'
-        lines.append('| '+c['design']+' | '+' | '.join(vals)+' | '+marker+' |')
+        lines.append('| '+c['design']+' | '+source_links(c['design'])+' | '+' | '.join(vals)+' | '+marker+' |')
     lines+=METHOD_SUMMARY
     lines+=['','## What the investigations establish','',
             '| Circuit | Evidence | Scope |','|---|---|---|']
@@ -159,16 +167,20 @@ def main():
             'Exact input JSON snapshots and byte hashes are packaged under inputs/. The reference input is the finalized 28/33 cohort, not an earlier branch progress snapshot. Library views, driver/loading and active-constraint identities are checked across cohorts; per-circuit full and measured vectors match across its three flows.','',
             'Source arithmetic architecture and native handshake/indication responsibilities can differ. Quadratic and the selected dot use iterative Balsa versus native FlaxC multiplication. Power is nominal library/extracted-RC modeled power on 64 synthetic measured operations after explicit warmup, not silicon/peak power. No qualified delay, bending, analog or full physical/timing signoff is implied.','',
             '## Additional implementations, not extra complete three-flow circuits','',
-            '| Circuit | Flow | Source profile | Area mm² | Modeled µW | Status |','|---|---|---|---:|---:|---|']
+            '| Circuit | Flow | Source profile | Source code | Area mm² | Modeled µW | Status |','|---|---|---|---|---:|---:|---|']
+    variants={(c['design'],c['backend'],c['profile']):c['source_override'] for c in source_plan['cases'] if c['source_override']}
     for r in supplemental:
         good=r['status']==GOOD
-        lines.append('| '+' | '.join([r['design'],r['backend'],r['profile'],f"{r['area_mm2']:.5f}" if good else '—',f"{r['power_uw']:.2f}" if good else '—','PASS' if good else r['status']])+' |')
+        path=('designs/dot4_stream/variants/unrolled-multiply.balsa' if r['design']=='dot4_stream' and r['profile']=='unrolled-multiply' else variants[r['design'],r['backend'],r['profile']])
+        if not (ROOT/path).is_file() or good and sha(ROOT/path)!=r['source_sha256']:
+            raise ValueError('Variant source differs from qualified implementation')
+        lines.append('| '+' | '.join([r['design'],r['backend'],r['profile'],f'[Source](../../{path})',f"{r['area_mm2']:.5f}" if good else '—',f"{r['power_uw']:.2f}" if good else '—','PASS' if good else r['status']])+' |')
     lines+=['','The expanded bundled Balsa dot qualifies; expanded DR fails DRC with three shorts and has no qualified physical metrics. Both pass structural tests. The separate [five-implementation dot comparison]('+RESEARCH+'published-results/dot-multiplier-architecture-2026-12-02/README.md) preserves that distinction. FlaxC cleanup variants are additional design points, not silently substituted for presets.','',
             '## Incomplete circuit triples','',
-            '| Circuit | Balsa bundled | Balsa DR | FlaxC DR |','|---|---|---|---|']
+            '| Circuit | Sources | Balsa bundled | Balsa DR | FlaxC DR |','|---|---|---|---|---|']
     rest={(r['design'],r['backend']):r for r in incomplete}
     for design in dict.fromkeys(r['design'] for r in incomplete):
-        lines.append('| '+design+' | '+' | '.join('PASS' if rest[design,b]['status']==GOOD else rest[design,b]['status'] for b in BACKENDS)+' |')
+        lines.append('| '+design+' | '+source_links(design)+' | '+' | '.join('PASS' if rest[design,b]['status']==GOOD else rest[design,b]['status'] for b in BACKENDS)+' |')
     lines+=['','ALU Balsa DR and cubic Balsa DR failed DRC. Cubic FlaxC was rejected for connectivity-report dangling-wire warnings, not reported opens. Original GCD failures remain in the reference snapshot; the newer complete GCD cohort is used above.','',
             '## Reproduce the reporting, without EDA','',
             'From the repository root, choose a fresh output directory:','', '```bash',

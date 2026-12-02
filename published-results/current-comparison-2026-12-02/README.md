@@ -8,17 +8,19 @@ Each measurement cell below is **active area mm² / modeled µW / active cell co
 
 **✓ Investigated** means traced component costs or a controlled physical experiment helps explain differences. It does not mean the entire gap is causally explained or an optimization saving proved. **Partial** means initial source/inventory observations or flow qualification, with synthesis-method attribution still incomplete.
 
-| Circuit | Balsa bundled | Balsa DR | FlaxC DR | Difference investigation |
-|---|---:|---:|---:|---|
-| threshold8 | 0.15992 / 72.65 / 501 | 0.39688 / 165.56 / 1,399 | 0.31264 / 118.02 / 1,070 | Partial |
-| iir8 | 0.15928 / 88.07 / 496 | 0.40440 / 179.78 / 1,443 | 0.47152 / 184.54 / 1,608 | ✓ Investigated |
-| accumulator8 | 0.20344 / 128.51 / 595 | 0.48424 / 216.45 / 1,758 | 0.66016 / 266.20 / 2,296 | ✓ Investigated |
-| count10b | 0.13592 / 51.72 / 479 | 0.23744 / 95.51 / 856 | 0.30664 / 117.85 / 1,059 | ✓ Investigated |
-| pingpong | 0.15832 / 107.72 / 441 | 0.28784 / 118.10 / 1,035 | 0.27944 / 103.82 / 980 | ✓ Investigated |
-| decision_tree8 | 0.38872 / 155.49 / 1,280 | 1.35584 / 582.96 / 4,692 | 0.42304 / 163.74 / 1,495 | ✓ Investigated |
-| quadratic | 0.82624 / 301.66 / 2,450 | 3.42536 / 1909.17 / 11,952 | 0.89384 / 306.83 / 2,689 | Partial |
-| dot4_stream | 0.83536 / 342.74 / 2,418 | 2.68208 / 1199.82 / 9,539 | 1.29160 / 515.80 / 4,108 | ✓ Investigated |
-| gcd8 | 0.43208 / 189.32 / 1,258 | 1.70008 / 729.03 / 5,981 | 1.22008 / 488.75 / 4,036 | Partial |
+Balsa bundled and Balsa DR use the same Balsa source per profile; their encodings are selected during netlisting. Source links below identify the compared presets; variant links appear separately.
+
+| Circuit | Sources | Balsa bundled | Balsa DR | FlaxC DR | Difference investigation |
+|---|---|---:|---:|---:|---|
+| threshold8 | [Balsa](../../designs/threshold8/threshold8.balsa) / [FlaxC](../../designs/threshold8/threshold8.flx) | 0.15992 / 72.65 / 501 | 0.39688 / 165.56 / 1,399 | 0.31264 / 118.02 / 1,070 | Partial |
+| iir8 | [Balsa](../../designs/iir8/iir8.balsa) / [FlaxC](../../designs/iir8/iir8.flx) | 0.15928 / 88.07 / 496 | 0.40440 / 179.78 / 1,443 | 0.47152 / 184.54 / 1,608 | ✓ Investigated |
+| accumulator8 | [Balsa](../../designs/accumulator8/accumulator8.balsa) / [FlaxC](../../designs/accumulator8/accumulator8.flx) | 0.20344 / 128.51 / 595 | 0.48424 / 216.45 / 1,758 | 0.66016 / 266.20 / 2,296 | ✓ Investigated |
+| count10b | [Balsa](../../designs/count10b/count10b.balsa) / [FlaxC](../../designs/count10b/count10b.flx) | 0.13592 / 51.72 / 479 | 0.23744 / 95.51 / 856 | 0.30664 / 117.85 / 1,059 | ✓ Investigated |
+| pingpong | [Balsa](../../designs/pingpong/pingpong.balsa) / [FlaxC](../../designs/pingpong/pingpong.flx) | 0.15832 / 107.72 / 441 | 0.28784 / 118.10 / 1,035 | 0.27944 / 103.82 / 980 | ✓ Investigated |
+| decision_tree8 | [Balsa](../../designs/decision_tree8/decision_tree8.balsa) / [FlaxC](../../designs/decision_tree8/decision_tree8.flx) | 0.38872 / 155.49 / 1,280 | 1.35584 / 582.96 / 4,692 | 0.42304 / 163.74 / 1,495 | ✓ Investigated |
+| quadratic | [Balsa](../../designs/quadratic/quadratic.balsa) / [FlaxC](../../designs/quadratic/quadratic.flx) | 0.82624 / 301.66 / 2,450 | 3.42536 / 1909.17 / 11,952 | 0.89384 / 306.83 / 2,689 | Partial |
+| dot4_stream | [Balsa](../../designs/dot4_stream/dot_stream.balsa) / [FlaxC](../../designs/dot4_stream/dot.flx) | 0.83536 / 342.74 / 2,418 | 2.68208 / 1199.82 / 9,539 | 1.29160 / 515.80 / 4,108 | ✓ Investigated |
+| gcd8 | [Balsa](../../designs/gcd8/gcd8.balsa) / [FlaxC](../../designs/gcd8/gcd8.flx) | 0.43208 / 189.32 / 1,258 | 1.70008 / 729.03 / 5,981 | 1.22008 / 488.75 / 4,036 | Partial |
 
 ## Concise method differences and affected circuits
 
@@ -68,22 +70,22 @@ Source arithmetic architecture and native handshake/indication responsibilities 
 
 ## Additional implementations, not extra complete three-flow circuits
 
-| Circuit | Flow | Source profile | Area mm² | Modeled µW | Status |
-|---|---|---|---:|---:|---|
-| iir8 | flaxc | direct-fields | 0.41456 | 162.00 | PASS |
-| accumulator8 | flaxc | no-unused-b | 0.61776 | 247.20 | PASS |
-| accumulator8 | flaxc | direct-fields | 0.56048 | 224.32 | PASS |
-| dot4_stream | balsa-bundled-data | unrolled-multiply | 1.00712 | 387.18 | PASS |
-| dot4_stream | balsa-dual-rail | unrolled-multiply | — | — | PHYSICAL_FAILED |
+| Circuit | Flow | Source profile | Source code | Area mm² | Modeled µW | Status |
+|---|---|---|---|---:|---:|---|
+| iir8 | flaxc | direct-fields | [Source](../../designs/iir8/variants/direct-fields.flx) | 0.41456 | 162.00 | PASS |
+| accumulator8 | flaxc | no-unused-b | [Source](../../designs/accumulator8/variants/no-unused-b.flx) | 0.61776 | 247.20 | PASS |
+| accumulator8 | flaxc | direct-fields | [Source](../../designs/accumulator8/variants/direct-fields.flx) | 0.56048 | 224.32 | PASS |
+| dot4_stream | balsa-bundled-data | unrolled-multiply | [Source](../../designs/dot4_stream/variants/unrolled-multiply.balsa) | 1.00712 | 387.18 | PASS |
+| dot4_stream | balsa-dual-rail | unrolled-multiply | [Source](../../designs/dot4_stream/variants/unrolled-multiply.balsa) | — | — | PHYSICAL_FAILED |
 
 The expanded bundled Balsa dot qualifies; expanded DR fails DRC with three shorts and has no qualified physical metrics. Both pass structural tests. The separate [five-implementation dot comparison](../../published-results/dot-multiplier-architecture-2026-12-02/README.md) preserves that distinction. FlaxC cleanup variants are additional design points, not silently substituted for presets.
 
 ## Incomplete circuit triples
 
-| Circuit | Balsa bundled | Balsa DR | FlaxC DR |
-|---|---|---|---|
-| alu8 | PASS | PHYSICAL_FAILED | PASS |
-| cubic | PASS | PHYSICAL_FAILED | PHYSICAL_FAILED |
+| Circuit | Sources | Balsa bundled | Balsa DR | FlaxC DR |
+|---|---|---|---|---|
+| alu8 | [Balsa](../../designs/alu8/alu8.balsa) / [FlaxC](../../designs/alu8/alu8.flx) | PASS | PHYSICAL_FAILED | PASS |
+| cubic | [Balsa](../../designs/cubic/cubic.balsa) / [FlaxC](../../designs/cubic/cubic.flx) | PASS | PHYSICAL_FAILED | PHYSICAL_FAILED |
 
 ALU Balsa DR and cubic Balsa DR failed DRC. Cubic FlaxC was rejected for connectivity-report dangling-wire warnings, not reported opens. Original GCD failures remain in the reference snapshot; the newer complete GCD cohort is used above.
 
