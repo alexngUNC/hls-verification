@@ -35,6 +35,21 @@ The earlier AFS timeout remains preserved. A real retry succeeded in about
 54 seconds with no environment or timeout change. The short isolated startup
 probe was too conservative as a stop/go test; actual bounded jobs are the evidence.
 
+## First qualified source effect — IIR complete, accumulator running
+
+Independent collection in `runs/source-copy-physical-partial-02-20261202` accepts
+4/9 rows (all IIR). The direct-field FlaxC variant passes all 4,737 transactions
+at each routed corner and full native/covered-power checks. Area falls 12.08%
+and modeled power 12.22% versus its matched FlaxC preset; 84.86% of the previous
+area gap to Balsa DR is removed. A real method difference remains in completion
+ANDs (94 versus 54). See the [source audit](SOURCE-ARTIFACT-AUDIT.md).
+
+The sibling checkout's `docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md` records the
+causal analysis, component counts and qualified values. Progress figures/evidence
+are in `published-results/source-copy-progress-2026-12-02`. Five accumulator
+cases are still incomplete. The native worker continues serially on two cores;
+do not alter frozen source/helpers or start another EDA job.
+
 ## New source-control evidence — 2 December
 
 Three FlaxC source variants compile under the same binary as fresh baselines:

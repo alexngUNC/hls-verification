@@ -85,9 +85,9 @@ accumulator). Generated netlists retain four `_s0` selector bits; the accumulato
 retains its eight-bit self-update snapshot. Against existing Balsa logical counts
 27 / 50, the normalized FlaxC counts 31 / 54 leave four selector bits each.
 This isolates a logical-storage-count source effect, **not verified physical
-area/power savings**. The new variants have not been simulated. Earlier AFS/version probes timed out,
-but a real preset workload subsequently passed Xcelium and native power without
-a flow change; the approved six-case qualification queue has resumed. Original preset
+area/power savings**. These were initially compiled-only results. The subsequent IIR source variant
+now independently qualifies as detailed below; accumulator variants remain in
+progress. All six preceding load-reconciliation controls also qualify. Original preset
 verification does not verify a variant.
 
 The user approved nine matched physical controls up to eight cores; plan one
@@ -95,3 +95,23 @@ native job at a time and two cores for these small cases. The six reconciliation
 controls qualify first once tool startup recovers. Use matched new-policy preset
 baselines, not old-policy parents, to isolate source effects. No compiler was edited.
 [Protocol and compiled evidence on the experimental branch](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/SOURCE-COPY-CONTROLS.md).
+
+
+## Qualified IIR source effect
+
+The matched new-policy IIR study independently qualifies all three preset flows
+and direct-field FlaxC: 4,737 expected transactions at each routed corner, native
+checks and covered nominal power. FlaxC preset → direct fields:
+
+- Before-constraint native mapped area: 0.39560 → 0.34504 mm² (−12.78%).
+- Routed active area: 0.47152 → 0.41456 mm² (−12.08%).
+- Modeled power: 184.53887 → 161.99618 µW (−12.22%).
+- Balsa DR matched baseline: 0.40440 mm² / 179.78143 µW.
+
+This removes 84.86% of the prior FlaxC/Balsa DR area gap within this experiment.
+It is a source-description effect under fixed compiler/mapping/physical policies,
+not a claim about every circuit or an APR-only explanation. The remaining
+completion comparisons use 94 FlaxC versus 54 Balsa AND gates; generated selector
+storage and per-write-site versus shared-variable completion are traced method
+choices. The entire residual area is not assigned to one component. Most modeled
+power savings are leakage. [Analysis and hashes](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).

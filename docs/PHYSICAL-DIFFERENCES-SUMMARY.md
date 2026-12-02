@@ -2,6 +2,15 @@
 
 **Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. Separately, all six reconciliation controls now independently qualify, including both previously shorted GCD DR cases. Matched qualified parents have unchanged area/cell counts and less than 0.003% modeled-power change. The nine approved matched source-copy controls are running next, one native job at a time on two cores. See the [current checkpoint](INVESTIGATION-CHECKPOINT.md).
 
+**New controlled IIR result:** removing FlaxC's explicit field copies, with the
+compiler and physical policy held fixed, reduces routed area **12.08%** and
+modeled workload power **12.22%**. It accounts for **84.86% of the previous area
+gap to Balsa DR** in this experiment: 16.60% excess becomes 2.51%. All four IIR
+implementations independently qualify. Write-completion ANDs still differ,
+94 FlaxC versus 54 Balsa, after the copies are removed. This isolates both a
+source-description effect and a remaining method cost. The accumulator controls
+are still running. [Detailed analysis/evidence](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md).
+
 We have traced differences to source architecture, generated circuit templates,
 and synthesis/APR behavior. The [per-circuit analysis](REFERENCE-ANALYSIS.md)
 contains the measured breakdowns for the eleven-circuit reference study.
