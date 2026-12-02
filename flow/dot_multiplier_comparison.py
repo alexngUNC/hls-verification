@@ -190,15 +190,20 @@ def main():
                 w.writerow({'backend':r['backend'],'profile':r['profile'],'category':category,**value})
     lines=['# Dot product: multiplier architecture control','',
            '[CSV](results.csv) · [Evidence and script differences](results.json) · [Native area partition](area-partition.csv) · [Study protocol](../../docs/DOT-MULTIPLIER-ARCHITECTURE.md)','',
-           '| Flow | Multiplier | Logical variable bits | Active cells | Mapped area mm² | Routed cell area mm² | Modeled µW | Qualification |',
-           '|---|---|---:|---:|---:|---:|---:|---|']
+           '| Flow | Multiplier | Source code | Logical variable bits | Active cells | Mapped area mm² | Routed cell area mm² | Modeled µW | Qualification |',
+           '|---|---|---|---:|---:|---:|---:|---:|---|']
     for r in rows:
         good=r['status']==GOOD
-        values=[r['backend'],r['profile'],str(r['area_partition']['logical_variable_bits']) if good else '—',
+        path=('designs/dot4_stream/dot.flx' if r['backend']=='flaxc' else
+              'designs/dot4_stream/variants/unrolled-multiply.balsa' if r['profile']=='unrolled-multiply' else
+              'designs/dot4_stream/dot_stream.balsa')
+        if not (ROOT/path).is_file():raise ValueError('Missing implementation source: '+path)
+        values=[r['backend'],r['profile'],f'[Source](../../{path})',str(r['area_partition']['logical_variable_bits']) if good else '—',
                 str(r['active_cells']) if good else '—',f"{r['mapped_before_constraints_area_mm2']:.5f}" if good else '—',
                 f"{r['area_mm2']:.5f}" if good else '—',f"{r['power_uw']:.5f}" if good else '—','PASS' if good else r['status']]
         lines.append('| '+' | '.join(values)+' |')
-    lines+=['','## Within-Balsa architecture changes','',
+    lines+=['','Balsa bundled and DR use the same source per multiplier architecture; their encoding differs during netlisting. Source links do not imply physical qualification for the rejected expanded-DR row.','',
+            '## Within-Balsa architecture changes','',
             'These compare the new expanded multiplier against the preserved iterative baseline, separately for each encoding.','',
             '| Encoding | Mapped area change | Routed area change | Active-cell change | Modeled-power change |',
             '|---|---:|---:|---:|---:|']
