@@ -3,28 +3,37 @@
 **Current resume state:** the original cohort finished: **28 qualified / five physical rejections**, no pending reference rows. [Final results](../published-results/reference-v2-2026-12-01/README.md).
 The [pause checkpoint](PAUSE-CHECKPOINT-2026-12-01.md) is historical. Experimental reconciliation remains separate: its first six controls finished with three qualified and three experimental-checker rejections. See the current pause update below.
 
-## Current state — 2 December, successful real retry
+## Current state — 2 December, six controls complete; source study active
 
-**The six-control retry queue is running.** The short standalone loader probe
-still exceeded ten seconds, but a real bounded workload passed Xcelium in about
-two seconds and Innovus power in about 54 seconds. No library/environment,
-timeout, timing-model or circuit change was used. The probe was too conservative
-as a stop/go test. Earlier AFS failure and its exit 124 remain preserved.
+**All six reconciliation controls independently qualify.** Pingpong checks 288
+and GCD 369 full transactions at each of three routed corners, plus native
+physical/electrical checks, typed graph/load proof, real SDF cut-input arcs,
+covered nominal workload and known-load-state power. Both previous GCD DR shorts
+are absent without an HLS/compiler/source or target-net repair change.
 
-- Original reference remains **28/33 qualified**, five physical rejections.
-- Schema-2 retry independently qualifies all three pingpong rows, including
-  native checks, 288 full transactions at every routed corner and covered power.
-- Matched parent input/graph/load fingerprints agree. Areas/cell counts are
-  unchanged; modeled power differs by less than 0.003%. This policy improves
-  load-placement handling without a demonstrated pingpong PPA gain.
-- GCD is running under its existing four-core cap. Read host native/driver leases
-  before any launch. Do not edit frozen physical helpers.
-- Sibling checkout active state:
-  `runs/reconciliation-controls-v2-retry-20261202/status.json`.
-- After six-case independent qualification, run the approved nine-case source
-  study on two cores, one native job at a time (eight-core authorization ceiling).
-  Its finite runner and separate independent collector are implemented; five
-  software tests pass. Native qualification of the new runner remains pending.
+All six parent fingerprints match, including desired final loads. Four qualified
+parent pairs have identical cell counts/areas and power changes below 0.003%.
+The two rejected GCD DR parents have no qualified comparison metrics. New GCD
+rows qualify at 1.70008 mm² / 729.02997 µW Balsa DR and 1.22008 mm² / 488.75115 µW
+FlaxC. Identical starting placement or a unique causal command is not established.
+
+Original reference remains **28/33 qualified**; no historical row was relabeled.
+The experimental branch separately publishes all-six results and figures in
+`published-results/reconciliation-controls-2026-12-02`.
+
+The nine approved source-copy controls are now running in the sibling checkout,
+one native job at a time on two cores (eight-core authorization ceiling).
+State: `runs/source-copy-physical-20261202/status.json`; host driver identity:
+corresponding `.driver.json`. Do not edit frozen source/helpers. No new source-
+variant simulation or physical pass is claimed before independent collection.
+The new collector records mapped hardware before constraints as well as routed
+cells/area, loads and covered power. Seven software tests and read-only positive/
+negative native-evidence collector probes passed; source-study native execution
+is still in progress.
+
+The earlier AFS timeout remains preserved. A real retry succeeded in about
+54 seconds with no environment or timeout change. The short isolated startup
+probe was too conservative as a stop/go test; actual bounded jobs are the evidence.
 
 ## New source-control evidence — 2 December
 

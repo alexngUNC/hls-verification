@@ -1,6 +1,6 @@
 # Why the physical results differ: concise summary
 
-**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. The original reference driver has stopped. Separate reconciliation controls now include three qualified first-attempt rows; the schema-2 rerun has full three-corner pingpong replay in all flows and one independently qualified covered-power row. Native execution resumed after a successful real workload retry; pingpong now has three independently qualified schema-2 rows, with unchanged area/cell counts and less than 0.003% modeled-power change versus bulk parents. GCD is running. See the [current checkpoint](INVESTIGATION-CHECKPOINT.md) for scope and retry instructions.
+**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. Separately, all six reconciliation controls now independently qualify, including both previously shorted GCD DR cases. Matched qualified parents have unchanged area/cell counts and less than 0.003% modeled-power change. The nine approved matched source-copy controls are running next, one native job at a time on two cores. See the [current checkpoint](INVESTIGATION-CHECKPOINT.md).
 
 We have traced differences to source architecture, generated circuit templates,
 and synthesis/APR behavior. The [per-circuit analysis](REFERENCE-ANALYSIS.md)
