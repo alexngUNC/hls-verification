@@ -5,6 +5,42 @@ and source-description differences. No single factor explains every circuit.**
 The latest six loading controls and nine source controls all independently qualify.
 Original reference results remain 28/33; historical failures are not relabeled.
 
+## Concise synthesis-method differences
+
+- **Write-completion sharing:** Balsa shares completion circuitry across writes
+  to a variable; FlaxC generates it per write site. Multiple assignments can
+  therefore cost more in the tested FlaxC implementation.
+- **Completion-tree structure:** Balsa uses mixed two-/three-input joins;
+  FlaxC uses binary C-element trees. This changes gate counts and area in our
+  current cell mapping.
+- **Branch-selection storage:** FlaxC captures branch decisions in explicit
+  selector registers. After field-copy cleanup, the tested IIR and accumulator
+  retain four more logical storage bits than their Balsa implementations.
+- **Datapath construction:** FlaxC simplifies expression logic through AIGs;
+  Balsa uses handshake-component implementations of operators. Constant handling,
+  logic sharing and operator structure can differ; the overall physical effect
+  is not isolated by this observation alone.
+- **Input protocol:** Our Balsa interfaces request input data; FlaxC interfaces
+  accept pushed data and acknowledge it. These different hardware responsibilities
+  affect area. Testbench adapters equalize transactions, but the measured cores
+  do not have identical native interfaces.
+
+Two qualifications prevent attributing every difference to the synthesis method:
+
+- **Source choices also mattered:** unnecessary field copies inflated our
+  original FlaxC examples. Both compilers can retain explicit copies: a subsequent
+  Balsa compilation probe also retained extra eight-bit and two-bit Breeze
+  variables. That Balsa probe has not undergone physical measurement. Copy
+  propagation followed by dead-code/dead-store elimination is an optimization
+  opportunity, subject to value-stability and handshake/sequencing analysis.
+- **Arithmetic architectures remain unmatched:** iterative versus expanded
+  multiplication affects dot-product/calibration comparisons. This reflects our
+  supplied implementations, not a requirement that Balsa be bit serial.
+
+The completion and selector differences are directly traced in generated
+circuits. Their current measured costs are not guaranteed removable savings or
+a universal ranking of the languages.
+
 ## Strongest controlled results
 
 | Factor | Confirmed result | Interpretation |
