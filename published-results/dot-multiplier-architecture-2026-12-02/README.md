@@ -11,13 +11,17 @@ modeled power** than iterative bundled Balsa. Its reduced variable-interface and
 delay area is outweighed by additional arithmetic/control cells and loads.
 [Detailed interpretation and next steps](../../docs/DOT-MULTIPLIER-ARCHITECTURE.md#completed-physical-results-and-interpretation).
 
-| Flow | Multiplier | Logical variable bits | Active cells | Mapped area mm² | Routed cell area mm² | Modeled µW | Qualification |
-|---|---|---:|---:|---:|---:|---:|---|
-| balsa-bundled-data | iterative | 150 | 2418 | 0.68376 | 0.83536 | 342.73785 | PASS |
-| balsa-dual-rail | iterative | 150 | 9539 | 2.13968 | 2.68208 | 1199.82239 | PASS |
-| flaxc | native-multiply | 63 | 4108 | 1.11352 | 1.29160 | 515.79830 | PASS |
-| balsa-bundled-data | unrolled-multiply | 62 | 3131 | 0.83712 | 1.00712 | 387.18163 | PASS |
-| balsa-dual-rail | unrolled-multiply | — | — | — | — | — | PHYSICAL_FAILED |
+| Flow | Multiplier | Source code | Logical variable bits | Active cells | Mapped area mm² | Routed cell area mm² | Modeled µW | Qualification |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| balsa-bundled-data | iterative | [dot_stream.balsa](../../designs/dot4_stream/dot_stream.balsa) | 150 | 2418 | 0.68376 | 0.83536 | 342.73785 | PASS |
+| balsa-dual-rail | iterative | [dot_stream.balsa](../../designs/dot4_stream/dot_stream.balsa) | 150 | 9539 | 2.13968 | 2.68208 | 1199.82239 | PASS |
+| flaxc | native-multiply | [dot.flx](../../designs/dot4_stream/dot.flx) | 63 | 4108 | 1.11352 | 1.29160 | 515.79830 | PASS |
+| balsa-bundled-data | unrolled-multiply | [unrolled-multiply.balsa](../../designs/dot4_stream/variants/unrolled-multiply.balsa) | 62 | 3131 | 0.83712 | 1.00712 | 387.18163 | PASS |
+| balsa-dual-rail | unrolled-multiply | [unrolled-multiply.balsa](../../designs/dot4_stream/variants/unrolled-multiply.balsa) | — | — | — | — | — | PHYSICAL_FAILED |
+
+Balsa bundled and DR use the same source for each multiplier architecture;
+their encoding differs during netlisting. Source links do not imply physical
+qualification for the rejected expanded-DR implementation.
 
 ## Within-Balsa architecture changes
 

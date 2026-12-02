@@ -10,11 +10,11 @@ remain unchanged.
 
 ## Implementations
 
-| Profile | Multiplication architecture | Main source expression |
-|---|---|---|
-| Balsa preset | Eight runtime shift/add iterations per product | Call shared Multiply procedure, then accumulate product |
-| Balsa unrolled-multiply | Eight partial products plus seven 16-bit additions, expanded expression network | Accumulate expression-function Multiply(a,b) |
-| FlaxC preset | Compiler expands native multiply into partial products and ripple-carry addition chain | Accumulate u20(u16(a) * u16(b)) |
+| Profile | Source code | Multiplication architecture | Main source expression |
+|---|---|---|---|
+| Balsa preset | [dot_stream.balsa](../designs/dot4_stream/dot_stream.balsa) | Eight runtime shift/add iterations per product | Call shared Multiply procedure, then accumulate product |
+| Balsa unrolled-multiply | [unrolled-multiply.balsa](../designs/dot4_stream/variants/unrolled-multiply.balsa) | Eight partial products plus seven 16-bit additions, expanded expression network | Accumulate expression-function Multiply(a,b) |
+| FlaxC preset | [dot.flx](../designs/dot4_stream/dot.flx) | Compiler expands native multiply into partial products and ripple-carry addition chain | Accumulate u20(u16(a) * u16(b)) |
 
 All use four streamed unsigned-byte pairs per result and the existing 20-bit
 output. FlaxC does not instantiate four parallel multipliers for four lanes.
