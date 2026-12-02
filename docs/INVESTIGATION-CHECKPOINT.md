@@ -30,6 +30,23 @@ last raw `RUNNING_WORKLOAD` status as liveness.
 - Existing permission: same six controls, one low-priority native EDA job at a
   time, at most four cores. No larger sweep, default-policy change or merge yet.
 
+## New source-control evidence — 2 December
+
+Three FlaxC source variants compile under the same binary as fresh baselines:
+IIR direct fields 41→31 register bits; accumulator unused-b removal 72→64;
+accumulator direct fields 72→54. Both direct variants retain four generated
+selector bits. These are logical counts, not new functional or physical results.
+See [the source audit update](SOURCE-ARTIFACT-AUDIT.md).
+
+AFS/native-library startup is still slow; bounded loader and Xcelium-version
+probes timed out. No new native circuit job was launched. The nine matched
+physical controls are now approved up to eight cores, one job at a time (plan
+two cores); the original six reconciliation controls retain their four-core cap.
+Finish those controls first when startup recovers, then the matched-source batch.
+The sibling experimental checkout has the concrete sources, compiled-count
+report/manifest and `docs/source-copy-physical-plan.json`. Approval is recorded;
+do not ask again for either batch.
+
 ## Objective and present conclusion
 
 Separate physical differences caused by HLS methods from shared script artifacts,

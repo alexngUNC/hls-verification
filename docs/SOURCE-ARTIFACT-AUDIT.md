@@ -68,3 +68,29 @@ Some differences already exist before APR, but that places them in the combined
 inherent to a language. The earlier matched counter experiment demonstrates why
 this distinction matters. The remaining source controls should follow completion
 of the current full-reference rollout, preserving the teammate's compiler checkout.
+
+## 2 December: named variants compiled, physical attribution pending
+
+In the isolated `reconcile-final-loads` branch, fresh original-source compiles
+and three named variants use the same compiler binary and full oracle fixtures:
+
+| FlaxC control | Register bits, original → variant | Abstract primitives, original → variant |
+|---|---:|---:|
+| IIR direct command fields | 41 → 31 | 629 → 549 |
+| Accumulator remove unread b write only | 72 → 64 | 836 → 775 |
+| Accumulator direct command fields | 72 → 54 | 836 → 695 |
+
+All corresponding datapath AIG AND-node counts remain unchanged (75 IIR / 72
+accumulator). Generated netlists retain four `_s0` selector bits; the accumulator
+retains its eight-bit self-update snapshot. Against existing Balsa logical counts
+27 / 50, the normalized FlaxC counts 31 / 54 leave four selector bits each.
+This isolates a logical-storage-count source effect, **not verified physical
+area/power savings**. The new variants have not been simulated: AFS tool startup
+is still slow, including a timed-out Xcelium version query. Original preset
+verification does not verify a variant.
+
+The user approved nine matched physical controls up to eight cores; plan one
+native job at a time and two cores for these small cases. The six reconciliation
+controls qualify first once tool startup recovers. Use matched new-policy preset
+baselines, not old-policy parents, to isolate source effects. No compiler was edited.
+[Protocol and compiled evidence on the experimental branch](https://github.com/alexngUNC/hls-verification/blob/reconcile-final-loads/docs/SOURCE-COPY-CONTROLS.md).
