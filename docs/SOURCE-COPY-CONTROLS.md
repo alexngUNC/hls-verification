@@ -96,8 +96,8 @@ The finite runner uses the existing demo and covered-workload commands. It
 freezes sources/helpers and preserves failed cases; the independent collector
 explicitly checks authorized source overrides without weakening the preset-only
 reference collector. The launcher supports both worker types with the same
-host PID/lease checks. Five software tests cover grouping/source collisions and
-collection manifest binding; native qualification of this new runner is pending.
+host PID/lease checks. Seven software tests cover grouping/source collisions,
+collection manifest binding and publication safety; native qualification of this new runner is pending.
 
 After the approved reconciliation controls qualify:
 
@@ -117,3 +117,21 @@ python3 flow/source_copy_collect.py docs/source-copy-physical-plan.json \
 No circuit-specific physical repair is added. Native jobs remain sequential,
 using two cores for these cases; eight is the authorized ceiling, not a request
 to consume eight. Do not edit frozen helpers while a study is running.
+
+
+The collector also requires and hashes the native `elaboration-instances.tsv`
+inventory. Its cell count/histogram/Liberty area precede timing constraints and
+APR; routed functional cells, dedicated loads and modeled power are recorded
+separately. A read-only integration probe accepts an existing qualified native
+baseline and rejects it when presented with a different source override. These
+checks do not claim a new native simulation for any source variant.
+
+Publish a completed, independently validated source collection:
+
+```bash
+python3 flow/source_copy_publish.py runs/source-copy-physical-collection-20261202 \
+  --output published-results/source-copy-physical-2026-12-02
+```
+
+Profiles are keyed separately. Duplicate profiles and primary numbers on failed
+rows are rejected rather than silently overwriting or publishing misleading CSVs.

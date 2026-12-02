@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independently qualify explicit source variants without weakening preset gates."""
 import argparse
+from collections import Counter
 import csv
 import hashlib
 import json
@@ -90,15 +91,21 @@ def collect(plan_path,study):
         if inventory(work/'physical-inventory.tsv')!=inventory(run/'power/physical-inventory.tsv'):raise ValueError('Named inventory changed')
         attribution=audit(run,lib,work.name)
         if attribution!=json.loads((work/'load-leakage.json').read_text()):raise ValueError('Known-load-state attribution changed')
+        pre=run/'out/elaboration-instances.tsv'
+        with pre.open() as stream:initial=list(csv.DictReader(stream,delimiter='\t'))
+        if len({r['instance'] for r in initial})!=len(initial):raise ValueError('Duplicate elaborated instance')
         receipt=ROOT/original['workload_report_relative']
         if sha(receipt)!=original['workload_report_sha256']:raise ValueError('Workload receipt changed')
         w=json.loads(receipt.read_text())
         if w['vectors_sha256']!=sha(fixture) or len(w['results'])!=1 or w['results'][0]['hashes']['power_evidence']!=sha(work/'evidence.json'):raise ValueError('Workload receipt bound to another estimate')
         row.update(measured,status=GOOD,power_uw=values['total_w']*1e6,dynamic_power_uw=values['dynamic_w']*1e6,
+                   mapped_before_constraints_cells=len(initial),
+                   mapped_before_constraints_area_mm2=sum(areas[r['cell']] for r in initial)/1e6,
+                   mapped_before_constraints_histogram=dict(Counter(r['cell'] for r in initial)),
                    leakage_power_uw=values['leakage_w']*1e6,dedicated_load_leakage_uw=attribution['load_leakage_uw'],
                    full_transactions_per_corner=len(json.loads((run/'vectors.json').read_text())),activity_coverage=coverage,
                    source_sha256=sha(source),run_relative=str(run.relative_to(ROOT)),
-                   hashes={'configuration':sha(run/'configuration.json'),'power':sha(work/'evidence.json'),
+                   hashes={'configuration':sha(run/'configuration.json'),'power':sha(work/'evidence.json'),'elaboration_inventory':sha(pre),
                            'workload_receipt':sha(receipt),'full_vectors':pair[0],'activity_vectors':pair[1]})
         rows.append(row)
     return {'scope':'Explicit source controls; finite three-corner replay with clamping; modeled power, not physical signoff',

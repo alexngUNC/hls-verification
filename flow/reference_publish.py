@@ -26,7 +26,8 @@ SOURCE_NOTES={
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('collection',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('collection',type=Path);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--title',default='Corrected-flow physical reference');a=p.parse_args()
     if a.output.exists():p.error('Preserve earlier publications')
     data=json.loads((a.collection/'results.json').read_text())
     def clean(value):
@@ -50,10 +51,11 @@ def main():
     passed=sum(r['status']==GOOD for r in rows);names=list(dict.fromkeys(r['design'] for r in rows));by={(r['design'],r['backend']):r for r in rows}
     pending=sum(r['status'] not in (GOOD,'PHYSICAL_FAILED','POWER_WORKLOAD_FAILED') for r in rows)
     progress=('Progress snapshot: '+str(pending)+' rows are still pending/unqualified; the live queue may be further ahead.' if pending else 'The run has completed; rejected rows, if any, remain excluded from primary metrics.')
-    text=['# Corrected-flow physical reference','',f'**{passed}/{len(rows)} rows qualified.** Historical reference tables remain unchanged.', '', progress,
+    load_description={'rebuild-final':'reconstructed final dummy loads','reconcile-final':'reconciled final dummy loads (retaining exact matches)','incremental':'incremental dummy loads'}[data['policies']['load_policy']]
+    text=['# '+a.title,'',f'**{passed}/{len(rows)} rows qualified.** Historical reference tables remain unchanged.', '', progress,
         '', '[CSV](results.csv) · [Evidence/provenance JSON](results.json) · [Rollout protocol](../../docs/REFERENCE-V2-ROLLOUT.md)',
         '', 'PASS requires the full independent functional fixture at all three routed corners, native electrical/geometry checks, retained cut-input SDF arcs, checked explicit nominal activity/power, identical cross-flow stimuli and known dummy-load input states during measurement. Finite tests are not formal proof.',
-        '', 'Policies: explicit feedback cuts, reconstructed final dummy loads, ungrouped placement. Preset sources are unchanged. Initial utilization is 50%, except 45% for all counter flows. Small physical jobs used two cores; larger jobs used four, sequentially at low priority.',
+        '', 'Policies: explicit feedback cuts, '+load_description+', ungrouped placement. Preset sources are unchanged. Initial utilization is 50%, except 45% for all counter flows. Small physical jobs used two cores; larger jobs used four, sequentially at low priority.',
         '', 'Power uses 64 measured operations after explicit warmup, nominal 1.50 V / 25 C library/RC models, synthetic serial request/ack stimulus, 1,750 ns supplier response and 100,000 ns output hold. Branch/operation coverage is reported, not representative application activity. Negative-delay clamping remains accepted; analog, bending, full timing-model, peak-power, antenna and Calibre signoff are not claimed.',
         '', 'FlaxC uses its DR evaluation style with a documented internal-settling assumption. Balsa dual-rail templates use different indication structures. The DR label alone does not establish equivalent delay-insensitivity or bending robustness.',
         '', 'The historical reference mixed densities, hierarchy guides and older activity selection. Changes from that table combine several controls; they are not isolated loading-policy savings. Source multiplier architectures also differ. Do not present this as an intrinsic ranking of languages.',
