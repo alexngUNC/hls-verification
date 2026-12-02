@@ -1,6 +1,6 @@
 {
   "scope": "Experimental reconciliation controls: same sources/constraints/density/final desired load multisets; native qualification pending",
-  "resource_approval": "PENDING additional-batch approval; never launch based on the earlier reference-rollout approval",
+  "resource_approval": "User approved six pingpong/GCD controls on 2026-12-01: low priority, one native EDA job at a time, at most four logical cores",
   "policies": {
     "feedback_policy": "explicit-cuts",
     "placement_policy": "ungrouped",

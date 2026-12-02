@@ -80,7 +80,7 @@ checkout owns the currently approved cohort. Never run native jobs concurrently.
 The original reference cohort is complete: 28 accepted, five native geometry/
 connectivity rejections. The next six-case plan is
 [reconciliation-controls-plan.json](reconciliation-controls-plan.json). Its
-additional resource approval is pending. No experiment has been launched.
+additional resource approval was granted on 1 December. No experiment has been launched.
 
 Additional receipt regressions reject unexpected loads, incomplete planning
 bindings, duplicate restored loads and repeated corner files. All native

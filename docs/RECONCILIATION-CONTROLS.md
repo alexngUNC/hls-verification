@@ -14,7 +14,7 @@ unchanged; retaining sites reduces avoidable deletion/reinsertion.
   consumed outputs, wrong load types and zero additions.
 - Tcl files are syntactically complete; legacy and zero-addition guards were
   exercised using ordinary Tcl. This does not validate Cadence DB APIs.
-- Additional compute approval is pending. No new native experiment has run.
+- The user approved these six controls on 1 December: up to four logical cores, one low-priority native job at a time. No new native experiment has run yet.
 
 ## Six-case plan
 
