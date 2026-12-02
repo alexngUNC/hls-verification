@@ -11,7 +11,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'flow/common/scripts'))
-from reconcile_loads import check_receipt,completion,verify_final,write_rows,read_rows
+from reconcile_loads import check_receipt,completion,verify_final,write_rows,read_rows,plan_native
 
 
 class NativeReceiptTests(unittest.TestCase):
@@ -90,6 +90,22 @@ class NativeReceiptTests(unittest.TestCase):
         verify_final(self.out,'TOP');(self.run/'power').mkdir()
         write_rows(self.run/'power/physical-inventory.tsv',[],['instance','cell','area_um2'])
         with self.assertRaisesRegex(ValueError,'Restored physical loads'):check_receipt(self.run)
+        loads=[dict(instance=r['instance'],cell=r['cell'],area_um2='1') for r in self.plan['final_loads']]
+        write_rows(self.run/'power/physical-inventory.tsv',loads,['instance','cell','area_um2']);check_receipt(self.run)
+        write_rows(self.run/'power/physical-inventory.tsv',loads+[loads[0]],['instance','cell','area_um2'])
+        with self.assertRaisesRegex(ValueError,'Duplicate restored'):check_receipt(self.run)
+
+    def test_unexpected_load_and_incomplete_plan_binding_rejected(self):
+        self.final.extend([dict(instance='FLX_MINLOAD_reconcile_unexpected',cell='INV_X1',pin=pin,net=net) for pin,net in [('A','n'),('Y','')]])
+        self.save_final()
+        with self.assertRaisesRegex(ValueError,'Owned load set'):verify_final(self.out,'TOP')
+        self.final=self.final[:-2];self.save_final()
+        path=self.work/'plan.json';data=json.loads(path.read_text());data['hashes'].pop(next(iter(data['hashes'])));path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'Incomplete reconciliation input'):verify_final(self.out,'TOP')
+
+    def test_planning_requires_distinct_corner_files(self):
+        with self.assertRaisesRegex(ValueError,'three distinct'):
+            plan_native(self.out,[self.libs[0]]*3,'BUF',.02)
 
     def test_zero_addition_plan_and_proof(self):
         self.old[1]['cell']='INV_X1'

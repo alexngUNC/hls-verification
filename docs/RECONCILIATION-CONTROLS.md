@@ -8,8 +8,8 @@ unchanged; retaining sites reduces avoidable deletion/reinsertion.
 
 ## Ready for a controlled test, not yet qualified
 
-- 65 public-flow and 18 common software tests pass.
-- Six new synthetic-view tests cover full plan/receipt generation, stale exports,
+- 67 public-flow and 18 common software tests pass.
+- Eight new synthetic-view tests cover full plan/receipt generation, stale exports,
   incomplete bindings/markers, wrong counts/inventory, functional wiring/ports,
   consumed outputs, wrong load types and zero additions.
 - Tcl files are syntactically complete; legacy and zero-addition guards were
@@ -51,3 +51,7 @@ routing at the reported markers. The Balsa ALU and cubic DR already had router
 violations before reconstruction; this policy is not assumed to fix those.
 FlaxC cubic's rejection is two dangling-wire warnings, not a reported open;
 it needs its own general route-cleanup diagnosis, with no warning waiver.
+
+Additional receipt regressions reject unexpected loads, incomplete planning
+bindings, duplicate restored loads and repeated corner files. All native
+qualification remains pending; no additional EDA job has been launched.

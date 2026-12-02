@@ -1,8 +1,8 @@
 # Load reconciliation branch checkpoint — 1 December 2026
 
 **Work in progress. Native integration has not run in Innovus or Xcelium.**
-Software tests pass: 65 public-flow plus 18 common tests (83 total), including
-six dedicated native-plan/receipt tests with synthetic views. Tcl completeness
+Software tests pass: 67 public-flow plus 18 common tests (85 total), including
+eight dedicated native-plan/receipt tests with synthetic views. Tcl completeness
 and the zero-addition/legacy placement guards were checked without EDA. Real
 Innovus command execution and Xcelium qualification remain unverified. Do not describe this branch as a verified
 physical repair.
@@ -45,7 +45,7 @@ engineering, with no HLS/compiler change or hard-coded target-net repair.
 1. Dedicated tests now check native-plan file generation, stale/missing proof,
    wrong counts/restored inventory, changed non-load wiring/ports, consumed
    outputs, wrong load types and zero additions. They exposed and fixed acceptance
-   of incorrect cached action counts. These are software tests, not a native pass.
+   of incorrect cached action counts. These are software tests, not a native pass. The cached-count weakness existed only in this unqualified candidate; no published physical result used it.
 2. Check the Tcl command/API path and zero-addition path. No native tool has run
    this code. Review the complete diff against the original branch before launch.
 3. Finish and independently collect the original immutable cohort in its original
@@ -81,3 +81,7 @@ The original reference cohort is complete: 28 accepted, five native geometry/
 connectivity rejections. The next six-case plan is
 [reconciliation-controls-plan.json](reconciliation-controls-plan.json). Its
 additional resource approval is pending. No experiment has been launched.
+
+Additional receipt regressions reject unexpected loads, incomplete planning
+bindings, duplicate restored loads and repeated corner files. All native
+qualification remains pending; no additional EDA job has been launched.

@@ -128,6 +128,9 @@ def completion(plan):
 
 
 def plan_native(root,library_paths,driver,external_load):
+    library_paths=[Path(p).resolve() for p in library_paths]
+    if len(library_paths)!=3 or len(set(library_paths))!=3:
+        raise ValueError('Require three distinct corner views')
     root=root.resolve();base=root/'load-policy';work=base/'reconcile';before=work/'before';post=base/'postroute'
     post.mkdir(parents=True,exist_ok=True)
     manifest=base/'import/load-plan.tsv';pins=before/'physical-pins.tsv';ports=before/'primary-ports.tsv'
@@ -222,7 +225,9 @@ def check_receipt(run):
     verify_hashes(evidence['hashes'])
     inventory=Path(run)/'power/physical-inventory.tsv'
     if inventory.exists():
-        actual={r['instance']:r['cell'] for r in read_rows(inventory) if r['instance'].rsplit('/',1)[-1].startswith('FLX_MINLOAD_')}
+        loads=[r for r in read_rows(inventory) if r['instance'].rsplit('/',1)[-1].startswith('FLX_MINLOAD_')]
+        actual={r['instance']:r['cell'] for r in loads}
+        if len(actual)!=len(loads):raise ValueError('Duplicate restored physical load')
         wanted={r['instance']:r['cell'] for r in json.loads((root/'load-policy/postroute/load-plan.json').read_text())['loads']}
         if actual!=wanted:raise ValueError('Restored physical loads differ from reconciliation plan')
     return evidence
