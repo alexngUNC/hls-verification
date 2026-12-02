@@ -1,6 +1,6 @@
 # Why the physical results differ: concise summary
 
-**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. The original reference driver has stopped. Additional reconciliation controls are approved and running separately; that candidate has no accepted native result yet.
+**Completed corrected reference:** [28 qualified / five physical rejections](../published-results/reference-v2-2026-12-01/README.md), all 33 attempts finished. The original reference driver has stopped. Separate reconciliation controls now include three qualified first-attempt rows; the schema-2 rerun has full three-corner pingpong replay in all flows and one independently qualified covered-power row. Native execution is stopped after an AFS OS-helper startup timeout. See the [current checkpoint](INVESTIGATION-CHECKPOINT.md) for scope and retry instructions.
 
 We have traced differences to source architecture, generated circuit templates,
 and synthesis/APR behavior. The [per-circuit analysis](REFERENCE-ANALYSIS.md)

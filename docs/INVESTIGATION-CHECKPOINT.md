@@ -3,29 +3,32 @@
 **Current resume state:** the original cohort finished: **28 qualified / five physical rejections**, no pending reference rows. [Final results](../published-results/reference-v2-2026-12-01/README.md).
 The [pause checkpoint](PAUSE-CHECKPOINT-2026-12-01.md) is historical. Experimental reconciliation remains separate: its first six controls finished with three qualified and three experimental-checker rejections. See the current pause update below.
 
-## Current pause — first reconciliation controls finished
+## Current state — 2 December, AFS startup interruption
 
-**Stopped at the user's request; host driver is dead and shared native lease idle.**
-No fresh schema-2 EDA run has launched. Earlier progress entries below are historical.
+**No study driver or EDA job is running.** The approved six-control schema-2
+rerun was interrupted by a native OS-helper startup timeout; do not trust the
+last raw `RUNNING_WORKLOAD` status as liveness.
 
 - Original reference remains **28/33 qualified**, five physical rejections.
-- Separate `reconcile-final-loads` branch: pingpong Balsa DR/FlaxC and GCD FlaxC
-  fully qualify (three-corner expected outputs, physical checks and covered power).
-- Pingpong bundled and GCD bundled/Balsa DR stopped at an experimental checker
-  false positive: native net labels changed without changing functional wiring.
-  All six native physical/electrical reports are clean; the three stopped runs
-  still lack routed replay/power and remain rejected in archived results.
-- Both earlier GCD dual-rail shorts are absent in the new native reports. This
-  is encouraging evidence for shared load-placement improvements, not proof of
-  identical starting layout or one specific command causing the old shorts.
-- Generic schema-2 checker now compares typed endpoint groups and verifies load
-  destinations; 94 software tests pass. Native schema-2 qualification is pending.
-  No Balsa/FlaxC compiler or teammate source changes were made.
-- Resume from `hls-verification-flow-control/docs/RECONCILIATION-WIP.md` in the
-  sibling checkout. It contains exact commands for the fresh approved six-case
-  rerun, independent collection, parent comparison and separate publication.
-  Existing limit: one low-priority native job at a time, at most four cores.
-  Preserve original failures; no larger sweep or merge before control qualification.
+- Separate experimental checkout: schema-2 native graph/load, physical checks
+  and full routed pingpong replay pass in **all three flows**, 288 transactions
+  at each of three corners. Bundled covered power also independently qualifies:
+  0.15832 mm² / 441 cells / 107.72496 µW, effectively unchanged from its parent.
+- Balsa DR named power reached its 600-second watchdog while its decompression/
+  OS-identification helper made slow AFS library-path lookups. Other new covered
+  power/GCD work was held. No circuit/PDK/model change or timeout extension.
+- Bounded OS-only diagnostics and a short loader trace localize a startup delay.
+  The Cadence installation is on AFS; module initialization also waited in AFS.
+  High concurrent load was observed, but it does not establish who caused it or
+  an incompatible library. Keep the failed power output and old statuses.
+- Resume from the sibling checkout's `docs/NATIVE-STARTUP-STALL-2026-12-02.md`
+  and `docs/RECONCILIATION-WIP.md`. A fresh-label retry plan reuses completed
+  physical runs after responsiveness returns; independent collection is required.
+- Attempt 1 remains three qualified/three checker stops; its GCD FlaxC fully
+  passes and both new native GCD DR reports are short-free. These are separate
+  results, not schema-2 completion claims. No compiler source was modified.
+- Existing permission: same six controls, one low-priority native EDA job at a
+  time, at most four cores. No larger sweep, default-policy change or merge yet.
 
 ## Objective and present conclusion
 
