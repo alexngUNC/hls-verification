@@ -18,6 +18,10 @@ communicating modules. Eleven presets are included. Compiler sources are pinned
 Git submodules; installed tools, PDKs, local configuration and generated results
 are excluded from Git.
 
+New to the flow? [How verification works](docs/HOW-VERIFICATION-WORKS.md)
+explains the golden results, testbench handshakes, Balsa/FlaxC differences,
+structural versus routed testing, and the limits of a PASS.
+
 ## Quick start
 
 You need Linux, Python 3.11+, Git, licensed Xcelium, and either installed matching

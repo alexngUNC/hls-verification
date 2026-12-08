@@ -1,5 +1,9 @@
 # Showing a handshake
 
+For the full context, see [how functional verification works](HOW-VERIFICATION-WORKS.md):
+what the bench drives, how expected outputs are checked, and why Balsa/FlaxC
+native handshakes differ.
+
 Run a small preset with actual signal capture:
 
 ```bash
