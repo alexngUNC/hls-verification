@@ -209,6 +209,11 @@ a DRC-clean layout alone does not prove that it computes the right function.
 Here the packaged physical checks are the native flow's checks, not a blanket
 claim of Calibre LVS/DRC or complete tapeout signoff for every published row.
 
+For observations extracted from the saved simulations, see the
+[eight-circuit modeled response-time tables](../published-results/response-times-2026-12-08/README.md).
+They measure transaction start to output-valid, including environment/protocol
+waits, rather than isolated gate delay or qualified hardware performance.
+
 ## 8. Power activity is another checked replay, not the full correctness suite
 
 For the reported controlled comparisons, a separate declared synthetic workload

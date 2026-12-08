@@ -21,6 +21,8 @@ are excluded from Git.
 New to the flow? [How verification works](docs/HOW-VERIFICATION-WORKS.md)
 explains the golden results, testbench handshakes, Balsa/FlaxC differences,
 structural versus routed testing, and the limits of a PASS.
+The [eight-circuit response-time tables](published-results/response-times-2026-12-08/README.md)
+summarize saved routed timing observations, with explicit environment/model limits.
 
 ## Quick start
 
