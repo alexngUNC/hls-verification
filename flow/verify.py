@@ -139,16 +139,20 @@ def adapter(design, backend, top):
     return '\n'.join(text + ['endmodule']) + '\n'
 
 
-def bench(design, count, stage, sdf, selection, vcd, activity, input_setup_ns=2, activity_warmup=2):
+def bench(design, count, stage, sdf, selection, vcd, activity, input_setup_ns=2, activity_warmup=2,
+          receiver_hold_ns=None, transaction_period_ns=0):
     ports = design['inputs']; iw = sum(p['width'] for p in ports); ow = design['output']['width']; n = len(ports)
     beats=design.get('beats_per_result',1)
     supplier, receiver = (1750, 100000) if stage == 'route' else (10, 20)
+    prompt = receiver_hold_ns is not None
+    if prompt: receiver = receiver_hold_ns
     lines = ['`timescale 1ns/1ps', 'module tb;', f'reg rst=1,start=0; reg [{n-1}:0] ia=0; reg oa=0;',
              f'reg [{iw-1}:0] id=0; wire [{n-1}:0] ir; wire orq; wire [{ow-1}:0] od;',
              f'reg [{iw*beats+ow-1}:0] vectors[0:{count-1}]; integer i; integer outputs=0;',
              f'reg [{ow-1}:0] held,accepted_word; reg holding=0;',
              'realtime operation_start, valid_time, activity_start;',
              'DUT dut(rst,start,ir,ia,id,orq,oa,od);']
+    if transaction_period_ns:lines += ['realtime transaction_epoch;']
     if beats>1:lines += ['integer beat;']
     if sdf:
         lines += ['initial $sdf_annotate('+json.dumps(str(sdf))+',dut.raw,"","annotation.log","'+selection+'");']
@@ -170,10 +174,12 @@ def bench(design, count, stage, sdf, selection, vcd, activity, input_setup_ns=2,
               'always @(od) begin #1ps; if(holding && orq===1 && od!==held) $fatal(1,"FAIL: output changed while valid"); end',
               'initial begin', f' $readmemh("vectors.hex",vectors,0,{count-1});',
               ' #200000ns; rst=0; #50000ns; start=1; activity_start=$realtime;']
+    if transaction_period_ns:lines += [' transaction_epoch=$realtime;']
     lines += [f' for(i=0;i<{count};i++) begin']
     if vcd:
         lines += [f'  if(i=={activity_warmup}) begin activity_start=$realtime; $dumpfile({json.dumps(str(vcd))}); $dumpvars(0,dut.raw); end']
     lines += ['  operation_start=$realtime;']
+    if prompt: lines += ['  fork', '   begin']
     if beats>1:lines += [f'  for(beat=0;beat<{beats};beat++) begin']
     lines += ['  fork']
     offset = ow
@@ -182,12 +188,20 @@ def bench(design, count, stage, sdf, selection, vcd, activity, input_setup_ns=2,
         lines += [f'   send{index}(vectors[i][{position} +: {port["width"]}]);']; offset += port['width']
     lines += ['  join']
     if beats>1:lines += ['  end']
+    if prompt: lines += ['   end', '   begin']
     lines += [f'  req({n},1); #{receiver}ns;',
               f'  if(od!==vectors[i][{ow-1}:0]) $fatal(1,"FAIL: output mismatch transaction %0d actual=%0d expected=%0d",i+1,od,vectors[i][{ow-1}:0]);',
               f'  accepted_word=od; oa=1; req({n},0); #2ns; oa=0; #1ns;',
+              *(['   end', '  join'] if prompt else []),
               '  $display("CHECK %0d %0d",i+1,accepted_word);',
-              '  $display("EVENT %0d %.3f %.3f %.3f",i+1,operation_start,valid_time,$realtime);',
-              ' end', f' if(outputs!={count}) $fatal(1,"FAIL: extra/missing output count");',
+              '  $display("EVENT %0d %.3f %.3f %.3f",i+1,operation_start,valid_time,$realtime);']
+    if prompt:
+        lines += ['  '+ ' '.join('req('+str(j)+',1);' for j in range(n))]
+        lines += ['  $display("READY %0d %.3f",i+1,$realtime);']
+    if transaction_period_ns:
+        lines += [f'  if($realtime-operation_start>{transaction_period_ns}) $fatal(1,"FAIL: transaction period overrun at %0d",i+1);',
+                  f'  #(transaction_epoch+(i+1)*{transaction_period_ns}-$realtime);']
+    lines += [' end', f' if(outputs!={count}) $fatal(1,"FAIL: extra/missing output count");',
               ' '+ ' '.join('req('+str(j)+',1);' for j in range(n)),
               ' $display("ACTIVITY_WINDOW_NS %.3f %.3f",activity_start,$realtime);',
               f' $display("PASS: shared verification checked {count} transactions");', ' #100ns; $finish;', 'end',
@@ -206,6 +220,8 @@ def main():
     p.add_argument('--label', default='')
     p.add_argument('--activity-vectors',type=Path,help='Explicit ordered, independently checked activity rows; requires a fresh label')
     p.add_argument('--activity-warmup',type=int,default=2)
+    p.add_argument('--receiver-hold-ns',type=int,help='Concurrent receiver; acknowledge this many ns after output valid (default preserves legacy bench)')
+    p.add_argument('--transaction-period-ns',type=int,default=0,help='Fixed start-to-start period including final idle interval; fail on overrun')
     p.add_argument('--trace', action='store_true', help='Diagnostic waveform; cannot qualify measurements')
     p.add_argument('--no-sdf', action='store_true', help='Diagnostic routed-netlist replay only; never measurement qualification')
     p.add_argument('--input-setup-ns', type=int, default=2, help='Diagnostic data-before-ack lead probe')
@@ -213,6 +229,8 @@ def main():
     diagnostic = a.trace or a.no_sdf or a.input_setup_ns != 2
     if diagnostic and (a.stage != 'route' or not a.label or a.activity):p.error('Diagnostic probes require route, an explicit label and no activity')
     if a.input_setup_ns < 1:p.error('Input setup must be positive')
+    if a.receiver_hold_ns is not None and (a.receiver_hold_ns<1 or not a.label):p.error('Receiver workload requires a positive hold and fresh label')
+    if a.transaction_period_ns<0 or (a.transaction_period_ns and a.receiver_hold_ns is None):p.error('Fixed period requires the concurrent receiver workload')
     if a.label and not re.fullmatch(r'[A-Za-z0-9_-]+',a.label):p.error('Invalid label')
     if not 4 <= a.activity_count <= 256:p.error('Activity count must be 4 through 256')
     if (a.activity_vectors or a.activity_warmup!=2) and (not a.activity or not a.label):p.error('Custom activity requires --activity and a fresh --label')
@@ -245,7 +263,8 @@ def main():
     (work/'adapter.sv').write_text(adapter(design,backend,top))
     vcd=work/'activity.vcd' if a.activity else None
     selection='MINIMUM' if a.corner=='fast' else 'MAXIMUM'
-    bench_text=bench(design,len(pairs),a.stage,sdf,selection,vcd,a.activity,a.input_setup_ns,a.activity_warmup)
+    bench_text=bench(design,len(pairs),a.stage,sdf,selection,vcd,a.activity,a.input_setup_ns,a.activity_warmup,
+                     a.receiver_hold_ns,a.transaction_period_ns)
     if a.waves:
         bench_text=bench_text.replace('module tb;', 'module tb;\ninitial begin $dumpfile("waveforms.vcd"); $dumpvars(0,tb); end')
     if a.trace:bench_text=bench_text.replace('module tb;', 'module tb;\ninitial begin $dumpfile("diagnostic.vcd"); $dumpvars(0,dut.raw); end')
@@ -277,6 +296,8 @@ def main():
     window=re.search(r'ACTIVITY_WINDOW_NS ([\d.]+) ([\d.]+)',log)
     evidence={'status':'PASS' if passed else 'FAIL','scope':'FUNCTIONAL_REPLAY_WITH_CLAMPING_ASSUMED_ACCEPTABLE_NOT_TIMING_MODEL_QUALIFICATION',
               'diagnostic_only':diagnostic,'input_setup_ns':a.input_setup_ns,'sdf_enabled':sdf is not None,
+              'receiver_hold_ns':a.receiver_hold_ns if a.receiver_hold_ns is not None else (100000 if a.stage=='route' else 20),
+              'concurrent_receiver':a.receiver_hold_ns is not None,'transaction_period_ns':a.transaction_period_ns,
               'stage':a.stage,'corner':a.corner if a.stage=='route' else None,'transactions':len(pairs),'actual':actual,'expected':expected,
               'exit_code':code,'path_annotation_percent':coverage,'available_timing_checks':tcheck_count,
               'timing_check_annotation_percent':tcheck_coverage,'timing_violations':violations,
