@@ -6,7 +6,7 @@
 
 [How functional verification works](../../docs/HOW-VERIFICATION-WORKS.md) explains the oracle, testbench, native handshakes and PASS criteria.
 
-[Eight-circuit modeled response times](../response-times-2026-12-08/README.md) summarize saved routed simulations; these include environment/protocol waits and are not qualified hardware speed measurements.
+[Eight-circuit modeled response times](../response-times-2026-12-08/README.md) summarize saved routed simulations of the original preset sources, including copied-field FlaxC IIR/accumulator. They do not describe the newly selected copy-free variants; they include environment/protocol waits and are not qualified hardware speed measurements.
 
 [Two-minute presentation guide and detailed explanations](../../docs/PRESENTING-AREA-POWER-RESPONSE.md) consolidate the principal causes of the area, power and response-time differences.
 
@@ -14,13 +14,15 @@ Each measurement cell below is **active area mm² / modeled µW / active cell co
 
 **✓ Investigated** means traced component costs or a controlled physical experiment helps explain differences. It does not mean the entire gap is causally explained or an optimization saving proved. **Partial** means initial source/inventory observations or flow qualification, with synthesis-method attribution still incomplete.
 
-Balsa bundled and Balsa DR use the same Balsa source per profile; their encodings are selected during netlisting. Source links below identify the compared presets; variant links appear separately.
+Balsa bundled and Balsa DR use the same Balsa source; their encodings are selected during netlisting. Main FlaxC IIR/accumulator rows use the verified **direct-fields (copy-free)** variants; all other main rows retain their presets. Source links identify the exact selected implementations.
+
+[Original all-preset table, data and figures](../original-presets-2026-12-02/README.md) preserve the previous comparison. Original copied-field rows also appear below. This source normalization removes a known authoring confound; arithmetic architecture and indication assumptions still differ.
 
 | Circuit | Sources | Balsa bundled | Balsa DR | FlaxC DR | Difference investigation |
 |---|---|---:|---:|---:|---|
 | threshold8 | [Balsa](../../designs/threshold8/threshold8.balsa) / [FlaxC](../../designs/threshold8/threshold8.flx) | 0.15992 / 72.65 / 501 | 0.39688 / 165.56 / 1,399 | 0.31264 / 118.02 / 1,070 | Partial |
-| iir8 | [Balsa](../../designs/iir8/iir8.balsa) / [FlaxC](../../designs/iir8/iir8.flx) | 0.15928 / 88.07 / 496 | 0.40440 / 179.78 / 1,443 | 0.47152 / 184.54 / 1,608 | ✓ Investigated |
-| accumulator8 | [Balsa](../../designs/accumulator8/accumulator8.balsa) / [FlaxC](../../designs/accumulator8/accumulator8.flx) | 0.20344 / 128.51 / 595 | 0.48424 / 216.45 / 1,758 | 0.66016 / 266.20 / 2,296 | ✓ Investigated |
+| iir8 | [Balsa](../../designs/iir8/iir8.balsa) / [FlaxC](../../designs/iir8/variants/direct-fields.flx) | 0.15928 / 88.07 / 496 | 0.40440 / 179.78 / 1,443 | 0.41456 / 162.00 / 1,402 | ✓ Investigated |
+| accumulator8 | [Balsa](../../designs/accumulator8/accumulator8.balsa) / [FlaxC](../../designs/accumulator8/variants/direct-fields.flx) | 0.20344 / 128.51 / 595 | 0.48424 / 216.45 / 1,758 | 0.56048 / 224.32 / 1,935 | ✓ Investigated |
 | count10b | [Balsa](../../designs/count10b/count10b.balsa) / [FlaxC](../../designs/count10b/count10b.flx) | 0.13592 / 51.72 / 479 | 0.23744 / 95.51 / 856 | 0.30664 / 117.85 / 1,059 | ✓ Investigated |
 | pingpong | [Balsa](../../designs/pingpong/pingpong.balsa) / [FlaxC](../../designs/pingpong/pingpong.flx) | 0.15832 / 107.72 / 441 | 0.28784 / 118.10 / 1,035 | 0.27944 / 103.82 / 980 | ✓ Investigated |
 | decision_tree8 | [Balsa](../../designs/decision_tree8/decision_tree8.balsa) / [FlaxC](../../designs/decision_tree8/decision_tree8.flx) | 0.38872 / 155.49 / 1,280 | 1.35584 / 582.96 / 4,692 | 0.42304 / 163.74 / 1,495 | ✓ Investigated |
@@ -42,7 +44,7 @@ These describe the tested compiler versions and cell mappings. Circuit labels di
 
 Two qualifications:
 
-- **Source-copy optimization — IIR and accumulator.** Both compilers can retain explicit copies; only FlaxC's removal savings have been physically measured. This is an optimization opportunity, not an established disadvantage unique to one compiler. [Qualified source-control evidence](../../docs/SOURCE-ARTIFACT-AUDIT.md#qualified-iir-source-effect); [Balsa compilation-probe qualification](../../docs/PHYSICAL-DIFFERENCES-SUMMARY.md#concise-synthesis-method-differences).
+- **Source-copy optimization — IIR and accumulator.** Copy-free FlaxC results and original results are both retained; the selected source profiles are stated above. Both compilers can retain explicit copies; only FlaxC's removal savings have been physically measured. This is an optimization opportunity, not an established disadvantage unique to one compiler. [Qualified source-control evidence](../../docs/SOURCE-ARTIFACT-AUDIT.md#qualified-iir-source-effect); [Balsa compilation-probe qualification](../../docs/PHYSICAL-DIFFERENCES-SUMMARY.md#concise-synthesis-method-differences).
 - **APR policies and cell mapping — all circuits.** Treat them as declared implementation conditions. Pingpong isolates major flow artifacts, and pingpong/GCD loading controls test reconciliation; neither all current mapping costs nor layout-policy effects are intrinsic HLS-method costs. [Methodology investigation](../../docs/METHODOLOGY-AUDIT.md); [preservation-policy trace](../../docs/METHODOLOGY-AUDIT.md#preserving-structure-is-an-inherited-policy-not-an-sdf-repair); [qualified loading controls](../../published-results/reconciliation-controls-2026-12-02/README.md).
 
 ## What the investigations establish
@@ -50,7 +52,7 @@ Two qualifications:
 | Circuit | Evidence | Scope |
 |---|---|---|
 | threshold8 | [Investigation](../../docs/COMPLETION-ACROSS-CIRCUITS.md) | Completion-AND inventory is traced (50 Balsa DR / 60 FlaxC); full physical-gap attribution is incomplete. |
-| iir8 | [Investigation](../../docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md) | Verified copy removal plus completion sharing, selector storage and join-cost tracing; named variants are separate from preset rows. |
+| iir8 | [Investigation](../../docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md) | Verified copy removal plus completion sharing, selector storage and join-cost tracing; copy-free and original results are preserved with explicit source profiles. |
 | accumulator8 | [Investigation](../../docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md) | Verified unused-write/copy removal plus completion and tree-arity accounting; current component costs are not promised savings. |
 | count10b | [Investigation](../../docs/COUNTER-WRITE-COMPLETION.md) | Original-preset inventory plus separate source-matched counter controls trace write completion and tree arity; variant counts differ from the preset. |
 | pingpong | [Investigation](../../docs/METHODOLOGY-AUDIT.md) | Controlled feedback/loading/placement and FlaxC DR/DIMS experiments identify flow/mapping/indication effects; residual method costs remain. |
@@ -73,14 +75,14 @@ Suggested order: threshold, GCD, then quadratic. The first two can begin with li
 
 ## Which runs are selected
 
-All use explicit feedback cuts and ungrouped placement. The table mixes explicitly declared load-policy cohorts; it is not a claim that all nine ran under reconcile-final. Preset sources remain unchanged. IIR/accumulator use the fresh preset controls, not the optimized FlaxC variants. Within each circuit, all three selected flows use the same load policy and fixture.
+All use explicit feedback cuts and ungrouped placement. The table mixes explicitly declared load-policy cohorts; it is not a claim that all nine ran under reconcile-final. Preset source files remain unchanged. IIR/accumulator use qualified source controls, with the selected source profiles identified above and in results.json. Within each circuit, all three selected flows use the same load policy and fixture.
 
 | Circuits | Cohort | Load policy | Initial utilization |
 |---|---|---|---|
 | threshold, decision tree, quadratic, iterative dot | Final corrected reference | rebuild-final | 50% |
 | count10b | Final corrected reference | rebuild-final | 45% |
 | pingpong, GCD | Qualified loading controls | reconcile-final | 50% |
-| IIR, accumulator | Qualified source-control preset baselines | reconcile-final | 50% |
+| IIR, accumulator | Qualified Balsa presets / FlaxC direct-fields controls | reconcile-final | 50% |
 
 Exact input JSON snapshots and byte hashes are packaged under inputs/. The reference input is the finalized 28/33 cohort, not an earlier branch progress snapshot. Library views, driver/loading and active-constraint identities are checked across cohorts; per-circuit full and measured vectors match across its three flows.
 
@@ -90,13 +92,13 @@ Source arithmetic architecture and native handshake/indication responsibilities 
 
 | Circuit | Flow | Source profile | Source code | Area mm² | Modeled µW | Status |
 |---|---|---|---|---:|---:|---|
-| iir8 | flaxc | direct-fields | [Source](../../designs/iir8/variants/direct-fields.flx) | 0.41456 | 162.00 | PASS |
+| iir8 | flaxc | preset | [Source](../../designs/iir8/iir8.flx) | 0.47152 | 184.54 | PASS |
+| accumulator8 | flaxc | preset | [Source](../../designs/accumulator8/accumulator8.flx) | 0.66016 | 266.20 | PASS |
 | accumulator8 | flaxc | no-unused-b | [Source](../../designs/accumulator8/variants/no-unused-b.flx) | 0.61776 | 247.20 | PASS |
-| accumulator8 | flaxc | direct-fields | [Source](../../designs/accumulator8/variants/direct-fields.flx) | 0.56048 | 224.32 | PASS |
 | dot4_stream | balsa-bundled-data | unrolled-multiply | [Source](../../designs/dot4_stream/variants/unrolled-multiply.balsa) | 1.00712 | 387.18 | PASS |
 | dot4_stream | balsa-dual-rail | unrolled-multiply | [Source](../../designs/dot4_stream/variants/unrolled-multiply.balsa) | — | — | PHYSICAL_FAILED |
 
-The expanded bundled Balsa dot qualifies; expanded DR fails DRC with three shorts and has no qualified physical metrics. Both pass structural tests. The separate [five-implementation dot comparison](../../published-results/dot-multiplier-architecture-2026-12-02/README.md) preserves that distinction. FlaxC cleanup variants are additional design points, not silently substituted for presets.
+The expanded bundled Balsa dot qualifies; expanded DR fails DRC with three shorts and has no qualified physical metrics. Both pass structural tests. The separate [five-implementation dot comparison](../../published-results/dot-multiplier-architecture-2026-12-02/README.md) preserves that distinction. Selected implementations are identified in the main table; the remaining source profiles are preserved as separate design points.
 
 ## Incomplete circuit triples
 
@@ -122,5 +124,7 @@ python3 flow/current_comparison.py \
 python3 flow/current_comparison_plots.py runs/new-current-comparison/results.json \
   --output runs/new-current-comparison/figures
 ```
+
+To reproduce the original all-preset selection instead, add `--original-presets` to the reporting command. The archived figures retain their original labels.
 
 Plots require NumPy/Matplotlib. Raw waveforms/databases, installed tools, PDKs and machine paths are not bundled. Historical 01_active_area.png files remain snapshots; use this directory for the consolidated current comparison.

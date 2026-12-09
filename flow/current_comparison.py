@@ -15,6 +15,7 @@ ROOT=Path(__file__).resolve().parent.parent
 GOOD='VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION'
 BACKENDS=['balsa-bundled-data','balsa-dual-rail','flaxc']
 LABELS=['Balsa bundled','Balsa DR','FlaxC DR']
+SELECTED_PROFILES={('iir8','flaxc'):'direct-fields',('accumulator8','flaxc'):'direct-fields'}
 RESEARCH='../../'  # Paths from the generated report to in-repository evidence.
 METHOD_SUMMARY=[
     '', '## Concise method differences and affected circuits', '',
@@ -27,12 +28,12 @@ METHOD_SUMMARY=[
     '- **Multiplication support and architecture — dot4_stream and quadratic; cubic is also affected but is outside the completed triples.** FlaxC automatically lowers runtime `*`; this Balsa compiler requires a supplied multiplier implementation. Dot is the physical architecture-control case: expanded bundled Balsa qualifies, while expanded DR fails DRC, leaving the matched DR/DR physical comparison incomplete. [Five-implementation dot comparison]('+RESEARCH+'published-results/dot-multiplier-architecture-2026-12-02/README.md); [dot architecture investigation and source links]('+RESEARCH+'docs/DOT-MULTIPLIER-ARCHITECTURE.md); [source architecture audit](../../docs/SOURCE-ARTIFACT-AUDIT.md#arithmetic-architecture-and-width).',
     '- **Native input protocol — all selected circuit interfaces; explicitly examined in IIR/accumulator and the shared adapter.** Tested Balsa inputs request data; FlaxC accepts pushed data and acknowledges it. Adapters equalize transactions outside the mapped DUT; the isolated area/power effect of these different hardware responsibilities remains unmeasured. [Interface/protocol investigation]('+RESEARCH+'docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md#remaining-comparison-factors-and-next-experiments).',
     '', 'Two qualifications:', '',
-    '- **Source-copy optimization — IIR and accumulator.** Both compilers can retain explicit copies; only FlaxC\'s removal savings have been physically measured. This is an optimization opportunity, not an established disadvantage unique to one compiler. [Qualified source-control evidence](../../docs/SOURCE-ARTIFACT-AUDIT.md#qualified-iir-source-effect); [Balsa compilation-probe qualification](../../docs/PHYSICAL-DIFFERENCES-SUMMARY.md#concise-synthesis-method-differences).',
+    '- **Source-copy optimization — IIR and accumulator.** Copy-free FlaxC results and original results are both retained; the selected source profiles are stated above. Both compilers can retain explicit copies; only FlaxC\'s removal savings have been physically measured. This is an optimization opportunity, not an established disadvantage unique to one compiler. [Qualified source-control evidence](../../docs/SOURCE-ARTIFACT-AUDIT.md#qualified-iir-source-effect); [Balsa compilation-probe qualification](../../docs/PHYSICAL-DIFFERENCES-SUMMARY.md#concise-synthesis-method-differences).',
     '- **APR policies and cell mapping — all circuits.** Treat them as declared implementation conditions. Pingpong isolates major flow artifacts, and pingpong/GCD loading controls test reconciliation; neither all current mapping costs nor layout-policy effects are intrinsic HLS-method costs. [Methodology investigation](../../docs/METHODOLOGY-AUDIT.md); [preservation-policy trace](../../docs/METHODOLOGY-AUDIT.md#preserving-structure-is-an-inherited-policy-not-an-sdf-repair); [qualified loading controls]('+RESEARCH+'published-results/reconciliation-controls-2026-12-02/README.md).',
 ]
 SPECS=[
  ('threshold8','reference','partial','Completion-AND inventory is traced (50 Balsa DR / 60 FlaxC); full physical-gap attribution is incomplete.','../../docs/COMPLETION-ACROSS-CIRCUITS.md'),
- ('iir8','source-controls','investigated','Verified copy removal plus completion sharing, selector storage and join-cost tracing; named variants are separate from preset rows.',RESEARCH+'docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md'),
+ ('iir8','source-controls','investigated','Verified copy removal plus completion sharing, selector storage and join-cost tracing; copy-free and original results are preserved with explicit source profiles.',RESEARCH+'docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md'),
  ('accumulator8','source-controls','investigated','Verified unused-write/copy removal plus completion and tree-arity accounting; current component costs are not promised savings.',RESEARCH+'docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md'),
  ('count10b','reference','investigated','Original-preset inventory plus separate source-matched counter controls trace write completion and tree arity; variant counts differ from the preset.','../../docs/COUNTER-WRITE-COMPLETION.md'),
  ('pingpong','reconciled','investigated','Controlled feedback/loading/placement and FlaxC DR/DIMS experiments identify flow/mapping/indication effects; residual method costs remain.','../../docs/METHODOLOGY-AUDIT.md'),
@@ -46,11 +47,13 @@ SPECS=[
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def source_links(design):
+def source_links(design, profiles=None):
     manifest=json.loads((ROOT/'designs'/design/'design.json').read_text())
     balsa=manifest['balsa_source']
     if manifest['balsa_source_root']=='balsa':balsa='third_party/balsa/'+balsa
-    return f"[Balsa](../../{balsa}) / [FlaxC](../../{manifest['flaxc_source']})"
+    flaxc=(f'designs/{design}/variants/direct-fields.flx'
+           if (profiles or {}).get((design,'flaxc'))=='direct-fields' else manifest['flaxc_source'])
+    return f"[Balsa](../../{balsa}) / [FlaxC](../../{flaxc})"
 
 
 def index(data, profile=None):
@@ -60,9 +63,12 @@ def index(data, profile=None):
     return by
 
 
-def select(datasets,preset_hashes=None):
+def select(datasets,preset_hashes=None,variant_hashes=None,profiles=None):
+    profiles=SELECTED_PROFILES if profiles is None else profiles
     base=index(datasets['reference'])
     lookups={k:index(v,'preset' if k=='source-controls' else None) for k,v in datasets.items() if k!='dot-controls'}
+    variants={(r['design'],r['backend'],r['profile']):r for r in datasets['source-controls']['rows']}
+    if len(variants)!=len(datasets['source-controls']['rows']):raise ValueError('Duplicate source-control profile')
     reference=datasets['reference']
     for key,data in datasets.items():
         if key=='dot-controls':continue
@@ -74,14 +80,18 @@ def select(datasets,preset_hashes=None):
     for design,cohort,investigation,note,link in SPECS:
         chosen=[]
         for backend in BACKENDS:
-            row=dict(lookups[cohort][design,backend])
+            profile=profiles.get((design,backend),'preset')
+            row=dict(variants[design,backend,profile] if profile!='preset' else lookups[cohort][design,backend])
             if row['status']!=GOOD:raise ValueError('Incomplete selected triple: '+design+'/'+backend)
             expected=base[design,backend].get('source_sha256') or (preset_hashes or {}).get((design,backend))
             if expected is None:raise ValueError('Missing preset source provenance: '+design+'/'+backend)
-            if row['source_sha256']!=expected:raise ValueError('Preset source changed')
+            if profile!='preset':
+                expected=(variant_hashes or {}).get((design,backend,profile))
+                if expected is None:raise ValueError('Missing variant source provenance')
+            if row['source_sha256']!=expected:raise ValueError('Selected source changed')
             if any(not math.isfinite(row[k]) or row[k]<=0 for k in ['area_mm2','power_uw','active_cells']):
                 raise ValueError('Invalid qualified physical metric')
-            row.update(cohort=cohort,profile='preset',investigation=investigation,
+            row.update(cohort=cohort,profile=profile,investigation=investigation,
                        load_policy='rebuild-final' if cohort=='reference' else 'reconcile-final',
                        utilization=.45 if design=='count10b' else .5)
             chosen.append(row)
@@ -98,6 +108,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['reference','reconciled','source-controls','dot-controls']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--source-plan',type=Path,required=True)
+    p.add_argument('--original-presets',action='store_true',help='Reproduce the historical all-preset selection')
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.output.exists():p.error('Preserve previous publications; choose a fresh output directory')
     paths={name:getattr(a,name.replace('-','_')) for name in ['reference','reconciled','source-controls','dot-controls']}
@@ -117,10 +128,14 @@ def main():
             key='flaxc_source' if backend=='flaxc' else 'balsa_source'
             base=ROOT/'third_party/balsa' if backend!='flaxc' and manifest['balsa_source_root']=='balsa' else ROOT
             preset_hashes[design,backend]=sha(base/manifest[key])
-    rows,circuits=select(datasets,preset_hashes)
+    variant_paths={(c['design'],c['backend'],c['profile']):c['source_override'] for c in source_plan['cases'] if c['source_override']}
+    variant_hashes={key:sha(ROOT/path) for key,path in variant_paths.items()}
+    profiles={} if a.original_presets else SELECTED_PROFILES
+    rows,circuits=select(datasets,preset_hashes,variant_hashes,profiles)
+    selected_keys={(r['design'],r['backend'],r['profile']) for r in rows}
     supplemental=[]
     for r in datasets['source-controls']['rows']:
-        if r['profile']!='preset':supplemental.append(dict(r,cohort='source-controls'))
+        if (r['design'],r['backend'],r['profile']) not in selected_keys:supplemental.append(dict(r,cohort='source-controls'))
     for r in datasets['dot-controls']['rows']:
         if r['profile']=='unrolled-multiply':supplemental.append(dict(r,cohort='dot-controls'))
     for r in supplemental:
@@ -128,11 +143,12 @@ def main():
             raise ValueError('Unqualified supplemental row contains primary metrics')
     complete={c['design'] for c in circuits}
     incomplete=[r for r in datasets['reference']['rows'] if r['design'] not in complete]
-    data={'scope':'Current selected preset comparisons; previously independently qualified, not newly rerun. Mixed declared load policies, clamping accepted; modeled power, not signoff.',
+    data={'scope':'Current explicit source-profile comparisons; previously independently qualified, not newly rerun. Mixed declared load policies, clamping accepted; modeled power, not signoff.',
           'producer_sha256':sha(Path(__file__)),
           'preset_source_sha256':{d:{b:preset_hashes[d,b] for b in BACKENDS} for d,*rest in SPECS},
           'inputs':{k:{'file':'inputs/'+k+'.json','sha256':sha(v)} for k,v in paths.items()},
-          'selection':'Explicit circuit-to-cohort mapping; one complete preset triple per circuit, no source-variant substitution or best-metric selection',
+          'selection':'Explicit circuit/cohort/source-profile mapping; copy-free FlaxC IIR and accumulator unless original-presets requested; no best-metric selection',
+          'selected_profiles':{d:{b:profiles.get((d,b),'preset') for b in BACKENDS} for d,*rest in SPECS},
           'rows':rows,'circuits':circuits,'supplemental':supplemental,'incomplete':incomplete}
     a.output.mkdir(parents=True);(a.output/'inputs').mkdir()
     for key,path in paths.items():shutil.copy2(path,a.output/'inputs'/(key+'.json'))
@@ -145,17 +161,18 @@ def main():
            '**Nine circuits / 27 selected implementations pass in all three flows.** This view includes the later qualified GCD results. Historical snapshots are preserved. No EDA jobs were run to make this report.','',
            '[CSV](results.csv) · [Selection and provenance](results.json) · [Area plot](figures/01_active_area.png) · [Power plot](figures/02_modeled_power.png) · [Qualification/investigation plot](figures/03_qualification_status.png)','',
            '[How functional verification works](../../docs/HOW-VERIFICATION-WORKS.md) explains the oracle, testbench, native handshakes and PASS criteria.','',
-           '[Eight-circuit modeled response times](../response-times-2026-12-08/README.md) summarize saved routed simulations; these include environment/protocol waits and are not qualified hardware speed measurements.','',
+           '[Eight-circuit modeled response times](../response-times-2026-12-08/README.md) summarize saved routed simulations of the original preset sources, including copied-field FlaxC IIR/accumulator. They do not describe the newly selected copy-free variants; they include environment/protocol waits and are not qualified hardware speed measurements.','',
            '[Two-minute presentation guide and detailed explanations](../../docs/PRESENTING-AREA-POWER-RESPONSE.md) consolidate the principal causes of the area, power and response-time differences.','',
            'Each measurement cell below is **active area mm² / modeled µW / active cell count**. PASS includes DRC/connectivity/electrical, expected-output and protocol replay at all three routed corners, covered activity/power and known load-input states, under the accepted negative-delay-clamping assumption. This consolidates saved qualification; it does not perform fresh raw-artifact qualification.','',
            '**✓ Investigated** means traced component costs or a controlled physical experiment helps explain differences. It does not mean the entire gap is causally explained or an optimization saving proved. **Partial** means initial source/inventory observations or flow qualification, with synthesis-method attribution still incomplete.','',
-           'Balsa bundled and Balsa DR use the same Balsa source per profile; their encodings are selected during netlisting. Source links below identify the compared presets; variant links appear separately.','',
+           ('Original all-preset selection requested; no copy-free source substitutions.' if a.original_presets else 'Balsa bundled and Balsa DR use the same Balsa source; their encodings are selected during netlisting. Main FlaxC IIR/accumulator rows use the verified **direct-fields (copy-free)** variants; all other main rows retain their presets. Source links identify the exact selected implementations.'),'',
+           '[Original all-preset table, data and figures](../original-presets-2026-12-02/README.md) preserve the previous comparison. Original copied-field rows also appear below. This source normalization removes a known authoring confound; arithmetic architecture and indication assumptions still differ.','',
            '| Circuit | Sources | Balsa bundled | Balsa DR | FlaxC DR | Difference investigation |',
            '|---|---|---:|---:|---:|---|']
     for c in circuits:
         vals=[f"{by[c['design'],b]['area_mm2']:.5f} / {by[c['design'],b]['power_uw']:.2f} / {by[c['design'],b]['active_cells']:,}" for b in BACKENDS]
         marker='✓ Investigated' if c['investigation']=='investigated' else 'Partial'
-        lines.append('| '+c['design']+' | '+source_links(c['design'])+' | '+' | '.join(vals)+' | '+marker+' |')
+        lines.append('| '+c['design']+' | '+source_links(c['design'],profiles)+' | '+' | '.join(vals)+' | '+marker+' |')
     lines+=METHOD_SUMMARY
     lines+=['','## What the investigations establish','',
             '| Circuit | Evidence | Scope |','|---|---|---|']
@@ -167,12 +184,12 @@ def main():
             '- **Quadratic:** control the arithmetic architecture by adding an expanded Balsa implementation, as for dot, and inspect how each flow implements 3*x and constant/width simplification. Exhaustive numerical checks are practical for its 256 inputs; new qualified physical controls would then quantify the architecture effect.','',
             'Suggested order: threshold, GCD, then quadratic. The first two can begin with lightweight analysis; quadratic likely requires additional synthesis/APR. Savings claims require verified before/after controls. Ask before further substantial compute on the shared server; no new physical batch is authorized by this plan.']
     lines+=['','## Which runs are selected','',
-            'All use explicit feedback cuts and ungrouped placement. The table mixes explicitly declared load-policy cohorts; it is not a claim that all nine ran under reconcile-final. Preset sources remain unchanged. IIR/accumulator use the fresh preset controls, not the optimized FlaxC variants. Within each circuit, all three selected flows use the same load policy and fixture.','',
+            'All use explicit feedback cuts and ungrouped placement. The table mixes explicitly declared load-policy cohorts; it is not a claim that all nine ran under reconcile-final. Preset source files remain unchanged. IIR/accumulator use qualified source controls, with the selected source profiles identified above and in results.json. Within each circuit, all three selected flows use the same load policy and fixture.','',
             '| Circuits | Cohort | Load policy | Initial utilization |','|---|---|---|---|',
             '| threshold, decision tree, quadratic, iterative dot | Final corrected reference | rebuild-final | 50% |',
             '| count10b | Final corrected reference | rebuild-final | 45% |',
             '| pingpong, GCD | Qualified loading controls | reconcile-final | 50% |',
-            '| IIR, accumulator | Qualified source-control preset baselines | reconcile-final | 50% |','',
+            ('| IIR, accumulator | Qualified all-preset controls | reconcile-final | 50% |' if a.original_presets else '| IIR, accumulator | Qualified Balsa presets / FlaxC direct-fields controls | reconcile-final | 50% |'),'',
             'Exact input JSON snapshots and byte hashes are packaged under inputs/. The reference input is the finalized 28/33 cohort, not an earlier branch progress snapshot. Library views, driver/loading and active-constraint identities are checked across cohorts; per-circuit full and measured vectors match across its three flows.','',
             'Source arithmetic architecture and native handshake/indication responsibilities can differ. Quadratic and the selected dot use iterative Balsa versus native FlaxC multiplication. Power is nominal library/extracted-RC modeled power on 64 synthetic measured operations after explicit warmup, not silicon/peak power. No qualified delay, bending, analog or full physical/timing signoff is implied.','',
             '## Additional implementations, not extra complete three-flow circuits','',
@@ -180,11 +197,11 @@ def main():
     variants={(c['design'],c['backend'],c['profile']):c['source_override'] for c in source_plan['cases'] if c['source_override']}
     for r in supplemental:
         good=r['status']==GOOD
-        path=('designs/dot4_stream/variants/unrolled-multiply.balsa' if r['design']=='dot4_stream' and r['profile']=='unrolled-multiply' else variants[r['design'],r['backend'],r['profile']])
+        path=(json.loads((ROOT/'designs'/r['design']/'design.json').read_text())['flaxc_source'] if r['profile']=='preset' and r['backend']=='flaxc' else 'designs/dot4_stream/variants/unrolled-multiply.balsa' if r['design']=='dot4_stream' and r['profile']=='unrolled-multiply' else variants[r['design'],r['backend'],r['profile']])
         if not (ROOT/path).is_file() or good and sha(ROOT/path)!=r['source_sha256']:
             raise ValueError('Variant source differs from qualified implementation')
         lines.append('| '+' | '.join([r['design'],r['backend'],r['profile'],f'[Source](../../{path})',f"{r['area_mm2']:.5f}" if good else '—',f"{r['power_uw']:.2f}" if good else '—','PASS' if good else r['status']])+' |')
-    lines+=['','The expanded bundled Balsa dot qualifies; expanded DR fails DRC with three shorts and has no qualified physical metrics. Both pass structural tests. The separate [five-implementation dot comparison]('+RESEARCH+'published-results/dot-multiplier-architecture-2026-12-02/README.md) preserves that distinction. FlaxC cleanup variants are additional design points, not silently substituted for presets.','',
+    lines+=['','The expanded bundled Balsa dot qualifies; expanded DR fails DRC with three shorts and has no qualified physical metrics. Both pass structural tests. The separate [five-implementation dot comparison]('+RESEARCH+'published-results/dot-multiplier-architecture-2026-12-02/README.md) preserves that distinction. Selected implementations are identified in the main table; the remaining source profiles are preserved as separate design points.','',
             '## Incomplete circuit triples','',
             '| Circuit | Sources | Balsa bundled | Balsa DR | FlaxC DR |','|---|---|---|---|---|']
     rest={(r['design'],r['backend']):r for r in incomplete}
@@ -202,9 +219,10 @@ def main():
             '  --output runs/new-current-comparison',
             'python3 flow/current_comparison_plots.py runs/new-current-comparison/results.json '+chr(92),
             '  --output runs/new-current-comparison/figures','```','',
+            'To reproduce the original all-preset selection instead, add `--original-presets` to the reporting command. The archived figures retain their original labels.','',
             'Plots require NumPy/Matplotlib. Raw waveforms/databases, installed tools, PDKs and machine paths are not bundled. Historical 01_active_area.png files remain snapshots; use this directory for the consolidated current comparison.']
     (a.output/'README.md').write_text('\n'.join(lines)+'\n')
-    print('Consolidated',len(circuits),'complete circuits;',len(rows),'qualified preset implementations')
+    print('Consolidated',len(circuits),'complete circuits;',len(rows),'qualified selected implementations')
 
 
 if __name__=='__main__':main()

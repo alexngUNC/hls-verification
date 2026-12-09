@@ -21,7 +21,8 @@ def main():
     if len(rows)!=3*len(names) or any(r['status']!=GOOD for r in rows):raise ValueError('Not a complete qualified cohort')
     a.output.mkdir(parents=True,exist_ok=False)
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
-    footer=('Previously qualified complete preset triples; explicit mixed load-policy cohorts. Clamped SDF accepted.\n'
+    source_note=('FlaxC IIR/accumulator use copy-free sources' if any(r['profile']=='direct-fields' for r in rows) else 'original preset sources')
+    footer=('Qualified triples; '+source_note+'; explicit mixed load-policy cohorts. Clamped SDF accepted.\n'
             'Power is nominal library/RC modeled on synthetic activity. Architectures/indication differ; not signoff or an intrinsic ranking.')
     def save(fig,name):
         for ext in ['png','svg','pdf']:
@@ -39,7 +40,7 @@ def main():
         ax.yaxis.set_major_formatter(FuncFormatter(lambda value,pos:f'{value:g}'))
         ax.yaxis.set_minor_formatter(NullFormatter())
         ax.set_title(title);ax.legend(frameon=False,ncol=3);ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
-        fig.text(.5,.02,footer+'\n[reconciled] = reconcile-final; remaining rows rebuild-final. GCD includes its newer qualified controls.',ha='center',fontsize=9)
+        fig.text(.5,.02,footer+'\n[reconciled] = reconcile-final; remaining rows rebuild-final. Original copied-field results are archived separately.',ha='center',fontsize=9)
         fig.tight_layout(rect=(0,.15,1,1));save(fig,name)
     fig,ax=plt.subplots(figsize=(14,7));ax.axis('off')
     values=[];colors=[]

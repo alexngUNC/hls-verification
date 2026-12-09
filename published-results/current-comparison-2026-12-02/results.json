@@ -1,6 +1,6 @@
 {
-  "scope": "Current selected preset comparisons; previously independently qualified, not newly rerun. Mixed declared load policies, clamping accepted; modeled power, not signoff.",
-  "producer_sha256": "5410fd07c9fbb433b876f93c27c13c16e4bbfc8d04e75d319894c926d25a47c4",
+  "scope": "Current explicit source-profile comparisons; previously independently qualified, not newly rerun. Mixed declared load policies, clamping accepted; modeled power, not signoff.",
+  "producer_sha256": "6155b3b85a7233758d688cc4a0371eb55fdf2b62443597c2b5ef935d44ba0981",
   "preset_source_sha256": {
     "threshold8": {
       "balsa-bundled-data": "d79b011e8085baf351a2cd28eeb4ca0c9242d14ee6cd73dd7845d0210910844e",
@@ -70,7 +70,54 @@
       "sha256": "4bdf5072f9884aaa794bcbdd78d629a0eeadf3810b514ea5e6e83192e821e586"
     }
   },
-  "selection": "Explicit circuit-to-cohort mapping; one complete preset triple per circuit, no source-variant substitution or best-metric selection",
+  "selection": "Explicit circuit/cohort/source-profile mapping; copy-free FlaxC IIR and accumulator unless original-presets requested; no best-metric selection",
+  "selected_profiles": {
+    "threshold8": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "preset"
+    },
+    "iir8": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "direct-fields"
+    },
+    "accumulator8": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "direct-fields"
+    },
+    "count10b": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "preset"
+    },
+    "pingpong": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "preset"
+    },
+    "decision_tree8": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "preset"
+    },
+    "quadratic": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "preset"
+    },
+    "dot4_stream": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "preset"
+    },
+    "gcd8": {
+      "balsa-bundled-data": "preset",
+      "balsa-dual-rail": "preset",
+      "flaxc": "preset"
+    }
+  },
   "rows": [
     {
       "design": "threshold8",
@@ -519,53 +566,53 @@
     {
       "design": "iir8",
       "backend": "flaxc",
-      "profile": "preset",
-      "run_id": "source-copy-iir8-preset-20261202",
+      "profile": "direct-fields",
+      "run_id": "source-copy-iir8-direct-fields-20261202",
       "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
-      "core_area_mm2": 0.94464,
-      "die_area_mm2": 1.007872,
+      "core_area_mm2": 0.8316,
+      "die_area_mm2": 0.890992,
       "native_inventory_crosschecked": true,
-      "active_cells": 1608,
-      "area_mm2": 0.47152,
-      "dedicated_load_cells": 601,
-      "load_area_mm2": 0.136,
+      "active_cells": 1402,
+      "area_mm2": 0.41456,
+      "dedicated_load_cells": 529,
+      "load_area_mm2": 0.12128,
       "preserved_delay_cells": 0,
       "delay_area_mm2": 0.0,
       "tie_cells": 1,
       "tie_area_mm2": 8e-05,
       "cell_histogram": {
-        "INV_X1PC_T5": 142,
-        "INV_X2PC_T5": 107,
-        "INV_X4RL_T5": 352,
-        "INV_X2RL_T5": 67,
+        "INV_X1PC_T5": 132,
+        "INV_X2PC_T5": 97,
+        "INV_X4RL_T5": 300,
+        "INV_X2RL_T5": 51,
         "TIELO_T5": 1,
-        "NOR3_X4RL_T5": 42,
-        "NOR2_X1RL_T5": 128,
+        "NOR3_X4RL_T5": 32,
+        "NOR2_X1RL_T5": 108,
         "INV_X1RL_T5": 1,
-        "AND2_X2RL_T5": 399,
-        "AOI21_X4RL_T5": 84,
-        "OR2_X4RL_T5": 243,
-        "CLKBUF_X2PC_T5": 42
+        "AND2_X2RL_T5": 345,
+        "AOI21_X4RL_T5": 74,
+        "OR2_X4RL_T5": 223,
+        "CLKBUF_X2PC_T5": 38
       },
       "port_path_optimization_objectives_ns": [
         75000.0
       ],
-      "netlist_sha256": "f60c41f442793a0461d26814520c66e548b5c6293d20f241c37571d9f490db1f",
-      "power_uw": 184.53887,
-      "dynamic_power_uw": 0.25584,
-      "mapped_before_constraints_cells": 965,
-      "mapped_before_constraints_area_mm2": 0.3956,
+      "netlist_sha256": "d45a7a4dca6a09254713073ad87a4c78e091951742005f606a8facfa9344eb74",
+      "power_uw": 161.99617999999998,
+      "dynamic_power_uw": 0.22415000000000004,
+      "mapped_before_constraints_cells": 835,
+      "mapped_before_constraints_area_mm2": 0.34504,
       "mapped_before_constraints_histogram": {
-        "INV_X1RL_T5": 68,
+        "INV_X1RL_T5": 52,
         "TIELO_T5": 1,
-        "NOR2_X1RL_T5": 128,
-        "NOR3_X1RL_T5": 42,
-        "AND2_X1RL_T5": 399,
-        "OR2_X1RL_T5": 243,
-        "AOI21_X1RL_T5": 84
+        "NOR2_X1RL_T5": 108,
+        "NOR3_X1RL_T5": 32,
+        "AND2_X1RL_T5": 345,
+        "OR2_X1RL_T5": 223,
+        "AOI21_X1RL_T5": 74
       },
-      "leakage_power_uw": 184.28303,
-      "dedicated_load_leakage_uw": 18.495824637205036,
+      "leakage_power_uw": 161.77203,
+      "dedicated_load_leakage_uw": 15.412131037701554,
       "full_transactions_per_corner": 4737,
       "activity_coverage": {
         "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
@@ -584,13 +631,13 @@
           "hold": 16
         }
       },
-      "source_sha256": "39add4c70331cd1a594139bc9ca3b3967d203c33c08f72dc56f73c21e997c52a",
-      "run_relative": "runs/demos/source-copy-iir8-preset-20261202/iir8/flaxc",
+      "source_sha256": "a871cc0c79fd49b035072fadf1d538ffa8d68cd37b7274f4d223e16ace4893f5",
+      "run_relative": "runs/demos/source-copy-iir8-direct-fields-20261202/iir8/flaxc",
       "hashes": {
-        "configuration": "cfdfd17999b0aa8404581614fe7f9966f5a70f34c954377bf99054ee69baa4f0",
-        "power": "8517a5177aa5c2e5ec7d46f55fa6ae1418544893e2dafbe72db71b59268674e8",
-        "elaboration_inventory": "c994cff0177f27f3f3e58a4006394004f566ace3a31adfdd7efce838df7bff9c",
-        "workload_receipt": "b1de2fd233fa1998ce68cd77402c152ac6300ee1d69e276aa4e1be533bde05b9",
+        "configuration": "96cf3e3f3f411a5e4d3dbcfa3eb77521c1a87ce8f521e88e4a2ff631de3ccfc2",
+        "power": "8c65b004f267b2afdb69145acfee084f45de3611a463eb2bdeecf0b323316590",
+        "elaboration_inventory": "913826e9c3bcbcb449dc1f5add9be432f38b913610497b1087c59ad2ff62e5ae",
+        "workload_receipt": "b869865ed9629ef1fcbec58ac4bbd983df6f18955a2954653a46adc803434abd",
         "full_vectors": "ddcaa8cf3ac0749bd8e67fc1ab4915d292019542603ad4c892b4e3ef19578fe6",
         "activity_vectors": "9436cdca02fad8a29d200910253fcdb9b7e2aff66ee7031af4cea24e8b00780c"
       },
@@ -803,54 +850,53 @@
     {
       "design": "accumulator8",
       "backend": "flaxc",
-      "profile": "preset",
-      "run_id": "source-copy-accumulator8-preset-20261202",
+      "profile": "direct-fields",
+      "run_id": "source-copy-accumulator8-direct-fields-20261202",
       "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
-      "core_area_mm2": 1.3224,
-      "die_area_mm2": 1.397024,
+      "core_area_mm2": 1.1232,
+      "die_area_mm2": 1.192064,
       "native_inventory_crosschecked": true,
-      "active_cells": 2296,
-      "area_mm2": 0.66016,
-      "dedicated_load_cells": 848,
-      "load_area_mm2": 0.19024,
+      "active_cells": 1935,
+      "area_mm2": 0.56048,
+      "dedicated_load_cells": 719,
+      "load_area_mm2": 0.16384,
       "preserved_delay_cells": 0,
       "delay_area_mm2": 0.0,
       "tie_cells": 9,
       "tie_area_mm2": 0.00072,
       "cell_histogram": {
-        "INV_X1PC_T5": 188,
-        "INV_X4RL_T5": 507,
-        "INV_X2PC_T5": 153,
-        "INV_X2RL_T5": 104,
+        "INV_X1PC_T5": 170,
+        "INV_X4RL_T5": 414,
+        "INV_X2PC_T5": 135,
+        "INV_X2RL_T5": 77,
         "TIELO_T5": 9,
-        "NOR3_X4RL_T5": 73,
-        "NOR2_X1RL_T5": 206,
+        "NOR3_X4RL_T5": 55,
+        "NOR2_X1RL_T5": 170,
         "INV_X1RL_T5": 1,
-        "AND2_X2RL_T5": 549,
-        "AOI21_X4RL_T5": 131,
-        "OR2_X4RL_T5": 310,
-        "CLKBUF_F4X2PC_T5": 2,
-        "CLKBUF_X2PC_T5": 63
+        "AND2_X2RL_T5": 453,
+        "AOI21_X4RL_T5": 113,
+        "OR2_X4RL_T5": 274,
+        "CLKBUF_X2PC_T5": 64
       },
       "port_path_optimization_objectives_ns": [
         75000.0
       ],
-      "netlist_sha256": "48d7576c4983e126f9624cd809d14ed30ede8e639b9c93eee911110fe67f8ac6",
-      "power_uw": 266.20128,
-      "dynamic_power_uw": 0.39114000000000004,
-      "mapped_before_constraints_cells": 1375,
-      "mapped_before_constraints_area_mm2": 0.55232,
+      "netlist_sha256": "723f923249adda0de5caec8284165077febe6232dc5a7b25bbbc4f463efdd572",
+      "power_uw": 224.32360000000003,
+      "dynamic_power_uw": 0.35629,
+      "mapped_before_constraints_cells": 1144,
+      "mapped_before_constraints_area_mm2": 0.46232,
       "mapped_before_constraints_histogram": {
-        "INV_X1RL_T5": 105,
+        "INV_X1RL_T5": 78,
         "TIELO_T5": 1,
-        "NOR2_X1RL_T5": 206,
-        "NOR3_X1RL_T5": 73,
-        "AND2_X1RL_T5": 549,
-        "OR2_X1RL_T5": 310,
-        "AOI21_X1RL_T5": 131
+        "NOR2_X1RL_T5": 170,
+        "NOR3_X1RL_T5": 55,
+        "AND2_X1RL_T5": 453,
+        "OR2_X1RL_T5": 274,
+        "AOI21_X1RL_T5": 113
       },
-      "leakage_power_uw": 265.81012999999996,
-      "dedicated_load_leakage_uw": 33.85003503197923,
+      "leakage_power_uw": 223.96731,
+      "dedicated_load_leakage_uw": 27.71081697964093,
       "full_transactions_per_corner": 1153,
       "activity_coverage": {
         "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
@@ -871,13 +917,13 @@
           "add-wrap": 8
         }
       },
-      "source_sha256": "6eed17a611e7704c9b2ad7727ea166eb38c9e43aa7f98582925a1fa00bfe1296",
-      "run_relative": "runs/demos/source-copy-accumulator8-preset-20261202/accumulator8/flaxc",
+      "source_sha256": "e73eafdd0dc3a5fb2f3ec2c66d5d5910696df6fc34a80e62a1f18b91116927db",
+      "run_relative": "runs/demos/source-copy-accumulator8-direct-fields-20261202/accumulator8/flaxc",
       "hashes": {
-        "configuration": "e0ef040bc0e1d09666dfa5fbc72320d049f239b60505ca56dc80eae4ef1f2a1d",
-        "power": "de12b0bb261292549aa382e0e5fbc4389a53e5e2f7ad8963250e335971548519",
-        "elaboration_inventory": "e67d0400d35cd0b0afa2860a723fa5c358f8fc5c6c3890c48600dd3c493ddbd0",
-        "workload_receipt": "19928bc71921829cbbfa3cc20b2e349c792cc3dfae8882c114ff2104b2f890bf",
+        "configuration": "c8990857c0091815655f97f50f4fe723bbe7166af23d4309f27f8fa7b721fdd3",
+        "power": "f1499da5b2ba5216aaee2d0c925ac62aa34dae45ca2ecb1f52c42c0013b62dc0",
+        "elaboration_inventory": "be417925295e7597f7d12bc3417876a374d566b44338639f92b9832936c68a18",
+        "workload_receipt": "476de63478062bbf4e3f411c5af2f210f0d538d9282c0ada60501d6354ae61f6",
         "full_vectors": "ed8adcfb93b1d9a08e548a4543bce98c4cf7e635bf633c2c762ffab335c6f1e8",
         "activity_vectors": "42f47b895f1e370054c701180156cd2ca6c7fe65f76b0e03f5d694541c4a8a07"
       },
@@ -2481,7 +2527,7 @@
       "design": "iir8",
       "cohort": "source-controls",
       "investigation": "investigated",
-      "note": "Verified copy removal plus completion sharing, selector storage and join-cost tracing; named variants are separate from preset rows.",
+      "note": "Verified copy removal plus completion sharing, selector storage and join-cost tracing; copy-free and original results are preserved with explicit source profiles.",
       "evidence": "../../docs/PHYSICAL-SOURCE-CONTROL-ANALYSIS.md",
       "load_policy": "reconcile-final",
       "transactions_per_corner": 4737
@@ -2554,53 +2600,53 @@
     {
       "design": "iir8",
       "backend": "flaxc",
-      "profile": "direct-fields",
-      "run_id": "source-copy-iir8-direct-fields-20261202",
+      "profile": "preset",
+      "run_id": "source-copy-iir8-preset-20261202",
       "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
-      "core_area_mm2": 0.8316,
-      "die_area_mm2": 0.890992,
+      "core_area_mm2": 0.94464,
+      "die_area_mm2": 1.007872,
       "native_inventory_crosschecked": true,
-      "active_cells": 1402,
-      "area_mm2": 0.41456,
-      "dedicated_load_cells": 529,
-      "load_area_mm2": 0.12128,
+      "active_cells": 1608,
+      "area_mm2": 0.47152,
+      "dedicated_load_cells": 601,
+      "load_area_mm2": 0.136,
       "preserved_delay_cells": 0,
       "delay_area_mm2": 0.0,
       "tie_cells": 1,
       "tie_area_mm2": 8e-05,
       "cell_histogram": {
-        "INV_X1PC_T5": 132,
-        "INV_X2PC_T5": 97,
-        "INV_X4RL_T5": 300,
-        "INV_X2RL_T5": 51,
+        "INV_X1PC_T5": 142,
+        "INV_X2PC_T5": 107,
+        "INV_X4RL_T5": 352,
+        "INV_X2RL_T5": 67,
         "TIELO_T5": 1,
-        "NOR3_X4RL_T5": 32,
-        "NOR2_X1RL_T5": 108,
+        "NOR3_X4RL_T5": 42,
+        "NOR2_X1RL_T5": 128,
         "INV_X1RL_T5": 1,
-        "AND2_X2RL_T5": 345,
-        "AOI21_X4RL_T5": 74,
-        "OR2_X4RL_T5": 223,
-        "CLKBUF_X2PC_T5": 38
+        "AND2_X2RL_T5": 399,
+        "AOI21_X4RL_T5": 84,
+        "OR2_X4RL_T5": 243,
+        "CLKBUF_X2PC_T5": 42
       },
       "port_path_optimization_objectives_ns": [
         75000.0
       ],
-      "netlist_sha256": "d45a7a4dca6a09254713073ad87a4c78e091951742005f606a8facfa9344eb74",
-      "power_uw": 161.99617999999998,
-      "dynamic_power_uw": 0.22415000000000004,
-      "mapped_before_constraints_cells": 835,
-      "mapped_before_constraints_area_mm2": 0.34504,
+      "netlist_sha256": "f60c41f442793a0461d26814520c66e548b5c6293d20f241c37571d9f490db1f",
+      "power_uw": 184.53887,
+      "dynamic_power_uw": 0.25584,
+      "mapped_before_constraints_cells": 965,
+      "mapped_before_constraints_area_mm2": 0.3956,
       "mapped_before_constraints_histogram": {
-        "INV_X1RL_T5": 52,
+        "INV_X1RL_T5": 68,
         "TIELO_T5": 1,
-        "NOR2_X1RL_T5": 108,
-        "NOR3_X1RL_T5": 32,
-        "AND2_X1RL_T5": 345,
-        "OR2_X1RL_T5": 223,
-        "AOI21_X1RL_T5": 74
+        "NOR2_X1RL_T5": 128,
+        "NOR3_X1RL_T5": 42,
+        "AND2_X1RL_T5": 399,
+        "OR2_X1RL_T5": 243,
+        "AOI21_X1RL_T5": 84
       },
-      "leakage_power_uw": 161.77203,
-      "dedicated_load_leakage_uw": 15.412131037701554,
+      "leakage_power_uw": 184.28303,
+      "dedicated_load_leakage_uw": 18.495824637205036,
       "full_transactions_per_corner": 4737,
       "activity_coverage": {
         "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
@@ -2619,15 +2665,98 @@
           "hold": 16
         }
       },
-      "source_sha256": "a871cc0c79fd49b035072fadf1d538ffa8d68cd37b7274f4d223e16ace4893f5",
-      "run_relative": "runs/demos/source-copy-iir8-direct-fields-20261202/iir8/flaxc",
+      "source_sha256": "39add4c70331cd1a594139bc9ca3b3967d203c33c08f72dc56f73c21e997c52a",
+      "run_relative": "runs/demos/source-copy-iir8-preset-20261202/iir8/flaxc",
       "hashes": {
-        "configuration": "96cf3e3f3f411a5e4d3dbcfa3eb77521c1a87ce8f521e88e4a2ff631de3ccfc2",
-        "power": "8c65b004f267b2afdb69145acfee084f45de3611a463eb2bdeecf0b323316590",
-        "elaboration_inventory": "913826e9c3bcbcb449dc1f5add9be432f38b913610497b1087c59ad2ff62e5ae",
-        "workload_receipt": "b869865ed9629ef1fcbec58ac4bbd983df6f18955a2954653a46adc803434abd",
+        "configuration": "cfdfd17999b0aa8404581614fe7f9966f5a70f34c954377bf99054ee69baa4f0",
+        "power": "8517a5177aa5c2e5ec7d46f55fa6ae1418544893e2dafbe72db71b59268674e8",
+        "elaboration_inventory": "c994cff0177f27f3f3e58a4006394004f566ace3a31adfdd7efce838df7bff9c",
+        "workload_receipt": "b1de2fd233fa1998ce68cd77402c152ac6300ee1d69e276aa4e1be533bde05b9",
         "full_vectors": "ddcaa8cf3ac0749bd8e67fc1ab4915d292019542603ad4c892b4e3ef19578fe6",
         "activity_vectors": "9436cdca02fad8a29d200910253fcdb9b7e2aff66ee7031af4cea24e8b00780c"
+      },
+      "cohort": "source-controls"
+    },
+    {
+      "design": "accumulator8",
+      "backend": "flaxc",
+      "profile": "preset",
+      "run_id": "source-copy-accumulator8-preset-20261202",
+      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
+      "core_area_mm2": 1.3224,
+      "die_area_mm2": 1.397024,
+      "native_inventory_crosschecked": true,
+      "active_cells": 2296,
+      "area_mm2": 0.66016,
+      "dedicated_load_cells": 848,
+      "load_area_mm2": 0.19024,
+      "preserved_delay_cells": 0,
+      "delay_area_mm2": 0.0,
+      "tie_cells": 9,
+      "tie_area_mm2": 0.00072,
+      "cell_histogram": {
+        "INV_X1PC_T5": 188,
+        "INV_X4RL_T5": 507,
+        "INV_X2PC_T5": 153,
+        "INV_X2RL_T5": 104,
+        "TIELO_T5": 9,
+        "NOR3_X4RL_T5": 73,
+        "NOR2_X1RL_T5": 206,
+        "INV_X1RL_T5": 1,
+        "AND2_X2RL_T5": 549,
+        "AOI21_X4RL_T5": 131,
+        "OR2_X4RL_T5": 310,
+        "CLKBUF_F4X2PC_T5": 2,
+        "CLKBUF_X2PC_T5": 63
+      },
+      "port_path_optimization_objectives_ns": [
+        75000.0
+      ],
+      "netlist_sha256": "48d7576c4983e126f9624cd809d14ed30ede8e639b9c93eee911110fe67f8ac6",
+      "power_uw": 266.20128,
+      "dynamic_power_uw": 0.39114000000000004,
+      "mapped_before_constraints_cells": 1375,
+      "mapped_before_constraints_area_mm2": 0.55232,
+      "mapped_before_constraints_histogram": {
+        "INV_X1RL_T5": 105,
+        "TIELO_T5": 1,
+        "NOR2_X1RL_T5": 206,
+        "NOR3_X1RL_T5": 73,
+        "AND2_X1RL_T5": 549,
+        "OR2_X1RL_T5": 310,
+        "AOI21_X1RL_T5": 131
+      },
+      "leakage_power_uw": 265.81012999999996,
+      "dedicated_load_leakage_uw": 33.85003503197923,
+      "full_transactions_per_corner": 1153,
+      "activity_coverage": {
+        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
+        "warmup_transactions": 4,
+        "measured_transactions": 64,
+        "required_features": [
+          "clear",
+          "load",
+          "add",
+          "hold",
+          "add-wrap"
+        ],
+        "measured_features": {
+          "clear": 16,
+          "load": 16,
+          "add": 16,
+          "hold": 16,
+          "add-wrap": 8
+        }
+      },
+      "source_sha256": "6eed17a611e7704c9b2ad7727ea166eb38c9e43aa7f98582925a1fa00bfe1296",
+      "run_relative": "runs/demos/source-copy-accumulator8-preset-20261202/accumulator8/flaxc",
+      "hashes": {
+        "configuration": "e0ef040bc0e1d09666dfa5fbc72320d049f239b60505ca56dc80eae4ef1f2a1d",
+        "power": "de12b0bb261292549aa382e0e5fbc4389a53e5e2f7ad8963250e335971548519",
+        "elaboration_inventory": "e67d0400d35cd0b0afa2860a723fa5c358f8fc5c6c3890c48600dd3c493ddbd0",
+        "workload_receipt": "19928bc71921829cbbfa3cc20b2e349c792cc3dfae8882c114ff2104b2f890bf",
+        "full_vectors": "ed8adcfb93b1d9a08e548a4543bce98c4cf7e635bf633c2c762ffab335c6f1e8",
+        "activity_vectors": "42f47b895f1e370054c701180156cd2ca6c7fe65f76b0e03f5d694541c4a8a07"
       },
       "cohort": "source-controls"
     },
@@ -2708,88 +2837,6 @@
         "power": "db4a8c146b7005daba7f9cfc9c65df112143afe49cb778b45904c6cc24fd9e9b",
         "elaboration_inventory": "6db9e3c4c35f0c3cd2f08dcc6a92fd6575a314827a8d4d8bbb4087034c22a595",
         "workload_receipt": "14b4df51c8fce86061997304f2594f77b8391bfb7578d2c5c41f41a9f4b12f5a",
-        "full_vectors": "ed8adcfb93b1d9a08e548a4543bce98c4cf7e635bf633c2c762ffab335c6f1e8",
-        "activity_vectors": "42f47b895f1e370054c701180156cd2ca6c7fe65f76b0e03f5d694541c4a8a07"
-      },
-      "cohort": "source-controls"
-    },
-    {
-      "design": "accumulator8",
-      "backend": "flaxc",
-      "profile": "direct-fields",
-      "run_id": "source-copy-accumulator8-direct-fields-20261202",
-      "status": "VERIFIED_COMPARISON_WITH_CLAMPING_ASSUMPTION",
-      "core_area_mm2": 1.1232,
-      "die_area_mm2": 1.192064,
-      "native_inventory_crosschecked": true,
-      "active_cells": 1935,
-      "area_mm2": 0.56048,
-      "dedicated_load_cells": 719,
-      "load_area_mm2": 0.16384,
-      "preserved_delay_cells": 0,
-      "delay_area_mm2": 0.0,
-      "tie_cells": 9,
-      "tie_area_mm2": 0.00072,
-      "cell_histogram": {
-        "INV_X1PC_T5": 170,
-        "INV_X4RL_T5": 414,
-        "INV_X2PC_T5": 135,
-        "INV_X2RL_T5": 77,
-        "TIELO_T5": 9,
-        "NOR3_X4RL_T5": 55,
-        "NOR2_X1RL_T5": 170,
-        "INV_X1RL_T5": 1,
-        "AND2_X2RL_T5": 453,
-        "AOI21_X4RL_T5": 113,
-        "OR2_X4RL_T5": 274,
-        "CLKBUF_X2PC_T5": 64
-      },
-      "port_path_optimization_objectives_ns": [
-        75000.0
-      ],
-      "netlist_sha256": "723f923249adda0de5caec8284165077febe6232dc5a7b25bbbc4f463efdd572",
-      "power_uw": 224.32360000000003,
-      "dynamic_power_uw": 0.35629,
-      "mapped_before_constraints_cells": 1144,
-      "mapped_before_constraints_area_mm2": 0.46232,
-      "mapped_before_constraints_histogram": {
-        "INV_X1RL_T5": 78,
-        "TIELO_T5": 1,
-        "NOR2_X1RL_T5": 170,
-        "NOR3_X1RL_T5": 55,
-        "AND2_X1RL_T5": 453,
-        "OR2_X1RL_T5": 274,
-        "AOI21_X1RL_T5": 113
-      },
-      "leakage_power_uw": 223.96731,
-      "dedicated_load_leakage_uw": 27.71081697964093,
-      "full_transactions_per_corner": 1153,
-      "activity_coverage": {
-        "scope": "Explicit synthetic operation/branch coverage, not representative application or formal coverage",
-        "warmup_transactions": 4,
-        "measured_transactions": 64,
-        "required_features": [
-          "clear",
-          "load",
-          "add",
-          "hold",
-          "add-wrap"
-        ],
-        "measured_features": {
-          "clear": 16,
-          "load": 16,
-          "add": 16,
-          "hold": 16,
-          "add-wrap": 8
-        }
-      },
-      "source_sha256": "e73eafdd0dc3a5fb2f3ec2c66d5d5910696df6fc34a80e62a1f18b91116927db",
-      "run_relative": "runs/demos/source-copy-accumulator8-direct-fields-20261202/accumulator8/flaxc",
-      "hashes": {
-        "configuration": "c8990857c0091815655f97f50f4fe723bbe7166af23d4309f27f8fa7b721fdd3",
-        "power": "f1499da5b2ba5216aaee2d0c925ac62aa34dae45ca2ecb1f52c42c0013b62dc0",
-        "elaboration_inventory": "be417925295e7597f7d12bc3417876a374d566b44338639f92b9832936c68a18",
-        "workload_receipt": "476de63478062bbf4e3f411c5af2f210f0d538d9282c0ada60501d6354ae61f6",
         "full_vectors": "ed8adcfb93b1d9a08e548a4543bce98c4cf7e635bf633c2c762ffab335c6f1e8",
         "activity_vectors": "42f47b895f1e370054c701180156cd2ca6c7fe65f76b0e03f5d694541c4a8a07"
       },

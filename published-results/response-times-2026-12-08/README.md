@@ -8,6 +8,8 @@ Each table entry is the **median time in microseconds (µs), from the bench star
 
 The interval includes supplier and protocol waits, including the declared 1,750 ns supplier delay, but ends before that transaction's 100,000 ns output-hold wait. Do not subtract a single fixed wait to claim pure gate/computation delay: ports, requests and multiple input beats can overlap or repeat. The JSON also records full start-to-handshake-completion times; those include output hold and are a different metric.
 
+**Source-selection note:** This frozen timing report uses original preset FlaxC IIR/accumulator sources. The [current area/power comparison](../current-comparison-2026-12-02/README.md) now selects copy-free versions; these timing values must not be presented as their response times. The exact original selection is retained in comparison-input.json.
+
 ## Typical corner: median start-to-output-valid time
 
 | Circuit | Frames per flow | Balsa bundled µs | Balsa DR µs | FlaxC DR µs |

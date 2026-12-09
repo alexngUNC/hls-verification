@@ -1,6 +1,6 @@
 # HLS verification demos
 
-**Current physical results:** [nine complete three-flow comparisons](published-results/current-comparison-2026-12-02/README.md),
+**Current physical results (copy-free FlaxC IIR/accumulator):** [nine complete three-flow comparisons](published-results/current-comparison-2026-12-02/README.md),
 including the newer qualified GCD runs, with area/power/cell counts and a
 checkmarked investigation column. [Current area plot](published-results/current-comparison-2026-12-02/figures/01_active_area.png) ·
 [Qualification and investigation table](published-results/current-comparison-2026-12-02/figures/03_qualification_status.png).

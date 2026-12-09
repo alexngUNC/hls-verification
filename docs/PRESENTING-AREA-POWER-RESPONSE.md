@@ -62,9 +62,10 @@ Power and response-time statistics use **different replay sets**: the covered
 Do not multiply these plotted medians and averages to claim energy per operation.
 
 The main physical table now also contains GCD, but the focused response-time
-table has eight circuits. These explanations use the original preset sources;
-optimized source variants and expanded Balsa dot implementations are separate
-design points. The selected cohorts mix declared rebuild-final/reconcile-final
+table has eight circuits. The current area/power comparison selects copy-free FlaxC IIR and accumulator;
+the frozen response-time table still uses their original sources. Do not combine
+those timing values with the copy-free results as though they were one implementation.
+Expanded Balsa dot implementations remain separate design points. The selected cohorts mix declared rebuild-final/reconcile-final
 loading policies, with the same policy applied to all three flows within each
 circuit. Counter uses 45% initial utilization; the others use 50%.
 
@@ -196,7 +197,7 @@ that separate storage operation. A **selector** stores which branch of an
 Our original FlaxC IIR/accumulator sources contained copies that the Balsa
 sources did not. Verified source-only cleanup reduced FlaxC area **12.08% in
 IIR and 15.10% in the accumulator**, with modeled-power reductions of **12.22%
-and 15.73%**. The main preset chart still contains the original versions.
+and 15.73%**. The main area/power chart now uses these copy-free versions; original results are archived separately.
 These are demonstrated source-description effects, not inevitable FlaxC costs.
 
 After cleanup, FlaxC still retains four more logical selector bits in each of
@@ -323,8 +324,8 @@ Evidence: [metric, all corners and ranges](../published-results/response-times-2
 | Circuit | Most defensible explanation/example | Strength/remaining uncertainty |
 |---|---|---|
 | Threshold | Bundled target versus DR implementations; comparator/control/completion costs differ | Completion-AND inventory exists; complete physical-gap attribution is partial |
-| IIR | Source field copies, selectors and shared versus per-write completion | Verified source cleanup plus mapped component-cost tracing |
-| Accumulator | Unused field copy and other copies, completion sharing and tree arity | Verified source cleanup plus mapped component-cost tracing |
+| IIR | After removing field copies: selectors and shared versus per-write completion | Verified source cleanup plus mapped component-cost tracing |
+| Accumulator | After removing unused writes/copies: completion sharing and tree arity | Verified source cleanup plus mapped component-cost tracing |
 | Counter | Shared completion interfaces, tree arity and source storage choices | Traced preset inventory plus separately labeled source-matched controls |
 | Pingpong | A small two-module example; DR areas are close after correcting shared-flow artifacts | Flow/indication controls exist; remaining method and response-time gaps are not fully explained |
 | Decision tree | Balsa DR's state-holding computational templates occupy substantial mapped area | Direct source/hierarchy/native-area trace; not a guaranteed removable cost |
