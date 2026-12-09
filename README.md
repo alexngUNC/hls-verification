@@ -6,6 +6,7 @@ checkmarked investigation column. [Current area plot](published-results/current-
 [Qualification and investigation table](published-results/current-comparison-2026-12-02/figures/03_qualification_status.png).
 Extra source/multiplier variants and incomplete circuit triples are listed separately.
 [IIR saved-waveform response trace](docs/IIR-RESPONSE-TIME-TRACE.md) identifies receive, branch-selection and handshake-reset intervals in the selected dual-rail implementations.
+[Prompt-receiver power study — paused TODO and partial results](docs/TODO-PROMPT-RECEIVER-POWER.md) preserves the original power comparison and records how to finish the common-rate controls.
 Investigation reports, figures and named sources are included with relative links
 for local browsing; see [research snapshot/execution scope](docs/RESEARCH-REPORT-SNAPSHOT.md).
 

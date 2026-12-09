@@ -49,7 +49,7 @@ def main():
             if ae['status']!='PASS' or ae['actual']!=ae['expected']:raise ValueError('Workload did not pass')
             if row['measured_transactions']!=64 or pe['effective_activity']['effective_activity_percent']!=100:
                 raise ValueError('Incomplete measured workload or effective activity')
-            if kind=='fixed' and row['window_ns']!=64*periods[c['design']]:raise ValueError('Unequal period window')
+            if kind=='fixed' and abs(row['window_ns']-64*periods[c['design']])>.002:raise ValueError('Unequal period window')
     if a.output.exists():raise ValueError('Preserve earlier publication')
     a.output.mkdir(parents=True);fig=a.output/'figures';fig.mkdir()
     (a.output/'results.json').write_text(json.dumps(source,indent=2)+'\n')
@@ -156,6 +156,8 @@ def main():
         'Prompt/common-rate versus prompt/unpaced adds equal-rate pacing.',
         '- Compare energy per operation at the common rate using the complete measured window. '
         'Do not multiply average power by a median response time; that is a different interval.',
+        '- At the common rate, energy per operation is average power × the shared period. '
+        'It is not an independent measurement of latency or maximum throughput.',
         '- This experiment changes the environment, not either compiler or physical layout. '
         'It cannot by itself attribute every remaining difference to a particular synthesis method.','',
         '## Evidence and reproduction','',

@@ -85,7 +85,10 @@ a new versioned study.
 
 Implementation and bench-control tests pass. All 27 full nominal routed
 fixtures passed with the prompt receiver (37,344 checked transactions).
-Common-rate replays and new power estimates are running. The
+All 27 common-rate workload replays also passed. The power batch is **paused at
+the user's request**, with 24/54 estimates collected (four complete circuit
+triplets). See [remaining TODOs and resume command](TODO-PROMPT-RECEIVER-POWER.md).
+No EDA jobs remain running. The
 published comparison and presentation figures still contain the original power
 results until this study is qualified and reviewed.
 
