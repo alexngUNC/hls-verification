@@ -62,9 +62,9 @@ Power and response-time statistics use **different replay sets**: the covered
 Do not multiply these plotted medians and averages to claim energy per operation.
 
 The main physical table now also contains GCD, but the focused response-time
-table has eight circuits. The current area/power comparison selects copy-free FlaxC IIR and accumulator;
-the frozen response-time table still uses their original sources. Do not combine
-those timing values with the copy-free results as though they were one implementation.
+table has eight circuits. The current area/power and response-time comparisons select the same copy-free
+FlaxC IIR and accumulator implementations. Matching response times were extracted
+from their saved qualified routed simulations; original-source results are archived separately.
 Expanded Balsa dot implementations remain separate design points. The selected cohorts mix declared rebuild-final/reconcile-final
 loading policies, with the same policy applied to all three flows within each
 circuit. Counter uses 45% initial utilization; the others use 50%.

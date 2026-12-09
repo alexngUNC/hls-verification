@@ -129,7 +129,7 @@ def main():
             lines.append('| '+design+' | '+' | '.join(f"{by[design,b,corner]['response']['median_ns']/1000:,.3f}" for b in BACKENDS)+' |')
     lines+=['','## Scope and interpretation','',
             '- These are the original eight completed circuit families. GCD is excluded by request scope, though its newer physical comparison qualifies.',
-            '- Source/policy selection matches the consolidated preset table. IIR/accumulator use original preset sources, not cleanup variants; dot uses iterative Balsa versus native FlaxC multiplication. Expanded dot implementations are not substituted.',
+            '- Source/policy selection matches comparison-input.json. Selected FlaxC profiles: '+', '.join(r['design']+'='+r.get('profile','preset') for r in selected if r['backend']=='flaxc' and r['design'] in ['iir8','accumulator8'])+'. Dot uses iterative Balsa versus native FlaxC multiplication. Expanded dot implementations are not substituted.',
             '- All selected raw logs contain the full checked expected-output sequence and PASS marker. Saved configuration, netlist, SDF and replay-input hashes are checked. Typical/slow use the runner\'s MAXIMUM annotation selection; fast uses MINIMUM.',
             '- Negative SDF delay clamping is accepted. Native interface direction, startup, indication assumptions, arithmetic architecture, routing, sizing and environment waits all influence these numbers. They do not establish intrinsic compiler speed, bending tolerance, physical clock frequency or worst-case hardware delay.',
             '- The prior pingpong example quoted its first transaction. This table uses the median across all frames; those values need not be identical.',

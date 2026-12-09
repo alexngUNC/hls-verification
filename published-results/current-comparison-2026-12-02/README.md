@@ -6,7 +6,7 @@
 
 [How functional verification works](../../docs/HOW-VERIFICATION-WORKS.md) explains the oracle, testbench, native handshakes and PASS criteria.
 
-[Eight-circuit modeled response times](../response-times-2026-12-08/README.md) summarize saved routed simulations of the original preset sources, including copied-field FlaxC IIR/accumulator. They do not describe the newly selected copy-free variants; they include environment/protocol waits and are not qualified hardware speed measurements.
+[Eight-circuit modeled response times](../response-times-2026-12-08/README.md) use the matching selected sources, including copy-free FlaxC IIR/accumulator, from saved routed simulations. They include environment/protocol waits and are not qualified hardware speed measurements; the original-source timing snapshot is preserved separately.
 
 [Two-minute presentation guide and detailed explanations](../../docs/PRESENTING-AREA-POWER-RESPONSE.md) consolidate the principal causes of the area, power and response-time differences.
 

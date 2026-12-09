@@ -1,6 +1,6 @@
 {
   "scope": "Current explicit source-profile comparisons; previously independently qualified, not newly rerun. Mixed declared load policies, clamping accepted; modeled power, not signoff.",
-  "producer_sha256": "6155b3b85a7233758d688cc4a0371eb55fdf2b62443597c2b5ef935d44ba0981",
+  "producer_sha256": "8c4cf616f07dd7f357e3f0a73b2bce723028052135ae7e734ef19de969f37fc7",
   "preset_source_sha256": {
     "threshold8": {
       "balsa-bundled-data": "d79b011e8085baf351a2cd28eeb4ca0c9242d14ee6cd73dd7845d0210910844e",
