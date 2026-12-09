@@ -23,6 +23,8 @@ explains the golden results, testbench handshakes, Balsa/FlaxC differences,
 structural versus routed testing, and the limits of a PASS.
 The [eight-circuit response-time tables](published-results/response-times-2026-12-08/README.md)
 summarize saved routed timing observations, with explicit environment/model limits.
+Presenting the charts? [Two-minute explanation and detailed speaker notes](docs/PRESENTING-AREA-POWER-RESPONSE.md)
+connect the encoding, compiler methods and arithmetic architectures to the results.
 
 ## Quick start
 

@@ -8,6 +8,8 @@
 
 [Eight-circuit modeled response times](../response-times-2026-12-08/README.md) summarize saved routed simulations; these include environment/protocol waits and are not qualified hardware speed measurements.
 
+[Two-minute presentation guide and detailed explanations](../../docs/PRESENTING-AREA-POWER-RESPONSE.md) consolidate the principal causes of the area, power and response-time differences.
+
 Each measurement cell below is **active area mm² / modeled µW / active cell count**. PASS includes DRC/connectivity/electrical, expected-output and protocol replay at all three routed corners, covered activity/power and known load-input states, under the accepted negative-delay-clamping assumption. This consolidates saved qualification; it does not perform fresh raw-artifact qualification.
 
 **✓ Investigated** means traced component costs or a controlled physical experiment helps explain differences. It does not mean the entire gap is causally explained or an optimization saving proved. **Partial** means initial source/inventory observations or flow qualification, with synthesis-method attribution still incomplete.
