@@ -1,8 +1,8 @@
 # Why the physical results differ
 
 [Current nine-circuit table, investigation checkmarks and plots](../published-results/current-comparison-2026-12-02/README.md)
-include the later qualified GCD cohort. Additional source/multiplier variants
-remain separate from the complete preset triples.
+include the later qualified GCD cohort and selected copy-free FlaxC IIR/accumulator.
+Original-source and additional multiplier results remain separate design points.
 
 **We found real synthesis-method differences, substantial shared-flow artifacts,
 and source-description differences. No single factor explains every circuit.**
@@ -11,6 +11,13 @@ Original reference results remain 28/33; historical failures are not relabeled.
 
 ## Concise synthesis-method differences
 
+- **Sequencing and handshake cleanup — traced in IIR:** Balsa chooses overlapping
+  outer sequencing using access analysis; FlaxC waits for each statement’s full
+  handshake and separately stores the branch selector. All 64 saved activity
+  operations show this ordering difference. A clear command takes 14.994 versus
+  37.483 µs, with about 87% of the extra time present before branch activation.
+  This is an observed interval attribution, not isolated optimization savings or
+  proof for other circuits. [Waveform and compiler trace](IIR-RESPONSE-TIME-TRACE.md).
 - **Write-completion sharing:** Balsa shares completion circuitry across writes
   to a variable; FlaxC generates it per write site. Multiple assignments can
   therefore cost more in the tested FlaxC implementation.
@@ -55,6 +62,7 @@ feature and measuring the resulting net savings.
 
 | Difference | Demonstrating circuit | Evidence and limits |
 |---|---|---|
+| Sequencing / return to zero | IIR | Generated outer `TT` sequence overlaps cleanup in Balsa; FlaxC uses full-handshake sequencing plus selector storage. Saved waveforms confirm the difference in all 64 measured operations. [Event timing, phase budgets and code](IIR-RESPONSE-TIME-TRACE.md); no changed-compiler control or other-circuit extrapolation. |
 | Write-completion sharing | IIR, accumulator, matched counter | IIR state writes use 48 completion ANDs in FlaxC versus 16 shared ANDs in Balsa DR. The extra 32 mapped ANDs occupy 0.01280 mm². Ownership is traced; sharing has not been implemented in FlaxC to measure net savings. |
 | Completion-tree structure | Accumulator | Its 18-bit command completion uses 17 C2 elements in FlaxC versus nine mixed C2/C3 elements in Balsa, demonstrating arity without multiple write sites. Total completion-tree area is 0.08400 versus 0.02912 mm²; that total also includes sharing and selector differences. |
 | Branch-selection storage | IIR, accumulator | FlaxC retains four additional selector bits, including eight completion ANDs. Extra hardware is traced; its complete physical cost has not been isolated, nor a version without it verified. |

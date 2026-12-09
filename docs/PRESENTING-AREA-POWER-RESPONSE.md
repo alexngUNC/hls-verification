@@ -312,6 +312,18 @@ identical native hardware responsibilities. Extra selection, completion and
 control steps can contribute time, but we have not measured their individual
 latency contributions. Do not present the area accounting as a delay budget.
 
+**IIR follow-up now provides direct sequencing evidence.** Across 64 matched
+saved activity operations, Balsa starts the next outer operation before the
+prior acknowledgement returns low; FlaxC waits for it to return low and also
+performs a stored-selector handshake. In a clear operation with no arithmetic,
+output-valid occurs at 14.994 µs for Balsa DR versus 37.483 µs for copy-free
+FlaxC, with about 87% of the extra time accumulated before the clear branch
+starts. This is traced compiler-generated control, not a proposed APR repair.
+The result is specific to IIR: it does not establish the other five control
+circuits' delay causes or isolated savings from removing one compiler feature.
+See the [waveforms, phase budgets and source trace](IIR-RESPONSE-TIME-TRACE.md).
+The 64-operation phase means are not a decomposition of full-fixture medians.
+
 **Call this chart "modeled response time under clamped timing,"** rather than
 qualified hardware delay, frequency or bending robustness.
 

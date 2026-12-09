@@ -49,6 +49,10 @@ The interval includes supplier and protocol waits, including the declared 1,750 
 | quadratic | 505.975 | 234.330 | 8.320 |
 | dot4_stream | 2,031.018 | 959.839 | 98.829 |
 
+## IIR internal timing follow-up
+
+The [saved-waveform IIR trace](../../docs/IIR-RESPONSE-TIME-TRACE.md) measures internal events in 64 matched activity operations per implementation. It confirms overlapping outer sequencing in Balsa versus full-handshake sequencing plus selector storage in FlaxC. Its balanced-workload phase means are separate from the full-fixture medians above. No new simulations were run.
+
 ## Scope and interpretation
 
 - These are the original eight completed circuit families. GCD is excluded by request scope, though its newer physical comparison qualifies.
